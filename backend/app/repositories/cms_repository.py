@@ -187,7 +187,7 @@ class SiteSettingRepository(BaseRepository[SiteSetting]):
         super().__init__(SiteSetting)
 
     async def get_singleton(self, db: AsyncSession) -> SiteSetting | None:
-        stmt = select(SiteSetting).limit(1)
+        stmt = select(SiteSetting).order_by(SiteSetting.updated_at.asc()).limit(1)
         return (await db.execute(stmt)).scalar_one_or_none()
 
 
