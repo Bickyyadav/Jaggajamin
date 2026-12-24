@@ -86,30 +86,48 @@ export function DynamicHomepageRenderer({
     );
   }
 
+  const firstHeroSectionId = enabledSections.find(
+    (s) => s.section_type === "hero_banner"
+  )?.id;
+
   return (
     <>
       {!hasHeroInSections ? (
-        <HeroBannerSection
-          banners={data.banners}
-          locations={searchLocations}
-          websiteName={data.site_settings?.website_name}
-        />
+        <>
+          <HeroBannerSection
+            banners={data.banners}
+            locations={searchLocations}
+            websiteName={data.site_settings?.website_name}
+          />
+          {!hasCategoriesInSections && data.categories.length > 0 ? (
+            <FeaturedCategoriesSection categories={data.categories} />
+          ) : null}
+        </>
       ) : null}
 
       {enabledSections.map((section) => {
         const content = section.content_json || {};
 
         switch (section.section_type) {
-          case "hero_banner":
+          case "hero_banner": {
+            const shouldRenderCategoriesAfterHero =
+              !hasCategoriesInSections &&
+              data.categories.length > 0 &&
+              section.id === firstHeroSectionId;
             return (
-              <HeroBannerSection
-                key={section.id}
-                banners={data.banners}
-                locations={searchLocations}
-                config={content as HeroBannerContent}
-                websiteName={data.site_settings?.website_name}
-              />
+              <div key={section.id}>
+                <HeroBannerSection
+                  banners={data.banners}
+                  locations={searchLocations}
+                  config={content as HeroBannerContent}
+                  websiteName={data.site_settings?.website_name}
+                />
+                {shouldRenderCategoriesAfterHero ? (
+                  <FeaturedCategoriesSection categories={data.categories} />
+                ) : null}
+              </div>
             );
+          }
 
           case "search_properties":
             return (
@@ -206,10 +224,6 @@ export function DynamicHomepageRenderer({
             return null;
         }
       })}
-
-      {!hasCategoriesInSections && data.categories.length > 0 ? (
-        <FeaturedCategoriesSection categories={data.categories} />
-      ) : null}
 
       {!hasAboutInSections ? <AboutSection siteSettings={data.site_settings} /> : null}
 

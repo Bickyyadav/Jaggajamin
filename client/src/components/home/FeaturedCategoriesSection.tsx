@@ -11,14 +11,17 @@ interface FeaturedCategoriesSectionProps {
 }
 
 export function FeaturedCategoriesSection({
-  title = "Browse by Category",
-  subtitle = "Explore curated real estate categories tailored to residential, land, and commercial buyers.",
+  title = "Browse by Property Category",
+  subtitle = "Explore verified flats, family houses, luxury villas, hotels, land plots, and commercial hubs.",
   categories,
 }: FeaturedCategoriesSectionProps) {
   if (categories.length === 0) return null;
 
+  const displayed = categories.slice(0, 11);
+  const showExploreAllCard = displayed.length % 4 === 3;
+
   return (
-    <section className="border-y border-slate-200/70 bg-gradient-to-b from-white to-slate-50/70 py-16 sm:py-20">
+    <section className="border-y border-slate-200/70 bg-gradient-to-b from-white to-slate-50/80 py-14 sm:py-18">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Property Categories"
@@ -28,40 +31,68 @@ export function FeaturedCategoriesSection({
           actionHref="/properties"
         />
 
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {categories.slice(0, 12).map((category) => (
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {displayed.map((category) => (
             <Link
               key={category.id}
               href={`/properties?category_slug=${encodeURIComponent(category.slug)}`}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-4.5 shadow-[0_4px_18px_-6px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/80 hover:shadow-[0_18px_36px_-12px_rgba(6,78,59,0.14)]"
+              className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/80 hover:shadow-[0_20px_40px_-14px_rgba(6,78,59,0.16)]"
             >
-              <div>
-                <div className="mb-3.5 flex h-13 w-13 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50 text-emerald-700 shadow-2xs ring-1 ring-white transition-transform duration-300 group-hover:scale-105">
-                  {category.image ? (
-                    <SafeImage
-                      src={category.image}
-                      alt={category.name}
-                      className="h-full w-full"
-                    />
-                  ) : (
-                    <BuildingIcon className="h-6 w-6" />
-                  )}
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                {category.image ? (
+                  <SafeImage
+                    src={category.image}
+                    alt={category.name}
+                    className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-108"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-emerald-50 text-emerald-700">
+                    <BuildingIcon className="h-9 w-9" />
+                  </div>
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white">
+                  <h3 className="text-base font-extrabold tracking-tight drop-shadow-xs">
+                    {category.name}
+                  </h3>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/15 backdrop-blur-md transition-all group-hover:border-emerald-500 group-hover:bg-emerald-600">
+                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
                 </div>
-                <h3 className="text-sm font-extrabold tracking-tight text-slate-900 transition-colors group-hover:text-emerald-800">
-                  {category.name}
-                </h3>
-                {category.description ? (
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500 line-clamp-2">
+              </div>
+
+              {category.description ? (
+                <div className="flex flex-1 items-center justify-between gap-2 px-4 py-3">
+                  <p className="text-xs leading-relaxed text-slate-600 line-clamp-2">
                     {category.description}
                   </p>
-                ) : null}
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700">
-                <span>Explore</span>
-                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-              </span>
+                </div>
+              ) : null}
             </Link>
           ))}
+
+          {showExploreAllCard ? (
+            <Link
+              href="/properties"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-emerald-800/30 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-6 text-white shadow-[0_14px_34px_-12px_rgba(2,6,23,0.4)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-12px_rgba(6,78,59,0.3)]"
+            >
+              <div>
+                <span className="inline-flex items-center rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-bold tracking-wider text-emerald-300 uppercase">
+                  Full Marketplace
+                </span>
+                <h3 className="mt-4 text-xl font-extrabold tracking-tight">
+                  Explore All Verified Listings
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                  Filter by Flat, House, Villa, Hotel, Land, Office, Shop, budget, and district.
+                </p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold text-emerald-300">
+                <span>Browse Marketplace</span>
+                <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          ) : null}
         </div>
       </div>
     </section>

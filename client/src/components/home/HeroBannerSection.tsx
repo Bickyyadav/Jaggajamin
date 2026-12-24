@@ -8,10 +8,12 @@ import { cn } from "@/lib/format";
 import type { BannerOut, HeroBannerContent, LocationOut } from "@/types/api";
 import {
   ArrowRightIcon,
+  BuildingIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   MapPinIcon,
   SearchIcon,
+  ShieldCheckIcon,
 } from "@/components/icons/Icons";
 
 interface HeroBannerSectionProps {
@@ -20,6 +22,16 @@ interface HeroBannerSectionProps {
   config?: HeroBannerContent;
   websiteName?: string;
 }
+
+const HERO_QUICK_TYPES = [
+  { label: "Flats", value: "Flat" },
+  { label: "Houses", value: "House" },
+  { label: "Villas", value: "Villa" },
+  { label: "Hotels", value: "Hotel" },
+  { label: "Land", value: "Land" },
+  { label: "Apartments", value: "Apartment" },
+  { label: "Commercial", value: "Commercial" },
+] as const;
 
 export function HeroBannerSection({
   banners,
@@ -55,7 +67,7 @@ export function HeroBannerSection({
     currentBanner?.title || `Find Your Dream Property Across Nepal with ${websiteName}`;
   const subtitle =
     currentBanner?.subtitle ||
-    "Explore verified houses, prime land, modern apartments, and commercial spaces curated by trusted local experts.";
+    "Explore verified flats, family houses, luxury villas, boutique hotels, and prime land curated by trusted local experts.";
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,38 +82,21 @@ export function HeroBannerSection({
 
   return (
     <section className="relative isolate overflow-hidden bg-slate-950">
-      {/* Background image (full image visible via object-contain + ambient blurred fill) */}
+      {/* Full-bleed edge-to-edge background photography */}
       <div className="absolute inset-0 -z-10">
         {desktopImg ? (
           <>
-            <div className="h-full w-full bg-[radial-gradient(circle_at_top_right,_#0f766e_0%,_#0f172a_52%,_#020617_100%)]" />
-            {/* Ambient blurred fill so sides blend smoothly on any aspect ratio */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={desktopImg}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 hidden h-full w-full scale-110 object-cover opacity-35 blur-2xl md:block"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={mobileImg || desktopImg}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 block h-full w-full scale-110 object-cover opacity-35 blur-2xl md:hidden"
-            />
-            {/* Full uncropped foreground image */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={desktopImg}
               alt={heading}
-              className="absolute inset-0 hidden h-full w-full object-contain object-center md:block"
+              className="hidden h-full w-full object-cover object-center transition-opacity duration-700 md:block"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={mobileImg || desktopImg}
               alt={heading}
-              className="absolute inset-0 block h-full w-full object-contain object-center md:hidden"
+              className="block h-full w-full object-cover object-center transition-opacity duration-700 md:hidden"
             />
           </>
         ) : (
@@ -110,72 +105,185 @@ export function HeroBannerSection({
 
         {showOverlay ? (
           <>
-            <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/55 to-slate-950/90" />
-            <div className="pointer-events-none absolute -top-24 left-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-emerald-500/15 blur-3xl" />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-slate-950/35" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-slate-950/45" />
+            <div className="pointer-events-none absolute -top-28 left-1/4 h-96 w-[40rem] rounded-full bg-emerald-500/15 blur-3xl" />
           </>
         ) : null}
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-4 py-1.5 text-xs font-semibold tracking-wider text-emerald-200 uppercase backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-            <span>Verified Luxury &amp; Heritage Real Estate in Nepal</span>
-          </span>
-          <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[3.5rem] lg:leading-[1.09]">
-            {heading}
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-200/95 sm:text-lg">
-            {subtitle}
-          </p>
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-14 sm:px-6 sm:pt-16 sm:pb-18 lg:px-8 lg:pt-20 lg:pb-20">
+        {/* Top Split Editorial Grid */}
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          {/* Left Headline & Quick Links */}
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em] text-emerald-200 uppercase backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+              <span>Verified Real Estate &amp; Hospitality in Nepal</span>
+            </span>
 
-          {currentBanner?.button_text && currentBanner?.button_link ? (
-            <div className="mt-7">
-              <Link
-                href={currentBanner.button_link}
-                className="group inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/12 px-6 py-2.5 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-all hover:bg-white hover:text-slate-950"
-              >
-                <span>{currentBanner.button_text}</span>
-                <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </div>
-          ) : null}
-        </div>
+            <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
+              {heading}
+            </h1>
 
-        {/* Hero Search Card */}
-        <div className="mx-auto mt-10 max-w-5xl rounded-3xl border border-white/20 bg-white/98 p-3.5 shadow-[0_24px_60px_-15px_rgba(2,6,23,0.5)] ring-1 ring-slate-900/5 backdrop-blur-md sm:p-5">
-          {/* Buy / Rent / Lease tabs */}
-          <div className="mb-3.5 flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3.5">
-            {LISTING_TYPES.map((item) => {
-              const selected = listingType === item.value;
-              return (
-                <button
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200/95 sm:text-lg">
+              {subtitle}
+            </p>
+
+            {/* Quick Property Type Pills */}
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              {HERO_QUICK_TYPES.map((item) => (
+                <Link
                   key={item.value}
-                  type="button"
-                  onClick={() => setListingType(item.value)}
-                  className={cn(
-                    "rounded-full px-4.5 py-1.5 text-xs font-bold transition-all sm:text-sm",
-                    selected
-                      ? "bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-sm"
-                      : "bg-slate-100 text-slate-700 hover:bg-slate-200/80"
-                  )}
+                  href={`/properties?property_type=${encodeURIComponent(item.value)}`}
+                  className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-all hover:border-emerald-400/60 hover:bg-emerald-600/90"
                 >
                   {item.label}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => setListingType("")}
-              className={cn(
-                "rounded-full px-4.5 py-1.5 text-xs font-bold transition-all sm:text-sm",
-                listingType === ""
-                  ? "bg-slate-900 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200/80"
-              )}
-            >
-              All Listings
-            </button>
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href={currentBanner?.button_link || "/properties"}
+                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/35 transition-all hover:from-emerald-500 hover:to-teal-500"
+              >
+                <span>{currentBanner?.button_text || "Explore Properties"}</span>
+                <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+              <Link
+                href="/agents"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all hover:bg-white hover:text-slate-950"
+              >
+                <span>Meet Our Advisors</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Curated Highlights Card */}
+          <div className="hidden lg:col-span-5 lg:block">
+            <div className="rounded-3xl border border-white/15 bg-slate-950/55 p-6 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur-xl">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <div>
+                  <p className="text-[11px] font-bold tracking-[0.16em] text-emerald-300 uppercase">
+                    Nepal Property Index
+                  </p>
+                  <p className="mt-1 text-lg font-extrabold text-white">
+                    Curated Verified Portfolio
+                  </p>
+                </div>
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30">
+                  <ShieldCheckIcon className="h-5 w-5" />
+                </span>
+              </div>
+
+              <div className="mt-5 grid grid-cols-3 gap-3">
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+                  <p className="text-xl font-extrabold text-white">9 Types</p>
+                  <p className="mt-0.5 text-[11px] text-slate-300">Flat to Villa</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+                  <p className="text-xl font-extrabold text-emerald-300">4 Hubs</p>
+                  <p className="mt-0.5 text-[11px] text-slate-300">Ktm · Pkr · Ltp · Ctw</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+                  <p className="text-xl font-extrabold text-amber-300">100%</p>
+                  <p className="mt-0.5 text-[11px] text-slate-300">Lalpurja Checked</p>
+                </div>
+              </div>
+
+              <div className="mt-5 space-y-2.5">
+                <Link
+                  href="/properties?property_type=Flat"
+                  className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition-all hover:border-emerald-400/50 hover:bg-white/10"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
+                      <BuildingIcon className="h-4.5 w-4.5" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-bold text-white">Modern Flats &amp; Apartments</p>
+                      <p className="text-xs text-slate-300">Baneshwor, Patan &amp; Jhamsikhel</p>
+                    </div>
+                  </div>
+                  <ArrowRightIcon className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-1 group-hover:text-emerald-300" />
+                </Link>
+
+                <Link
+                  href="/properties?property_type=Villa"
+                  className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition-all hover:border-emerald-400/50 hover:bg-white/10"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/20 text-amber-300">
+                      <BuildingIcon className="h-4.5 w-4.5" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-bold text-white">Houses &amp; Luxury Villas</p>
+                      <p className="text-xs text-slate-300">Budhanilkantha &amp; Bhaisepati</p>
+                    </div>
+                  </div>
+                  <ArrowRightIcon className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-1 group-hover:text-amber-300" />
+                </Link>
+
+                <Link
+                  href="/properties?property_type=Hotel"
+                  className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition-all hover:border-emerald-400/50 hover:bg-white/10"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300">
+                      <BuildingIcon className="h-4.5 w-4.5" />
+                    </span>
+                    <div>
+                      <p className="text-sm font-bold text-white">Hotels, Resorts &amp; Land</p>
+                      <p className="text-xs text-slate-300">Thamel, Lakeside Pokhara &amp; Chitwan</p>
+                    </div>
+                  </div>
+                  <ArrowRightIcon className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-1 group-hover:text-sky-300" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Elevated Frosted Search Console */}
+        <div className="mt-10 rounded-3xl border border-white/25 bg-white/95 p-4 shadow-[0_28px_65px_-15px_rgba(2,6,23,0.55)] ring-1 ring-slate-900/5 backdrop-blur-xl sm:p-5">
+          {/* Buy / Rent / Lease tabs */}
+          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+            <div className="flex flex-wrap items-center gap-2">
+              {LISTING_TYPES.map((item) => {
+                const selected = listingType === item.value;
+                return (
+                  <button
+                    key={item.value}
+                    type="button"
+                    onClick={() => setListingType(item.value)}
+                    className={cn(
+                      "rounded-full px-4 py-1.5 text-xs font-bold transition-all sm:text-sm",
+                      selected
+                        ? "bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-sm"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200/80"
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => setListingType("")}
+                className={cn(
+                  "rounded-full px-4 py-1.5 text-xs font-bold transition-all sm:text-sm",
+                  listingType === ""
+                    ? "bg-slate-900 text-white shadow-sm"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200/80"
+                )}
+              >
+                All Listings
+              </button>
+            </div>
+            <p className="hidden text-xs font-medium text-slate-500 sm:block">
+              Instant search across Flats, Houses, Villas, Hotels &amp; Land
+            </p>
           </div>
 
           {/* Search Form Inputs */}
@@ -185,8 +293,8 @@ export function HeroBannerSection({
           >
             {/* Keyword / Address */}
             <div className="md:col-span-4">
-              <label htmlFor="hero-keyword" className="sr-only">
-                Search keyword or neighborhood
+              <label htmlFor="hero-keyword" className="mb-1 block text-[11px] font-bold tracking-wide text-slate-500 uppercase">
+                Area or Keyword
               </label>
               <div className="relative">
                 <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -195,22 +303,22 @@ export function HeroBannerSection({
                   type="text"
                   value={keyword}
                   onChange={(e) => setKeyword(e.target.value)}
-                  placeholder="City, area, or property title..."
-                  className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/80 pr-3 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  placeholder="Baneshwor, Bhaisepati, Pokhara..."
+                  className="h-11.5 w-full rounded-2xl border border-slate-200 bg-slate-50/80 pr-3 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-emerald-600 focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Property Type Selector */}
             <div className="md:col-span-3">
-              <label htmlFor="hero-property-type" className="sr-only">
+              <label htmlFor="hero-property-type" className="mb-1 block text-[11px] font-bold tracking-wide text-slate-500 uppercase">
                 Property Type
               </label>
               <select
                 id="hero-property-type"
                 value={propertyType}
                 onChange={(e) => setPropertyType(e.target.value)}
-                className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-3.5 text-sm font-medium text-slate-800 transition-colors focus:border-emerald-600 focus:bg-white focus:outline-none"
+                className="h-11.5 w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-3.5 text-sm font-medium text-slate-800 transition-colors focus:border-emerald-600 focus:bg-white focus:outline-none"
               >
                 <option value="">All Property Types</option>
                 {PROPERTY_TYPES.map((type) => (
@@ -223,7 +331,7 @@ export function HeroBannerSection({
 
             {/* Location Selector */}
             <div className="md:col-span-3">
-              <label htmlFor="hero-location" className="sr-only">
+              <label htmlFor="hero-location" className="mb-1 block text-[11px] font-bold tracking-wide text-slate-500 uppercase">
                 Location
               </label>
               <div className="relative">
@@ -232,7 +340,7 @@ export function HeroBannerSection({
                   id="hero-location"
                   value={locationSlug}
                   onChange={(e) => setLocationSlug(e.target.value)}
-                  className="h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/80 pr-3 pl-10 text-sm font-medium text-slate-800 transition-colors focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-11.5 w-full rounded-2xl border border-slate-200 bg-slate-50/80 pr-3 pl-10 text-sm font-medium text-slate-800 transition-colors focus:border-emerald-600 focus:bg-white focus:outline-none"
                 >
                   <option value="">All Locations</option>
                   {locations.map((loc) => (
@@ -245,10 +353,10 @@ export function HeroBannerSection({
             </div>
 
             {/* Search Button */}
-            <div className="md:col-span-2">
+            <div className="flex items-end md:col-span-2">
               <button
                 type="submit"
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-700 px-5 text-sm font-bold text-white shadow-md shadow-emerald-950/15 transition-all hover:from-emerald-800 hover:to-teal-800"
+                className="flex h-11.5 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-700 px-5 text-sm font-bold text-white shadow-md shadow-emerald-950/15 transition-all hover:from-emerald-800 hover:to-teal-800"
               >
                 <SearchIcon className="h-4 w-4" />
                 <span>Search</span>
@@ -257,25 +365,9 @@ export function HeroBannerSection({
           </form>
         </div>
 
-        {/* Subtle Hero Trust Strip */}
-        <div className="mx-auto mt-7 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-300/90">
-          <span className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            Verified Ownership &amp; Lalpurja Checks
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-            Boutique Hotels &amp; Prime Land
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            Transparent NPR Pricing
-          </span>
-        </div>
-
         {/* Slide indicators when multiple banners exist */}
         {activeBanners.length > 1 ? (
-          <div className="mt-7 flex items-center justify-center gap-3">
+          <div className="mt-6 flex items-center justify-center gap-3">
             <button
               type="button"
               onClick={() =>
