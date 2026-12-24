@@ -34,14 +34,14 @@ export function PopularLocationsSection({
           actionHref="/properties"
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {items.map((loc) => {
             const count = loc.property_count ?? 0;
             return (
               <Link
                 key={loc.id}
                 href={`/properties?location_slug=${encodeURIComponent(loc.slug)}`}
-                className="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_6px_24px_-8px_rgba(15,23,42,0.1)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/70 hover:shadow-[0_22px_44px_-14px_rgba(6,78,59,0.2)]"
+                className="group relative w-[74vw] max-w-[280px] shrink-0 snap-start overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_6px_24px_-8px_rgba(15,23,42,0.1)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/70 hover:shadow-[0_22px_44px_-14px_rgba(6,78,59,0.2)] sm:w-auto sm:max-w-none sm:shrink"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-200">
                   <SafeImage
