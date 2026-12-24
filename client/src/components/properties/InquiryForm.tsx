@@ -176,7 +176,7 @@ export function InquiryForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+      className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)]"
     >
       <h3 className="text-lg font-bold text-slate-900">{heading}</h3>
       <p className="mt-1 text-xs leading-relaxed text-slate-500">{subheading}</p>
