@@ -118,13 +118,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const navContent = (
     <div className="flex h-full flex-col justify-between">
       <div>
-        <div className="flex items-center gap-2.5 border-b border-slate-800 px-5 py-4">
-          <BrandMarkIcon className="h-8 w-8 text-emerald-500" />
+        <div className="flex items-center gap-3 border-b border-slate-800/80 px-5 py-4.5">
+          <div className="flex h-9.5 w-9.5 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 shadow-md shadow-emerald-950/30 ring-1 ring-emerald-400/30">
+            <BrandMarkIcon className="h-5.5 w-5.5 text-white" />
+          </div>
           <div>
             <p className="text-sm font-extrabold tracking-tight text-white">
               JaggaJamin Admin
             </p>
-            <p className="text-[11px] font-medium text-emerald-400">
+            <p className="text-[10px] font-bold tracking-[0.14em] text-emerald-400 uppercase">
               Full CMS Control
             </p>
           </div>
@@ -149,9 +151,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 href={item.href}
                 onClick={() => setSidebarOpen(false)}
                 className={cn(
-                  "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors",
+                  "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all",
                   active
-                    ? "bg-emerald-600 text-white shadow-sm"
+                    ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-950/30"
                     : "text-slate-300 hover:bg-slate-800/80 hover:text-white"
                 )}
               >
@@ -221,32 +223,35 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
         {/* Main Content */}
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+          <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200/80 bg-white/90 px-4 shadow-[0_4px_20px_-12px_rgba(15,23,42,0.1)] backdrop-blur-xl sm:px-6 lg:px-8">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Open admin menu"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-700 lg:hidden"
+                className="inline-flex h-9.5 w-9.5 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 lg:hidden"
               >
                 <MenuIcon className="h-5 w-5" />
               </button>
-              <span className="text-sm font-bold text-slate-800">
-                Admin Control Panel
-              </span>
+              <div className="flex items-center gap-2.5">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" />
+                <span className="text-sm font-extrabold tracking-tight text-slate-900">
+                  Admin Control Panel
+                </span>
+              </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <Link
                 href="/admin/properties?new=1"
-                className="rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-emerald-800"
+                className="rounded-full bg-gradient-to-r from-emerald-700 to-teal-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:from-emerald-800 hover:to-teal-800"
               >
                 + Add Property / Hotel
               </Link>
               <Link
                 href="/"
                 target="_blank"
-                className="hidden rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:inline-block"
+                className="hidden rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-emerald-300 hover:bg-emerald-50/60 hover:text-emerald-800 sm:inline-block"
               >
                 View Website
               </Link>

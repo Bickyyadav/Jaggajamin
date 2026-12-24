@@ -2,13 +2,14 @@
 
 :root {
   --background: #ffffff;
-  --surface: #f7f9f8;
+  --surface: #f8faf9;
   --surface-elevated: #ffffff;
   --foreground: #0f172a;
   --foreground-muted: #475569;
-  --accent: #0d7a5f;
-  --accent-hover: #095e49;
-  --accent-soft: #e8f5f1;
+  --accent: #047857;
+  --accent-hover: #065f46;
+  --accent-soft: #ecfdf5;
+  --gold-accent: #b45309;
   --border: #e2e8f0;
 }
 
@@ -32,6 +33,11 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #d1fae5;
+  color: #064e3b;
 }
 
 /* Custom subtle scrollbars */

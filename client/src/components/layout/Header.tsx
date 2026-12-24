@@ -27,26 +27,28 @@ export async function Header() {
 
 export function HeaderFallback() {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-18 sm:px-6 lg:px-8">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 text-slate-900">
-          <BrandMarkIcon className="h-9 w-9 text-emerald-700" />
+    <header className="sticky top-0 z-40 border-b border-slate-200/75 bg-white/88 shadow-[0_6px_28px_-12px_rgba(15,23,42,0.12)] backdrop-blur-xl">
+      <div className="mx-auto flex h-17 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center gap-3 text-slate-900">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white shadow-md shadow-emerald-950/15">
+            <BrandMarkIcon className="h-6 w-6 text-white" />
+          </div>
           <div className="flex flex-col leading-none">
-            <span className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+            <span className="text-base font-extrabold tracking-tight text-slate-950 sm:text-[17px]">
               JaggaJamin Nepal
             </span>
-            <span className="text-[10px] font-semibold tracking-wider text-emerald-700 uppercase">
-              Real Estate Nepal
+            <span className="mt-1 text-[10px] font-bold tracking-[0.16em] text-emerald-700 uppercase">
+              Verified Properties
             </span>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0.5 rounded-full border border-slate-200/80 bg-slate-100/80 p-1 lg:flex">
           {DEFAULT_NAV_LINKS.map((item) => (
             <Link
               key={item.id}
               href={item.url}
-              className="rounded-lg px-2.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+              className="rounded-full px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap text-slate-600 hover:bg-white/70 xl:px-3.5"
             >
               {item.label}
             </Link>
@@ -56,15 +58,15 @@ export function HeaderFallback() {
         <div className="hidden items-center gap-2 sm:flex">
           <Link
             href="/login"
-            className="rounded-xl border border-slate-200 px-3.5 py-2 text-sm font-semibold text-slate-700"
+            className="inline-flex h-9.5 items-center rounded-full border border-slate-200 bg-white px-4 text-xs font-bold text-slate-700"
           >
             Login
           </Link>
           <Link
             href="/register"
-            className="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white"
+            className="inline-flex h-9.5 items-center rounded-full bg-gradient-to-r from-emerald-700 to-teal-700 px-4.5 text-xs font-bold text-white"
           >
-            Register
+            Get Started
           </Link>
         </div>
       </div>
