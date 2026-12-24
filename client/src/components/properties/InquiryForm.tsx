@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { submitPublicInquiry } from "@/lib/api/public";
 import type { InquiryCreatePublic } from "@/types/api";
@@ -15,6 +16,14 @@ interface InquiryFormProps {
   defaultMessage?: string;
 }
 
+interface InquiryDraft {
+  customerName: string;
+  email: string;
+  phone: string;
+  inquiryType: InquiryCreatePublic["inquiry_type"];
+  message: string;
+}
+
 export function InquiryForm({
   propertyId,
   assignedAgentId,
@@ -23,7 +32,9 @@ export function InquiryForm({
   subheading = "Fill out your details and our advisor will reach out promptly.",
   defaultMessage = "",
 }: InquiryFormProps) {
-  const { user } = useAuth();
+  const router = useRouter();
+  const pathname = usePathname();
+  const { user, isLoading } = useAuth();
   const [customerNameDraft, setCustomerNameDraft] = useState<string | null>(null);
   const [emailDraft, setEmailDraft] = useState<string | null>(null);
   const [phoneDraft, setPhoneDraft] = useState<string | null>(null);
@@ -34,12 +45,81 @@ export function InquiryForm({
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
+  const draftStorageKey = useMemo(
+    () =>
+      `jjn_inquiry_draft:${pathname || "/"}:${propertyId || ""}:${assignedAgentId || ""}`,
+    [assignedAgentId, pathname, propertyId]
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (cancelled) return;
+      try {
+        const raw = window.sessionStorage.getItem(draftStorageKey);
+        if (!raw) return;
+        const parsed = JSON.parse(raw) as Partial<InquiryDraft>;
+        if (typeof parsed.customerName === "string" && parsed.customerName) {
+          setCustomerNameDraft(parsed.customerName);
+        }
+        if (typeof parsed.email === "string" && parsed.email) {
+          setEmailDraft(parsed.email);
+        }
+        if (typeof parsed.phone === "string" && parsed.phone) {
+          setPhoneDraft(parsed.phone);
+        }
+        if (typeof parsed.inquiryType === "string" && parsed.inquiryType) {
+          setInquiryType(parsed.inquiryType);
+        }
+        if (typeof parsed.message === "string" && parsed.message) {
+          setMessage(parsed.message);
+        }
+      } catch {
+        // Ignore malformed sessionStorage draft
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [draftStorageKey]);
+
   const customerName = customerNameDraft ?? user?.full_name ?? "";
   const email = emailDraft ?? user?.email ?? "";
   const phone = phoneDraft ?? user?.phone ?? "";
+  const loginHref = `/login?next=${encodeURIComponent(pathname || "/contact")}`;
+
+  const saveDraft = () => {
+    try {
+      const draft: InquiryDraft = {
+        customerName,
+        email,
+        phone,
+        inquiryType,
+        message,
+      };
+      window.sessionStorage.setItem(draftStorageKey, JSON.stringify(draft));
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
+
+  const clearDraft = () => {
+    try {
+      window.sessionStorage.removeItem(draftStorageKey);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isLoading) return;
+    if (!user) {
+      saveDraft();
+      router.push(loginHref);
+      return;
+    }
+
     setError(null);
     setSubmitting(true);
     try {
@@ -52,9 +132,18 @@ export function InquiryForm({
         message: message.trim(),
         inquiry_type: inquiryType,
       });
+      clearDraft();
       setSubmitted(true);
+      setCustomerNameDraft(null);
+      setEmailDraft(null);
+      setPhoneDraft(null);
       setMessage("");
     } catch (err) {
+      if (err instanceof Error && /not authenticated|unauthorized/i.test(err.message)) {
+        saveDraft();
+        router.push(loginHref);
+        return;
+      }
       setError(
         err instanceof Error
           ? err.message
@@ -180,7 +269,7 @@ export function InquiryForm({
 
         <button
           type="submit"
-          disabled={submitting}
+          disabled={submitting || isLoading}
           className="flex h-11 w-full items-center justify-center rounded-xl bg-emerald-700 px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? "Sending Inquiry..." : "Submit Inquiry"}

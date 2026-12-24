@@ -17,7 +17,8 @@ function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const nextUrl = searchParams.get("next") || "/account";
+  const explicitNext = searchParams.get("next");
+  const nextUrl = explicitNext || "/account";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,7 +28,7 @@ function LoginForm() {
       const loggedInUser = await login(email.trim(), password);
       const isAdmin = loggedInUser.roles.includes("admin");
       if (isAdmin) {
-        router.push(nextUrl.startsWith("/admin") ? nextUrl : "/admin");
+        router.push(explicitNext && explicitNext.startsWith("/") ? explicitNext : "/admin");
       } else {
         const safeCustomerTarget =
           nextUrl.startsWith("/") && !nextUrl.startsWith("/admin")
@@ -97,7 +98,14 @@ function LoginForm() {
 
       <p className="mt-6 text-center text-sm text-slate-600">
         Don&apos;t have an account?{" "}
-        <Link href="/register" className="font-bold text-emerald-700 hover:underline">
+        <Link
+          href={
+            explicitNext && explicitNext.startsWith("/")
+              ? `/register?next=${encodeURIComponent(explicitNext)}`
+              : "/register"
+          }
+          className="font-bold text-emerald-700 hover:underline"
+        >
           Register here
         </Link>
       </p>

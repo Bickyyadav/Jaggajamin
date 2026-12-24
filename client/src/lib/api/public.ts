@@ -225,5 +225,6 @@ export async function submitPublicInquiry(payload: InquiryCreatePublic): Promise
   return apiFetch<InquiryOut>("/public/inquiries", {
     method: "POST",
     body: JSON.stringify(payload),
+    retryOnUnauthorized: true,
   });
 }

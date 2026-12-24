@@ -14,6 +14,19 @@ async def test_inquiry_submission_and_admin_workflow(admin_client, client):
     assert agent_res.status_code == 201
     agent_id = agent_res.json()["id"]
 
+    # Unauthenticated users cannot submit an inquiry
+    anon_inq_res = await client.post(
+        "/api/v1/public/inquiries",
+        json={
+            "customer_name": "Anon User",
+            "email": "anon@example.com",
+            "phone": "+977-9800000000",
+            "message": "I want to inquire without logging in.",
+            "inquiry_type": "General",
+        },
+    )
+    assert anon_inq_res.status_code == 401
+
     # Register & login customer so inquiry links to user_id
     await client.post(
         "/api/v1/auth/register",
