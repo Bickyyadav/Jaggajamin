@@ -46,10 +46,29 @@ export function HeroBannerSection({
   const showOverlay = config?.show_overlay ?? true;
 
   const [slideIndex, setSlideIndex] = useState(0);
+  const [isSearchExpanded, setIsSearchExpanded] = useState(false);
   const [listingType, setListingType] = useState<string>("For Sale");
   const [propertyType, setPropertyType] = useState<string>("");
   const [locationSlug, setLocationSlug] = useState<string>("");
   const [keyword, setKeyword] = useState<string>("");
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    const updateFromScroll = () => {
+      if (!mediaQuery.matches) {
+        setIsSearchExpanded(false);
+        return;
+      }
+      setIsSearchExpanded(window.scrollY > 50);
+    };
+    updateFromScroll();
+    window.addEventListener("scroll", updateFromScroll, { passive: true });
+    mediaQuery.addEventListener("change", updateFromScroll);
+    return () => {
+      window.removeEventListener("scroll", updateFromScroll);
+      mediaQuery.removeEventListener("change", updateFromScroll);
+    };
+  }, []);
 
   useEffect(() => {
     if (activeBanners.length <= 1) return;
@@ -245,11 +264,23 @@ export function HeroBannerSection({
           </div>
         </div>
 
-        {/* Elevated Frosted Search Console */}
-        <div className="mt-10 rounded-3xl border border-white/25 bg-white/95 p-4 shadow-[0_28px_65px_-15px_rgba(2,6,23,0.55)] ring-1 ring-slate-900/5 backdrop-blur-xl sm:p-5">
+        {/* Scroll-Responsive Frosted Search Console (desktop-only animation; static full-width on mobile) */}
+        <div
+          className={cn(
+            "mx-auto mt-10 rounded-3xl border border-white/25 bg-white/95 p-4 shadow-[0_28px_65px_-15px_rgba(2,6,23,0.55)] ring-1 ring-slate-900/5 backdrop-blur-xl sm:p-5 lg:transition-all lg:duration-500 lg:ease-out",
+            isSearchExpanded
+              ? "lg:mt-8 lg:max-w-7xl lg:translate-y-0 lg:p-5"
+              : "lg:mt-12 lg:max-w-xl lg:translate-y-2 lg:p-3.5"
+          )}
+        >
           {/* Buy / Rent / Lease tabs */}
-          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
-            <div className="flex flex-wrap items-center gap-2">
+          <div
+            className={cn(
+              "mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5 lg:transition-all lg:duration-300",
+              isSearchExpanded ? "lg:mb-3.5 lg:pb-3.5" : "lg:mb-2.5 lg:pb-2.5"
+            )}
+          >
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               {LISTING_TYPES.map((item) => {
                 const selected = listingType === item.value;
                 return (
@@ -258,7 +289,10 @@ export function HeroBannerSection({
                     type="button"
                     onClick={() => setListingType(item.value)}
                     className={cn(
-                      "rounded-full px-4 py-1.5 text-xs font-bold transition-all sm:text-sm",
+                      "rounded-full px-4 py-1.5 text-xs font-bold sm:text-sm lg:transition-all",
+                      isSearchExpanded
+                        ? "lg:px-4 lg:py-1.5 lg:text-sm"
+                        : "lg:px-3 lg:py-1 lg:text-xs",
                       selected
                         ? "bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-sm"
                         : "bg-slate-100 text-slate-700 hover:bg-slate-200/80"
@@ -272,7 +306,10 @@ export function HeroBannerSection({
                 type="button"
                 onClick={() => setListingType("")}
                 className={cn(
-                  "rounded-full px-4 py-1.5 text-xs font-bold transition-all sm:text-sm",
+                  "rounded-full px-4 py-1.5 text-xs font-bold sm:text-sm lg:transition-all",
+                  isSearchExpanded
+                    ? "lg:px-4 lg:py-1.5 lg:text-sm"
+                    : "lg:px-3 lg:py-1 lg:text-xs",
                   listingType === ""
                     ? "bg-slate-900 text-white shadow-sm"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200/80"
@@ -281,7 +318,12 @@ export function HeroBannerSection({
                 All Listings
               </button>
             </div>
-            <p className="hidden text-xs font-medium text-slate-500 sm:block">
+            <p
+              className={cn(
+                "hidden text-xs font-medium text-slate-500 sm:block",
+                !isSearchExpanded && "lg:hidden"
+              )}
+            >
               Instant search across Flats, Houses, Villas, Hotels &amp; Land
             </p>
           </div>
@@ -289,11 +331,17 @@ export function HeroBannerSection({
           {/* Search Form Inputs */}
           <form
             onSubmit={handleSearchSubmit}
-            className="grid grid-cols-1 gap-3 md:grid-cols-12"
+            className="grid grid-cols-1 gap-2.5 md:grid-cols-12 md:gap-3"
           >
             {/* Keyword / Address */}
             <div className="md:col-span-4">
-              <label htmlFor="hero-keyword" className="mb-1 block text-[11px] font-bold tracking-wide text-slate-500 uppercase">
+              <label
+                htmlFor="hero-keyword"
+                className={cn(
+                  "mb-1 block text-[11px] font-bold tracking-wide text-slate-500 uppercase lg:transition-all",
+                  !isSearchExpanded && "lg:sr-only"
+                )}
+              >
                 Area or Keyword
               </label>
               <div className="relative">
@@ -304,21 +352,33 @@ export function HeroBannerSection({
                   value={keyword}
                   onChange={(e) => setKeyword(e.target.value)}
                   placeholder="Baneshwor, Bhaisepati, Pokhara..."
-                  className="h-11.5 w-full rounded-2xl border border-slate-200 bg-slate-50/80 pr-3 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className={cn(
+                    "h-11.5 w-full rounded-2xl border border-slate-200 bg-slate-50/80 pr-3 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none lg:transition-all",
+                    isSearchExpanded ? "lg:h-11.5" : "lg:h-10"
+                  )}
                 />
               </div>
             </div>
 
             {/* Property Type Selector */}
             <div className="md:col-span-3">
-              <label htmlFor="hero-property-type" className="mb-1 block text-[11px] font-bold tracking-wide text-slate-500 uppercase">
+              <label
+                htmlFor="hero-property-type"
+                className={cn(
+                  "mb-1 block text-[11px] font-bold tracking-wide text-slate-500 uppercase lg:transition-all",
+                  !isSearchExpanded && "lg:sr-only"
+                )}
+              >
                 Property Type
               </label>
               <select
                 id="hero-property-type"
                 value={propertyType}
                 onChange={(e) => setPropertyType(e.target.value)}
-                className="h-11.5 w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-3.5 text-sm font-medium text-slate-800 transition-colors focus:border-emerald-600 focus:bg-white focus:outline-none"
+                className={cn(
+                  "h-11.5 w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-3.5 text-sm font-medium text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none lg:transition-all",
+                  isSearchExpanded ? "lg:h-11.5" : "lg:h-10"
+                )}
               >
                 <option value="">All Property Types</option>
                 {PROPERTY_TYPES.map((type) => (
@@ -331,7 +391,13 @@ export function HeroBannerSection({
 
             {/* Location Selector */}
             <div className="md:col-span-3">
-              <label htmlFor="hero-location" className="mb-1 block text-[11px] font-bold tracking-wide text-slate-500 uppercase">
+              <label
+                htmlFor="hero-location"
+                className={cn(
+                  "mb-1 block text-[11px] font-bold tracking-wide text-slate-500 uppercase lg:transition-all",
+                  !isSearchExpanded && "lg:sr-only"
+                )}
+              >
                 Location
               </label>
               <div className="relative">
@@ -340,7 +406,10 @@ export function HeroBannerSection({
                   id="hero-location"
                   value={locationSlug}
                   onChange={(e) => setLocationSlug(e.target.value)}
-                  className="h-11.5 w-full rounded-2xl border border-slate-200 bg-slate-50/80 pr-3 pl-10 text-sm font-medium text-slate-800 transition-colors focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className={cn(
+                    "h-11.5 w-full rounded-2xl border border-slate-200 bg-slate-50/80 pr-3 pl-10 text-sm font-medium text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none lg:transition-all",
+                    isSearchExpanded ? "lg:h-11.5" : "lg:h-10"
+                  )}
                 >
                   <option value="">All Locations</option>
                   {locations.map((loc) => (
@@ -356,7 +425,10 @@ export function HeroBannerSection({
             <div className="flex items-end md:col-span-2">
               <button
                 type="submit"
-                className="flex h-11.5 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-700 px-5 text-sm font-bold text-white shadow-md shadow-emerald-950/15 transition-all hover:from-emerald-800 hover:to-teal-800"
+                className={cn(
+                  "flex h-11.5 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-700 px-5 text-sm font-bold text-white shadow-md shadow-emerald-950/15 hover:from-emerald-800 hover:to-teal-800 lg:transition-all",
+                  isSearchExpanded ? "lg:h-11.5" : "lg:h-10"
+                )}
               >
                 <SearchIcon className="h-4 w-4" />
                 <span>Search</span>
