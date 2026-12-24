@@ -11,6 +11,7 @@ interface SafeImageProps {
   className?: string;
   fallbackLabel?: string;
   priority?: boolean;
+  fit?: "cover" | "contain";
 }
 
 export function SafeImage({
@@ -19,6 +20,7 @@ export function SafeImage({
   className,
   fallbackLabel,
   priority = false,
+  fit = "cover",
 }: SafeImageProps) {
   const resolved = resolveMediaUrl(src);
   const [hasError, setHasError] = useState(false);
@@ -50,7 +52,7 @@ export function SafeImage({
       alt={alt}
       loading={priority ? "eager" : "lazy"}
       onError={() => setHasError(true)}
-      className={cn("object-cover", className)}
+      className={cn(fit === "contain" ? "object-contain" : "object-cover", className)}
     />
   );
 }

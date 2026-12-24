@@ -78,9 +78,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!isLoginRoute && !isLoading && !isAdminUser) {
-      router.replace(`/admin/login?next=${encodeURIComponent(pathname || "/admin")}`);
+      router.replace("/");
     }
-  }, [isAdminUser, isLoading, isLoginRoute, pathname, router]);
+  }, [isAdminUser, isLoading, isLoginRoute, router]);
 
   if (isLoginRoute) {
     return <>{children}</>;
@@ -88,7 +88,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   const handleLogout = async () => {
     await logout();
-    router.replace("/admin/login");
+    router.replace("/");
   };
 
   if (isLoading || !isAdminUser) {
@@ -101,10 +101,10 @@ export function AdminShell({ children }: { children: ReactNode }) {
               Verifying administrator session...
             </p>
             <Link
-              href="/admin/login"
+              href="/"
               className="mt-4 inline-block text-xs font-bold text-emerald-700 hover:underline"
             >
-              Go to Admin Login
+              Return to Home
             </Link>
           </div>
           <div className="hidden" aria-hidden="true">

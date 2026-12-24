@@ -67,6 +67,7 @@ export function HeaderClient({
   };
 
   const userInitial = user?.full_name?.trim()?.charAt(0)?.toUpperCase() || "U";
+  const isAdmin = Boolean(user?.roles?.includes("admin"));
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/75 bg-white/88 shadow-[0_6px_28px_-12px_rgba(15,23,42,0.12)] backdrop-blur-xl">
@@ -170,6 +171,14 @@ export function HeaderClient({
 
           {user ? (
             <div className="hidden items-center gap-2 sm:flex">
+              {isAdmin ? (
+                <Link
+                  href="/admin"
+                  className="inline-flex h-9.5 items-center gap-1.5 rounded-full bg-emerald-50 px-3.5 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200/80 transition-all hover:bg-emerald-700 hover:text-white"
+                >
+                  Admin Panel
+                </Link>
+              ) : null}
               <Link
                 href="/account"
                 className="inline-flex h-9.5 items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3 text-xs font-semibold text-slate-700 shadow-2xs transition-all hover:border-rose-200 hover:bg-rose-50/60 hover:text-rose-700"
@@ -254,6 +263,15 @@ export function HeaderClient({
             <div className="mt-4 border-t border-slate-100 pt-4">
               {user ? (
                 <div className="space-y-2">
+                  {isAdmin ? (
+                    <Link
+                      href="/admin"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center justify-center rounded-2xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-800"
+                    >
+                      Open Admin Panel
+                    </Link>
+                  ) : null}
                   <Link
                     href="/account"
                     onClick={() => setMobileOpen(false)}

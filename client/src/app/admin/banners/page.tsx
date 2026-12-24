@@ -263,10 +263,11 @@ export default function AdminBannersPage() {
                 key={banner.id}
                 className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs"
               >
-                <div className="aspect-[16/6] w-full bg-slate-100">
+                <div className="aspect-[16/7] w-full bg-slate-950/90">
                   <SafeImage
                     src={banner.desktop_image}
                     alt={banner.title}
+                    fit="contain"
                     className="h-full w-full"
                   />
                 </div>

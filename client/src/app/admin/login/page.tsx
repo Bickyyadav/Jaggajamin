@@ -6,6 +6,7 @@ import { Suspense, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { loginAdmin } from "@/lib/api/admin";
 import { BrandMarkIcon, ShieldCheckIcon } from "@/components/icons/Icons";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 
 function AdminLoginForm() {
   const router = useRouter();
@@ -80,13 +81,11 @@ function AdminLoginForm() {
           <label className="mb-1.5 block text-xs font-semibold text-slate-700">
             Password
           </label>
-          <input
-            type="password"
+          <PasswordInput
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter admin password"
-            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
           />
         </div>
 

@@ -70,21 +70,38 @@ export function HeroBannerSection({
 
   return (
     <section className="relative isolate overflow-hidden bg-slate-950">
-      {/* Background image or architectural fallback */}
+      {/* Background image (full image visible via object-contain + ambient blurred fill) */}
       <div className="absolute inset-0 -z-10">
         {desktopImg ? (
           <>
+            <div className="h-full w-full bg-[radial-gradient(circle_at_top_right,_#0f766e_0%,_#0f172a_52%,_#020617_100%)]" />
+            {/* Ambient blurred fill so sides blend smoothly on any aspect ratio */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={desktopImg}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 hidden h-full w-full scale-110 object-cover opacity-35 blur-2xl md:block"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={mobileImg || desktopImg}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 block h-full w-full scale-110 object-cover opacity-35 blur-2xl md:hidden"
+            />
+            {/* Full uncropped foreground image */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={desktopImg}
               alt={heading}
-              className="hidden h-full w-full object-cover md:block"
+              className="absolute inset-0 hidden h-full w-full object-contain object-center md:block"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={mobileImg || desktopImg}
               alt={heading}
-              className="block h-full w-full object-cover md:hidden"
+              className="absolute inset-0 block h-full w-full object-contain object-center md:hidden"
             />
           </>
         ) : (

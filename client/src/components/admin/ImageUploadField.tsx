@@ -81,6 +81,7 @@ export function ImageUploadField({
               key={value}
               src={value}
               alt={altText || label}
+              fit="contain"
               className="h-full w-full"
             />
           </div>

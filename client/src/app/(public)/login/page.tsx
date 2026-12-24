@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { BrandMarkIcon } from "@/components/icons/Icons";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 
 function LoginForm() {
   const router = useRouter();
@@ -23,8 +24,17 @@ function LoginForm() {
     setError(null);
     setSubmitting(true);
     try {
-      await login(email.trim(), password);
-      router.push(nextUrl.startsWith("/") ? nextUrl : "/account");
+      const loggedInUser = await login(email.trim(), password);
+      const isAdmin = loggedInUser.roles.includes("admin");
+      if (isAdmin) {
+        router.push(nextUrl.startsWith("/admin") ? nextUrl : "/admin");
+      } else {
+        const safeCustomerTarget =
+          nextUrl.startsWith("/") && !nextUrl.startsWith("/admin")
+            ? nextUrl
+            : "/";
+        router.push(safeCustomerTarget);
+      }
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Invalid email or password");
@@ -68,13 +78,11 @@ function LoginForm() {
           <label className="mb-1.5 block text-xs font-semibold text-slate-700">
             Password
           </label>
-          <input
-            type="password"
+          <PasswordInput
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter your password"
-            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
           />
         </div>
 
