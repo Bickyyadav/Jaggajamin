@@ -29,7 +29,7 @@ export default function RegisterPage() {
         phone: phone.trim() || undefined,
         password,
       });
-      router.push("/account");
+      router.push("/");
       router.refresh();
     } catch (err) {
       setError(
