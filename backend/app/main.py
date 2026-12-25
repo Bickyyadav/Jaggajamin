@@ -9,7 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.api.v1.router import api_v1_router
 from app.core.config import get_settings
 from app.core.logging import setup_logging
-from app.db.session import dispose_engine, ping_database
+from app.db.session import dispose_engine
 from app.middleware.error_handler import register_exception_handlers
 from app.middleware.request_logger import RequestLoggerMiddleware
 
@@ -52,16 +52,6 @@ def create_application() -> FastAPI:
     def health_check() -> dict[str, str]:
         return {"status": "ok"}
 
-    @application.get("/health/db", tags=["Health"])
-    async def database_health_check() -> dict[str, str]:
-        try:
-            await ping_database()
-        except SQLAlchemyError as exc:
-            raise HTTPException(
-                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail=f"Database unavailable: {exc}",
-            ) from exc
-        return {"status": "ok", "database": "postgresql"}
 
     return application
 

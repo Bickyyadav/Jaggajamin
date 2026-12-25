@@ -58,13 +58,6 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
             raise
 
 
-async def ping_database() -> bool:
-    """Verify database connectivity using a lightweight SELECT 1."""
-    engine = get_engine()
-    async with engine.connect() as connection:
-        await connection.execute(text("SELECT 1"))
-    return True
-
 
 async def dispose_engine() -> None:
     """Close database connection pool cleanly on application shutdown."""

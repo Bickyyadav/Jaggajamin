@@ -16,7 +16,6 @@ from app.schemas.inquiry import (
     InquiryOut,
     InquiryStatusUpdate,
 )
-from app.utils.email import send_inquiry_notification
 from app.utils.pagination import get_pagination_offset
 
 inquiry_repo = InquiryRepository()
@@ -32,24 +31,18 @@ async def create_inquiry(
 ) -> InquiryOut:
     """Create a public inquiry, linking property/agent and optionally the authenticated user."""
     assigned_agent_id = payload.assigned_agent_id
-    property_title: str | None = None
-    recipient_email: str | None = None
 
     if payload.property_id is not None:
         prop = await property_repo.get_by_id_full(db, payload.property_id)
         if prop is None or prop.status != PropertyStatus.PUBLISHED.value:
             raise BadRequestException("Referenced property is not available")
-        property_title = prop.title
         if assigned_agent_id is None and prop.agent_id is not None:
             assigned_agent_id = prop.agent_id
-        if prop.agent is not None:
-            recipient_email = prop.agent.email
 
     if assigned_agent_id is not None:
         agent = await agent_repo.get_by_id(db, assigned_agent_id)
         if agent is None or not agent.is_active:
             raise BadRequestException("Selected agent is not available")
-        recipient_email = agent.email
 
     inquiry = Inquiry(
         property_id=payload.property_id,
@@ -64,14 +57,6 @@ async def create_inquiry(
     )
     db.add(inquiry)
     await db.commit()
-
-    if recipient_email:
-        await send_inquiry_notification(
-            recipient_email=recipient_email,
-            customer_name=inquiry.customer_name,
-            property_title=property_title,
-            message=inquiry.message,
-        )
 
     loaded = await inquiry_repo.get_by_id_full(db, inquiry.id)
     assert loaded is not None

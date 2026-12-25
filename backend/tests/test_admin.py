@@ -87,22 +87,50 @@ async def test_single_admin_enforcement_dashboard_users_and_media_upload(
     assert del_res.status_code == 200
 
 
-def test_settings_requires_database_url_from_env(monkeypatch, tmp_path):
-    monkeypatch.delenv("DATABASE_URL", raising=False)
+def test_settings_requires_essential_fields_from_env(monkeypatch, tmp_path):
+    for key in ("DATABASE_URL", "JWT_SECRET_KEY", "CORS_ORIGINS"):
+        monkeypatch.delenv(key, raising=False)
+
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
     with pytest.raises(ValidationError):
-        Settings(_env_file=None, DATABASE_URL="   ")
+        Settings(
+            _env_file=None,
+            DATABASE_URL="   ",
+            JWT_SECRET_KEY="test-secret-key-at-least-32-bytes-long",
+            CORS_ORIGINS="http://localhost:3000",
+        )
+
+    with pytest.raises(ValidationError):
+        Settings(
+            _env_file=None,
+            DATABASE_URL="postgresql+asyncpg://user:pass@localhost:5432/testdb",
+            JWT_SECRET_KEY="   ",
+            CORS_ORIGINS="http://localhost:3000",
+        )
+
+    with pytest.raises(ValidationError):
+        Settings(
+            _env_file=None,
+            DATABASE_URL="postgresql+asyncpg://user:pass@localhost:5432/testdb",
+            JWT_SECRET_KEY="test-secret-key-at-least-32-bytes-long",
+            CORS_ORIGINS=" , ",
+        )
 
     env_file = tmp_path / ".env"
     env_file.write_text(
         'DATABASE_URL="postgresql+asyncpg://user:pass@localhost:5432/testdb"\n'
+        'JWT_SECRET_KEY="super-secret-from-env-file-32-chars"\n'
+        'CORS_ORIGINS="http://localhost:3000,http://127.0.0.1:3000"\n'
         'ADMIN_EMAIL="owner@example.com"\n'
         'ADMIN_PASSWORD="StrongPassword123!"\n',
         encoding="utf-8",
     )
     loaded = Settings(_env_file=env_file)
     assert loaded.DATABASE_URL == "postgresql+asyncpg://user:pass@localhost:5432/testdb"
+    assert loaded.JWT_SECRET_KEY == "super-secret-from-env-file-32-chars"
+    assert loaded.cors_origins_list == ["http://localhost:3000", "http://127.0.0.1:3000"]
     assert loaded.admin_email == "owner@example.com"
     assert loaded.admin_password == "StrongPassword123!"
 

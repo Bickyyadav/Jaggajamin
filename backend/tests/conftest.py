@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 # Configure test settings before importing app modules
 _TEST_UPLOAD_DIR = tempfile.mkdtemp(prefix="jjn_uploads_")
 os.environ.setdefault("DATABASE_URL", "sqlite+aiosqlite:///:memory:")
+os.environ.setdefault("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")
 os.environ.setdefault("JWT_SECRET_KEY", "test-secret-key-at-least-32-bytes-long")
 os.environ.setdefault("JWT_REFRESH_SECRET_KEY", "test-refresh-key-at-least-32-bytes-long")
 os.environ["UPLOAD_DIR"] = _TEST_UPLOAD_DIR

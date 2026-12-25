@@ -21,8 +21,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str
     DB_ECHO: bool = False
 
-    # JWT & Cookies
-    JWT_SECRET_KEY: str = "dev-only-change-this-access-secret-key-32bytes"
+    # JWT & Cookies (JWT_SECRET_KEY must be provided via .env or environment)
+    JWT_SECRET_KEY: str
     JWT_REFRESH_SECRET_KEY: str = ""
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
@@ -33,10 +33,10 @@ class Settings(BaseSettings):
     AUTH_COOKIE_SECURE: bool = False
     AUTH_COOKIE_SAMESITE: Literal["lax", "strict", "none"] = "lax"
 
-    # CORS
-    CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
+    # CORS (must be provided via .env or environment)
+    CORS_ORIGINS: str
 
-    # Single Admin Seed (used only by CLI seed script / explicit init)
+    # Single Admin Seed (imported from .env; used only by CLI seed script)
     ADMIN_EMAIL: str = ""
     ADMIN_PASSWORD: str = ""
     ADMIN_FULL_NAME: str = ""
@@ -48,6 +48,7 @@ class Settings(BaseSettings):
     SUPER_ADMIN_FULL_NAME: str = ""
     SUPER_ADMIN_PHONE: str = ""
 
+
     # Cloudinary & Local Uploads
     CLOUDINARY_URL: str = ""
     CLOUDINARY_CLOUD_NAME: str = ""
@@ -57,12 +58,6 @@ class Settings(BaseSettings):
     UPLOAD_DIR: str = "uploads"
     MAX_UPLOAD_SIZE_MB: int = 5
 
-    # Email (optional SMTP)
-    SMTP_HOST: str = ""
-    SMTP_PORT: int = 587
-    SMTP_USER: str = ""
-    SMTP_PASSWORD: str = ""
-    SMTP_FROM_EMAIL: str = "noreply@jaggajaminnepal.com"
 
     model_config = SettingsConfigDict(
         env_file=BACKEND_DIR / ".env",
@@ -77,6 +72,22 @@ class Settings(BaseSettings):
         if not cleaned:
             raise ValueError("DATABASE_URL must be configured in .env")
         return cleaned
+
+    @field_validator("JWT_SECRET_KEY")
+    @classmethod
+    def validate_jwt_secret_key(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("JWT_SECRET_KEY must be configured in .env")
+        return cleaned
+
+    @field_validator("CORS_ORIGINS")
+    @classmethod
+    def validate_cors_origins(cls, value: str) -> str:
+        origins = [origin.strip() for origin in value.split(",") if origin.strip()]
+        if not origins:
+            raise ValueError("CORS_ORIGINS must be configured in .env")
+        return value.strip()
 
     @field_validator("AUTH_COOKIE_SAMESITE", mode="before")
     @classmethod
