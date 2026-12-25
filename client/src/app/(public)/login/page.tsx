@@ -18,7 +18,7 @@ function LoginForm() {
   const [submitting, setSubmitting] = useState(false);
 
   const explicitNext = searchParams.get("next");
-  const nextUrl = explicitNext || "/account";
+  const nextUrl = explicitNext || "/";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

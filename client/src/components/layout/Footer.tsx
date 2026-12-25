@@ -122,13 +122,14 @@ export async function Footer() {
   );
 
   return (
-    <footer className="relative mt-auto overflow-hidden border-t border-slate-200/90 bg-gradient-to-b from-white via-white to-slate-50/90 text-slate-600">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent" />
+    <footer className="relative mt-auto overflow-hidden border-t border-slate-200/90 bg-gradient-to-b from-[#eaf1ef] via-[#f3f7f6] to-[#f9fbfa] text-slate-600">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
+      <div className="pointer-events-none absolute -top-24 right-1/4 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl" />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
-        {/* Top Brand + Trust & Social Bar */}
-        <div className="flex flex-col justify-between gap-5 border-b border-slate-200/80 pb-8 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-4">
+      <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        {/* Top Brand + Popular Hubs & Social Bar */}
+        <div className="flex flex-col justify-between gap-4 border-b border-slate-200/80 pb-5 sm:pb-7 lg:flex-row lg:items-center">
+          <div className="flex flex-wrap items-center gap-3.5">
             <Link href="/" className="group inline-flex items-center gap-3 text-slate-950">
               {logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -152,57 +153,71 @@ export async function Footer() {
               </div>
             </Link>
 
-            <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3 py-1 text-[11px] font-semibold text-emerald-800 md:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200/80 bg-white/90 px-3 py-1 text-[11px] font-semibold text-emerald-800 shadow-2xs md:inline-flex">
               <ShieldCheckIcon className="h-3.5 w-3.5 text-emerald-600" />
               <span>Verified Lalpurja &amp; NPR Listings</span>
             </span>
           </div>
 
-          {socialEntries.length > 0 ? (
-            <div className="flex items-center gap-2">
-              {socialEntries.map(([key, href]) => (
-                <a
-                  key={key}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={SOCIAL_LABELS[key.toLowerCase()] || key}
-                  title={SOCIAL_LABELS[key.toLowerCase()] || key}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/90 bg-white text-slate-500 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
+          <div className="hidden flex-wrap items-center gap-3 sm:flex">
+            <div className="hidden items-center gap-1.5 sm:flex">
+              {["Kathmandu", "Pokhara", "Lalitpur", "Chitwan"].map((city) => (
+                <Link
+                  key={city}
+                  href={`/properties?location_slug=${encodeURIComponent(city.toLowerCase())}`}
+                  className="rounded-full border border-slate-200/80 bg-white/75 px-3 py-1 text-[11px] font-semibold text-slate-600 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800"
                 >
-                  <SocialIcon network={key} />
-                </a>
+                  {city}
+                </Link>
               ))}
             </div>
-          ) : null}
+
+            {socialEntries.length > 0 ? (
+              <div className="hidden items-center gap-2 sm:flex">
+                {socialEntries.map(([key, href]) => (
+                  <a
+                    key={key}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={SOCIAL_LABELS[key.toLowerCase()] || key}
+                    title={SOCIAL_LABELS[key.toLowerCase()] || key}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/90 bg-white text-slate-500 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-600 hover:text-white"
+                  >
+                    <SocialIcon network={key} />
+                  </a>
+                ))}
+              </div>
+            ) : null}
+          </div>
         </div>
 
         {/* Main 4-Column Minimalist Grid */}
-        <div className="mt-10 grid grid-cols-2 gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-6 grid grid-cols-2 gap-7 sm:mt-9 lg:grid-cols-12 lg:gap-10">
           {/* About & Direct Advisor Card */}
           <div className="col-span-2 lg:col-span-4">
             <p className="max-w-sm text-sm leading-relaxed text-slate-500">
               {aboutText}
             </p>
 
-            <div className="mt-5 max-w-sm rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4">
-              <p className="text-xs font-bold text-slate-900">
+            <div className="mt-5 max-w-sm rounded-2xl border border-slate-200/90 border-l-4 border-l-emerald-600 bg-white p-4.5 shadow-[0_8px_28px_-14px_rgba(15,23,42,0.1)]">
+              <p className="text-xs font-extrabold text-slate-900">
                 Looking for a Flat, Villa, or Land?
               </p>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-slate-500">
                 Schedule a verified site visit with our local advisors.
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="mt-3.5 flex flex-wrap items-center gap-2">
                 <Link
                   href="/properties"
-                  className="group inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-emerald-700"
+                  className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-700 to-teal-700 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition-all hover:from-emerald-800 hover:to-teal-800"
                 >
                   <span>Explore Listings</span>
                   <ArrowRightIcon className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-300 hover:text-emerald-800"
+                  className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800"
                 >
                   Contact Us
                 </Link>
@@ -222,7 +237,7 @@ export async function Footer() {
                     href={link.url}
                     target={link.openInNewTab ? "_blank" : undefined}
                     rel={link.openInNewTab ? "noopener noreferrer" : undefined}
-                    className="group inline-flex items-center gap-2 text-slate-500 transition-colors hover:text-emerald-700"
+                    className="group inline-flex items-center gap-2 text-slate-600 transition-all hover:translate-x-0.5 hover:text-emerald-700"
                   >
                     <span className="h-1 w-1 rounded-full bg-slate-300 transition-all group-hover:w-2 group-hover:bg-emerald-600" />
                     <span>{link.label}</span>
@@ -242,7 +257,7 @@ export async function Footer() {
                 <li key={cat.href}>
                   <Link
                     href={cat.href}
-                    className="group inline-flex items-center gap-2 text-slate-500 transition-colors hover:text-emerald-700"
+                    className="group inline-flex items-center gap-2 text-slate-600 transition-all hover:translate-x-0.5 hover:text-emerald-700"
                   >
                     <span className="h-1 w-1 rounded-full bg-slate-300 transition-all group-hover:w-2 group-hover:bg-emerald-600" />
                     <span>{cat.name}</span>
@@ -252,57 +267,77 @@ export async function Footer() {
             </ul>
           </div>
 
-          {/* Contact Details */}
+          {/* Contact Card */}
           <div className="col-span-2 lg:col-span-3">
-            <h3 className="text-[11px] font-bold tracking-[0.14em] text-slate-900 uppercase">
-              Contact
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm text-slate-600">
-              <li className="flex items-start gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-emerald-200/70 bg-emerald-50 text-emerald-700">
-                  <MapPinIcon className="h-4 w-4" />
-                </span>
-                <span className="pt-1 text-xs leading-relaxed text-slate-600">
-                  {siteSettings?.address || "Kathmandu, Nepal"}
-                </span>
-              </li>
-              {siteSettings?.phone ? (
-                <li className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-emerald-200/70 bg-emerald-50 text-emerald-700">
-                    <PhoneIcon className="h-4 w-4" />
+            <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_8px_28px_-14px_rgba(15,23,42,0.08)]">
+              <h3 className="text-[11px] font-bold tracking-[0.14em] text-slate-900 uppercase">
+                Contact Desk
+              </h3>
+              <ul className="mt-4 space-y-3 text-sm text-slate-600">
+                <li className="flex items-start gap-2.5">
+                  <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70">
+                    <MapPinIcon className="h-3.5 w-3.5" />
                   </span>
+                  <span className="pt-0.5 text-xs leading-relaxed text-slate-600">
+                    {siteSettings?.address || "Kathmandu, Nepal"}
+                  </span>
+                </li>
+                {siteSettings?.phone ? (
+                  <li className="flex items-center gap-2.5">
+                    <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70">
+                      <PhoneIcon className="h-3.5 w-3.5" />
+                    </span>
+                    <a
+                      href={`tel:${siteSettings.phone.replace(/\s+/g, "")}`}
+                      className="text-xs font-semibold text-slate-700 transition-colors hover:text-emerald-700"
+                    >
+                      {siteSettings.phone}
+                    </a>
+                  </li>
+                ) : null}
+                {siteSettings?.whatsapp ? (
+                  <li className="flex items-center gap-2.5">
+                    <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70">
+                      <PhoneIcon className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="text-xs font-medium text-slate-600">
+                      WhatsApp: {siteSettings.whatsapp}
+                    </span>
+                  </li>
+                ) : null}
+                {siteSettings?.contact_email ? (
+                  <li className="flex items-center gap-2.5">
+                    <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70">
+                      <MailIcon className="h-3.5 w-3.5" />
+                    </span>
+                    <a
+                      href={`mailto:${siteSettings.contact_email}`}
+                      className="truncate text-xs font-medium text-slate-600 transition-colors hover:text-emerald-700"
+                    >
+                      {siteSettings.contact_email}
+                    </a>
+                  </li>
+                ) : null}
+              </ul>
+            </div>
+
+            {socialEntries.length > 0 ? (
+              <div className="mt-5 flex items-center justify-center gap-2.5 sm:hidden">
+                {socialEntries.map(([key, href]) => (
                   <a
-                    href={`tel:${siteSettings.phone.replace(/\s+/g, "")}`}
-                    className="text-xs font-medium text-slate-600 transition-colors hover:text-emerald-700"
+                    key={`mobile-${key}`}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={SOCIAL_LABELS[key.toLowerCase()] || key}
+                    title={SOCIAL_LABELS[key.toLowerCase()] || key}
+                    className="flex h-9.5 w-9.5 items-center justify-center rounded-full border border-slate-200/90 bg-white text-slate-500 shadow-2xs transition-all hover:border-emerald-300 hover:bg-emerald-600 hover:text-white"
                   >
-                    {siteSettings.phone}
+                    <SocialIcon network={key} />
                   </a>
-                </li>
-              ) : null}
-              {siteSettings?.whatsapp ? (
-                <li className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-emerald-200/70 bg-emerald-50 text-emerald-700">
-                    <PhoneIcon className="h-4 w-4" />
-                  </span>
-                  <span className="text-xs font-medium text-slate-600">
-                    WhatsApp: {siteSettings.whatsapp}
-                  </span>
-                </li>
-              ) : null}
-              {siteSettings?.contact_email ? (
-                <li className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-emerald-200/70 bg-emerald-50 text-emerald-700">
-                    <MailIcon className="h-4 w-4" />
-                  </span>
-                  <a
-                    href={`mailto:${siteSettings.contact_email}`}
-                    className="truncate text-xs font-medium text-slate-600 transition-colors hover:text-emerald-700"
-                  >
-                    {siteSettings.contact_email}
-                  </a>
-                </li>
-              ) : null}
-            </ul>
+                ))}
+              </div>
+            ) : null}
           </div>
         </div>
 
@@ -337,7 +372,7 @@ export async function Footer() {
 
 export function FooterFallback() {
   return (
-    <footer className="mt-auto border-t border-slate-200/90 bg-white py-10 text-slate-500">
+    <footer className="mt-auto border-t border-slate-200 bg-[#f2f6f5] py-10 text-slate-500">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
           <span className="text-sm font-bold text-slate-900">JaggaJamin Nepal</span>
