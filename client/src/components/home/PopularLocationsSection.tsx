@@ -64,7 +64,8 @@ export function PopularLocationsSection({
 
       const maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
       const stickyHeight = sticky.offsetHeight;
-      const nextWrapperHeight = maxShift > 0 ? stickyHeight + maxShift : null;
+      const runway = maxShift > 0 ? Math.max(240, Math.round(maxShift * 0.75)) : 0;
+      const nextWrapperHeight = runway > 0 ? stickyHeight + runway : null;
 
       let nextTranslateX = 0;
       let nextProgress = 0;
@@ -104,6 +105,11 @@ export function PopularLocationsSection({
 
   if (items.length === 0) return null;
 
+  const activeIdx = Math.min(
+    items.length - 1,
+    Math.floor(mobileState.progress * items.length)
+  );
+
   return (
     <div
       ref={wrapperRef}
@@ -116,7 +122,7 @@ export function PopularLocationsSection({
     >
       <section
         ref={stickyRef}
-        className="sticky top-17 flex min-h-[calc(100svh-4.25rem)] flex-col justify-center bg-slate-50 py-10 sm:static sm:block sm:min-h-0 sm:py-20"
+        className="sticky top-17 bg-slate-50 py-6 sm:static sm:py-20"
       >
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
@@ -132,7 +138,7 @@ export function PopularLocationsSection({
 
           <div
             ref={viewportRef}
-            className="mt-8 overflow-hidden sm:mt-10 sm:overflow-visible"
+            className="mt-5 overflow-hidden sm:mt-10 sm:overflow-visible"
           >
             <div
               ref={trackRef}
@@ -149,9 +155,9 @@ export function PopularLocationsSection({
                   <Link
                     key={loc.id}
                     href={`/properties?location_slug=${encodeURIComponent(loc.slug)}`}
-                    className="group relative w-[76vw] max-w-[290px] shrink-0 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_6px_24px_-8px_rgba(15,23,42,0.1)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/70 hover:shadow-[0_22px_44px_-14px_rgba(6,78,59,0.2)] sm:w-auto sm:max-w-none sm:shrink"
+                    className="group relative w-[78vw] max-w-[300px] shrink-0 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_6px_24px_-8px_rgba(15,23,42,0.1)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/70 hover:shadow-[0_22px_44px_-14px_rgba(6,78,59,0.2)] sm:w-auto sm:max-w-none sm:shrink"
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                    <div className="relative aspect-[5/4] w-full overflow-hidden bg-slate-200 sm:aspect-[4/3]">
                       <SafeImage
                         src={loc.image}
                         alt={loc.name}
@@ -188,16 +194,33 @@ export function PopularLocationsSection({
           </div>
 
           {mobileState.isMobile && mobileState.wrapperHeight !== null ? (
-            <div className="mt-5 flex items-center gap-3 sm:hidden">
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200">
-                <div
-                  style={{ width: `${Math.max(15, mobileState.progress * 100)}%` }}
-                  className="h-full rounded-full bg-emerald-600 transition-[width] duration-75"
-                />
+            <div className="mt-5 space-y-3 sm:hidden">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {items.map((loc, idx) => (
+                  <Link
+                    key={`pill-${loc.id}`}
+                    href={`/properties?location_slug=${encodeURIComponent(loc.slug)}`}
+                    className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${
+                      idx === activeIdx
+                        ? "bg-emerald-700 text-white shadow-xs"
+                        : "border border-slate-200 bg-white text-slate-600"
+                    }`}
+                  >
+                    {loc.name}
+                  </Link>
+                ))}
               </div>
-              <span className="text-[11px] font-semibold text-slate-500">
-                Scroll to explore all
-              </span>
+              <div className="flex items-center gap-3">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200">
+                  <div
+                    style={{ width: `${Math.max(15, mobileState.progress * 100)}%` }}
+                    className="h-full rounded-full bg-emerald-600 transition-[width] duration-75"
+                  />
+                </div>
+                <span className="text-[11px] font-semibold text-slate-500">
+                  {activeIdx + 1} / {items.length}
+                </span>
+              </div>
             </div>
           ) : null}
         </div>

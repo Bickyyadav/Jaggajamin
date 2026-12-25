@@ -26,7 +26,7 @@ export function PropertyGridSection({
   const viewAllLink = config?.view_all_link || defaultViewAllHref;
 
   return (
-    <section className={`py-16 sm:py-20 ${backgroundClassName}`}>
+    <section className={`py-10 sm:py-20 ${backgroundClassName}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={eyebrow}

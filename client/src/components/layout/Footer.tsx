@@ -2,28 +2,30 @@ import Link from "next/link";
 import { getPublicCategories, getPublicMenus, getSiteSettings } from "@/lib/api/public";
 import { resolveMediaUrl } from "@/lib/config";
 import {
+  ArrowRightIcon,
   BrandMarkIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
+  ShieldCheckIcon,
 } from "@/components/icons/Icons";
 
 const DEFAULT_FOOTER_LINKS = [
   { label: "Home", url: "/" },
   { label: "All Properties", url: "/properties" },
-  { label: "Properties for Sale", url: "/properties?listing_type=For+Sale" },
-  { label: "Properties for Rent", url: "/properties?listing_type=For+Rent" },
+  { label: "Buy", url: "/properties?listing_type=For+Sale" },
+  { label: "Rent", url: "/properties?listing_type=For+Rent" },
   { label: "Our Agents", url: "/agents" },
   { label: "About Us", url: "/about" },
   { label: "Contact Us", url: "/contact" },
 ];
 
 const DEFAULT_CATEGORY_LINKS = [
-  { name: "Houses", href: "/properties?property_type=House" },
-  { name: "Land & Plots", href: "/properties?property_type=Land" },
-  { name: "Apartments", href: "/properties?property_type=Apartment" },
-  { name: "Commercial Spaces", href: "/properties?property_type=Commercial" },
+  { name: "Flats & Floors", href: "/properties?property_type=Flat" },
+  { name: "Residential Houses", href: "/properties?property_type=House" },
   { name: "Villas", href: "/properties?property_type=Villa" },
+  { name: "Hotels & Resorts", href: "/properties?property_type=Hotel" },
+  { name: "Land & Plots", href: "/properties?property_type=Land" },
 ];
 
 const SOCIAL_LABELS: Record<string, string> = {
@@ -31,9 +33,46 @@ const SOCIAL_LABELS: Record<string, string> = {
   instagram: "Instagram",
   youtube: "YouTube",
   linkedin: "LinkedIn",
-  twitter: "X (Twitter)",
+  twitter: "X",
   tiktok: "TikTok",
 };
+
+function SocialIcon({ network }: { network: string }) {
+  switch (network.toLowerCase()) {
+    case "facebook":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+          <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9Z" />
+        </svg>
+      );
+    case "instagram":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-4 w-4" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "youtube":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+          <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.4-4.8ZM10 15.2V8.8l5.5 3.2-5.5 3.2Z" />
+        </svg>
+      );
+    case "linkedin":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+          <path d="M6.9 8.5a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8ZM5.3 19.5V10h3.2v9.5H5.3Zm5.2 0V10h3.1v1.3h.1c.4-.8 1.5-1.6 3-1.6 3.2 0 3.8 2.1 3.8 4.8v5h-3.2v-4.4c0-1.1 0-2.4-1.5-2.4s-1.7 1.1-1.7 2.3v4.5h-3.6Z" />
+        </svg>
+      );
+    default:
+      return (
+        <span className="text-[11px] font-bold uppercase">
+          {network.slice(0, 2)}
+        </span>
+      );
+  }
+}
 
 export async function Footer() {
   const [siteSettings, footerMenus, categories] = await Promise.all([
@@ -48,7 +87,7 @@ export async function Footer() {
     (typeof siteSettings?.footer_content?.about_text === "string" &&
       siteSettings.footer_content.about_text) ||
     siteSettings?.tagline ||
-    "Discover verified homes, land, apartments, and commercial properties across Nepal with trusted real estate advisors.";
+    "Discover verified flats, houses, villas, hotels, and land across Nepal with trusted advisors.";
 
   const copyrightText =
     (typeof siteSettings?.footer_content?.copyright === "string" &&
@@ -60,14 +99,15 @@ export async function Footer() {
       ?.filter((item) => item.is_visible)
       .sort((a, b) => a.sort_order - b.sort_order) || [];
 
-  const quickLinks =
+  const quickLinks = (
     footerMenuItems.length > 0
       ? footerMenuItems.map((item) => ({
           label: item.label,
           url: item.url,
           openInNewTab: item.open_in_new_tab,
         }))
-      : DEFAULT_FOOTER_LINKS.map((item) => ({ ...item, openInNewTab: false }));
+      : DEFAULT_FOOTER_LINKS.map((item) => ({ ...item, openInNewTab: false }))
+  ).slice(0, 6);
 
   const categoryLinks =
     categories.length > 0
@@ -82,51 +122,98 @@ export async function Footer() {
   );
 
   return (
-    <footer className="relative mt-auto overflow-hidden border-t border-slate-800 bg-slate-950 text-slate-300">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
-          {/* Brand & About */}
-          <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-2.5 text-white">
+    <footer className="relative mt-auto overflow-hidden border-t border-slate-200/90 bg-gradient-to-b from-white via-white to-slate-50/90 text-slate-600">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/40 to-transparent" />
+
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        {/* Top Brand + Trust & Social Bar */}
+        <div className="flex flex-col justify-between gap-5 border-b border-slate-200/80 pb-8 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/" className="group inline-flex items-center gap-3 text-slate-950">
               {logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={logoUrl}
                   alt={brandName}
-                  className="h-9 w-auto max-w-[160px] object-contain"
+                  className="h-9.5 w-auto max-w-[155px] object-contain"
                 />
               ) : (
-                <BrandMarkIcon className="h-9 w-9 text-emerald-600" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white shadow-sm shadow-emerald-950/15 transition-transform duration-200 group-hover:scale-105">
+                  <BrandMarkIcon className="h-6 w-6 text-white" />
+                </div>
               )}
-              <span className="text-lg font-extrabold tracking-tight">{brandName}</span>
+              <div className="flex flex-col leading-none">
+                <span className="text-base font-extrabold tracking-tight text-slate-950 sm:text-lg">
+                  {brandName}
+                </span>
+                <span className="mt-1 text-[10px] font-bold tracking-[0.16em] text-emerald-700 uppercase">
+                  Verified Properties
+                </span>
+              </div>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+
+            <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3 py-1 text-[11px] font-semibold text-emerald-800 md:inline-flex">
+              <ShieldCheckIcon className="h-3.5 w-3.5 text-emerald-600" />
+              <span>Verified Lalpurja &amp; NPR Listings</span>
+            </span>
+          </div>
+
+          {socialEntries.length > 0 ? (
+            <div className="flex items-center gap-2">
+              {socialEntries.map(([key, href]) => (
+                <a
+                  key={key}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={SOCIAL_LABELS[key.toLowerCase()] || key}
+                  title={SOCIAL_LABELS[key.toLowerCase()] || key}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/90 bg-white text-slate-500 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
+                >
+                  <SocialIcon network={key} />
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </div>
+
+        {/* Main 4-Column Minimalist Grid */}
+        <div className="mt-10 grid grid-cols-2 gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* About & Direct Advisor Card */}
+          <div className="col-span-2 lg:col-span-4">
+            <p className="max-w-sm text-sm leading-relaxed text-slate-500">
               {aboutText}
             </p>
 
-            {/* Social Media */}
-            {socialEntries.length > 0 ? (
-              <div className="mt-6 flex flex-wrap gap-2">
-                {socialEntries.map(([key, href]) => (
-                  <a
-                    key={key}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:border-emerald-700 hover:bg-emerald-950 hover:text-emerald-300"
-                  >
-                    {SOCIAL_LABELS[key.toLowerCase()] || key}
-                  </a>
-                ))}
+            <div className="mt-5 max-w-sm rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4">
+              <p className="text-xs font-bold text-slate-900">
+                Looking for a Flat, Villa, or Land?
+              </p>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Schedule a verified site visit with our local advisors.
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <Link
+                  href="/properties"
+                  className="group inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-emerald-700"
+                >
+                  <span>Explore Listings</span>
+                  <ArrowRightIcon className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-300 hover:text-emerald-800"
+                >
+                  Contact Us
+                </Link>
               </div>
-            ) : null}
+            </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold tracking-wider text-white uppercase">
-              Quick Links
+          {/* Explore Links */}
+          <div className="col-span-1 lg:col-span-2">
+            <h3 className="text-[11px] font-bold tracking-[0.14em] text-slate-900 uppercase">
+              Explore
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {quickLinks.map((link) => (
@@ -135,74 +222,81 @@ export async function Footer() {
                     href={link.url}
                     target={link.openInNewTab ? "_blank" : undefined}
                     rel={link.openInNewTab ? "noopener noreferrer" : undefined}
-                    className="text-slate-400 transition-colors hover:text-emerald-400"
+                    className="group inline-flex items-center gap-2 text-slate-500 transition-colors hover:text-emerald-700"
                   >
-                    {link.label}
+                    <span className="h-1 w-1 rounded-full bg-slate-300 transition-all group-hover:w-2 group-hover:bg-emerald-600" />
+                    <span>{link.label}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Property Categories */}
-          <div className="lg:col-span-3">
-            <h3 className="text-sm font-bold tracking-wider text-white uppercase">
-              Property Categories
+          {/* Categories */}
+          <div className="col-span-1 lg:col-span-3">
+            <h3 className="text-[11px] font-bold tracking-[0.14em] text-slate-900 uppercase">
+              Categories
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {categoryLinks.map((cat) => (
                 <li key={cat.href}>
                   <Link
                     href={cat.href}
-                    className="text-slate-400 transition-colors hover:text-emerald-400"
+                    className="group inline-flex items-center gap-2 text-slate-500 transition-colors hover:text-emerald-700"
                   >
-                    {cat.name}
+                    <span className="h-1 w-1 rounded-full bg-slate-300 transition-all group-hover:w-2 group-hover:bg-emerald-600" />
+                    <span>{cat.name}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div className="lg:col-span-3">
-            <h3 className="text-sm font-bold tracking-wider text-white uppercase">
-              Contact Us
+          {/* Contact Details */}
+          <div className="col-span-2 lg:col-span-3">
+            <h3 className="text-[11px] font-bold tracking-[0.14em] text-slate-900 uppercase">
+              Contact
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-slate-400">
-              {siteSettings?.address ? (
-                <li className="flex items-start gap-2.5">
-                  <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>{siteSettings.address}</span>
-                </li>
-              ) : (
-                <li className="flex items-start gap-2.5">
-                  <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>Kathmandu, Nepal</span>
-                </li>
-              )}
+            <ul className="mt-4 space-y-3 text-sm text-slate-600">
+              <li className="flex items-start gap-3">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-emerald-200/70 bg-emerald-50 text-emerald-700">
+                  <MapPinIcon className="h-4 w-4" />
+                </span>
+                <span className="pt-1 text-xs leading-relaxed text-slate-600">
+                  {siteSettings?.address || "Kathmandu, Nepal"}
+                </span>
+              </li>
               {siteSettings?.phone ? (
-                <li className="flex items-center gap-2.5">
-                  <PhoneIcon className="h-4 w-4 shrink-0 text-emerald-400" />
+                <li className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-emerald-200/70 bg-emerald-50 text-emerald-700">
+                    <PhoneIcon className="h-4 w-4" />
+                  </span>
                   <a
                     href={`tel:${siteSettings.phone.replace(/\s+/g, "")}`}
-                    className="transition-colors hover:text-emerald-400"
+                    className="text-xs font-medium text-slate-600 transition-colors hover:text-emerald-700"
                   >
                     {siteSettings.phone}
                   </a>
                 </li>
               ) : null}
               {siteSettings?.whatsapp ? (
-                <li className="flex items-center gap-2.5">
-                  <PhoneIcon className="h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>WhatsApp: {siteSettings.whatsapp}</span>
+                <li className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-emerald-200/70 bg-emerald-50 text-emerald-700">
+                    <PhoneIcon className="h-4 w-4" />
+                  </span>
+                  <span className="text-xs font-medium text-slate-600">
+                    WhatsApp: {siteSettings.whatsapp}
+                  </span>
                 </li>
               ) : null}
               {siteSettings?.contact_email ? (
-                <li className="flex items-center gap-2.5">
-                  <MailIcon className="h-4 w-4 shrink-0 text-emerald-400" />
+                <li className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-emerald-200/70 bg-emerald-50 text-emerald-700">
+                    <MailIcon className="h-4 w-4" />
+                  </span>
                   <a
                     href={`mailto:${siteSettings.contact_email}`}
-                    className="transition-colors hover:text-emerald-400"
+                    className="truncate text-xs font-medium text-slate-600 transition-colors hover:text-emerald-700"
                   >
                     {siteSettings.contact_email}
                   </a>
@@ -212,18 +306,27 @@ export async function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-8 text-xs text-slate-500 sm:flex-row">
-          <p>{copyrightText}</p>
-          <div className="flex items-center gap-5">
-            <Link href="/about" className="hover:text-slate-300">
+        {/* Bottom Copyright & Utility Links */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 pt-6 text-xs text-slate-400 sm:flex-row">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+            <p className="text-slate-500">{copyrightText}</p>
+            <span className="hidden text-slate-300 sm:inline">•</span>
+            <span className="hidden text-slate-400 sm:inline">
+              NPR &amp; Ropani / Aana Marketplace
+            </span>
+          </div>
+          <div className="flex items-center gap-5 font-medium text-slate-500">
+            <Link href="/properties" className="transition-colors hover:text-emerald-700">
+              Properties
+            </Link>
+            <Link href="/agents" className="transition-colors hover:text-emerald-700">
+              Advisors
+            </Link>
+            <Link href="/about" className="transition-colors hover:text-emerald-700">
               About
             </Link>
-            <Link href="/contact" className="hover:text-slate-300">
-              Support
-            </Link>
-            <Link href="/properties" className="hover:text-slate-300">
-              Browse Listings
+            <Link href="/contact" className="transition-colors hover:text-emerald-700">
+              Contact
             </Link>
           </div>
         </div>
@@ -234,11 +337,13 @@ export async function Footer() {
 
 export function FooterFallback() {
   return (
-    <footer className="mt-auto border-t border-slate-200 bg-slate-950 py-12 text-slate-400">
+    <footer className="mt-auto border-t border-slate-200/90 bg-white py-10 text-slate-500">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <span className="text-sm font-bold text-white">JaggaJamin Nepal</span>
-          <span className="text-xs">© JaggaJamin Nepal. All rights reserved.</span>
+        <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+          <span className="text-sm font-bold text-slate-900">JaggaJamin Nepal</span>
+          <span className="text-xs text-slate-400">
+            © JaggaJamin Nepal. All rights reserved.
+          </span>
         </div>
       </div>
     </footer>
