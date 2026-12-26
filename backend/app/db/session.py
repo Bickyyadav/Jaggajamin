@@ -27,7 +27,8 @@ def get_engine() -> AsyncEngine:
             "future": True,
         }
         if not settings.DATABASE_URL.startswith("sqlite"):
-            engine_kwargs["pool_pre_ping"] = True
+            # Recycle pooled connections before Neon/cloud idle timeouts without paying a pre-ping RTT per checkout.
+            engine_kwargs["pool_recycle"] = 240
             engine_kwargs["pool_size"] = 10
             engine_kwargs["max_overflow"] = 20
         _engine = create_async_engine(settings.DATABASE_URL, **engine_kwargs)

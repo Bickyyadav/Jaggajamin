@@ -63,17 +63,29 @@ async function extractErrorMessage(res: Response): Promise<{ message: string; de
 export async function apiFetch<T>(path: string, options: FetchOptions = {}): Promise<T> {
   const { params, retryOnUnauthorized = false, headers, ...init } = options;
   const url = buildUrl(path, params);
+  const isServer = typeof window === "undefined";
+  const method = (init.method ?? "GET").toUpperCase();
+  const isReadOnly = method === "GET" || method === "HEAD";
 
   const requestHeaders = new Headers(headers);
   if (init.body && !requestHeaders.has("Content-Type") && !(init.body instanceof FormData)) {
     requestHeaders.set("Content-Type", "application/json");
   }
 
+  // Only bypass server caching by default for mutations or authenticated requests;
+  // public GET requests rely on Next.js fetch memoization and "use cache" lifetimes.
+  const resolvedCache =
+    init.cache ??
+    (isServer && !init.next && (!isReadOnly || retryOnUnauthorized)
+      ? "no-store"
+      : undefined);
+
   const res = await fetch(url, {
     ...init,
+    method,
     headers: requestHeaders,
-    credentials: init.credentials ?? "include",
-    cache: init.cache ?? (typeof window === "undefined" ? "no-store" : undefined),
+    credentials: init.credentials ?? (isServer ? undefined : "include"),
+    ...(resolvedCache ? { cache: resolvedCache } : {}),
   });
 
   if (res.status === 401 && retryOnUnauthorized && typeof window !== "undefined") {

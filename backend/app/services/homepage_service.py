@@ -1,6 +1,9 @@
+import asyncio
+from collections.abc import Awaitable, Callable
+from typing import TypeVar
 from uuid import UUID
 
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
 from app.core.exceptions import BadRequestException, ConflictException, NotFoundException
 from app.models.homepage_section import HomepageSection
@@ -129,37 +132,119 @@ async def reorder_homepage_sections(
     return [HomepageSectionOut.model_validate(s) for s in reloaded]
 
 
-async def get_public_homepage_payload(db: AsyncSession) -> PublicHomepageResponse:
-    """Assemble all dynamic homepage content from database tables."""
-    banners = await banner_repo.list_active_scheduled(db)
-    sections = await homepage_repo.list_sections(db, enabled_only=True)
-    featured_props = await property_repo.get_featured(db, limit=8)
-    latest_props = await property_repo.get_latest(db, limit=8)
-    popular_locations = await location_repo.list_filtered(
-        db, active_only=True, popular_only=True, limit=8
-    )
-    categories = await category_repo.list_ordered(db, active_only=True)
-    featured_agents = await agent_repo.list_agents(
-        db, active_only=True, featured_only=True, limit=6
-    )
-    menus = await menu_repo.list_menus(db, active_only=True)
-    site_settings = await settings_repo.get_singleton(db)
+T = TypeVar("T")
 
-    # Filter menu items to only visible ones for public output
+
+def _serialize_public_menus(menus) -> list[MenuOut]:
     public_menus: list[MenuOut] = []
     for menu in menus:
         menu_out = MenuOut.model_validate(menu)
         menu_out.items = [item for item in menu_out.items if item.is_visible]
         public_menus.append(menu_out)
+    return public_menus
+
+
+async def _fetch_featured_group(db: AsyncSession) -> list[PropertyOut]:
+    props = await property_repo.get_featured(db, limit=8)
+    return [PropertyOut.model_validate(p) for p in props]
+
+
+async def _fetch_latest_group(db: AsyncSession) -> list[PropertyOut]:
+    props = await property_repo.get_latest(db, limit=8)
+    return [PropertyOut.model_validate(p) for p in props]
+
+
+async def _fetch_menus_group(db: AsyncSession) -> list[MenuOut]:
+    menus = await menu_repo.list_menus(db, active_only=True)
+    return _serialize_public_menus(menus)
+
+
+async def _fetch_banners_and_sections(
+    db: AsyncSession,
+) -> tuple[list[BannerOut], list[HomepageSectionOut]]:
+    banners = await banner_repo.list_active_scheduled(db)
+    sections = await homepage_repo.list_sections(db, enabled_only=True)
+    return (
+        [BannerOut.model_validate(b) for b in banners],
+        [HomepageSectionOut.model_validate(s) for s in sections],
+    )
+
+
+async def _fetch_locations_and_categories(
+    db: AsyncSession,
+) -> tuple[list[LocationOut], list[CategoryOut]]:
+    popular_locations = await location_repo.list_filtered(
+        db, active_only=True, popular_only=True, limit=8
+    )
+    categories = await category_repo.list_ordered(db, active_only=True)
+    return (
+        [LocationOut.model_validate(loc) for loc in popular_locations],
+        [CategoryOut.model_validate(c) for c in categories],
+    )
+
+
+async def _fetch_agents_and_settings(
+    db: AsyncSession,
+) -> tuple[list[AgentOut], SiteSettingsOut | None]:
+    featured_agents = await agent_repo.list_agents(
+        db, active_only=True, featured_only=True, limit=6
+    )
+    site_settings = await settings_repo.get_singleton(db)
+    return (
+        [AgentOut.model_validate(a) for a in featured_agents],
+        SiteSettingsOut.model_validate(site_settings) if site_settings else None,
+    )
+
+
+async def _run_with_pooled_session(
+    session_factory: async_sessionmaker[AsyncSession],
+    fn: Callable[[AsyncSession], Awaitable[T]],
+) -> T:
+    async with session_factory() as session:
+        return await fn(session)
+
+
+async def get_public_homepage_payload(db: AsyncSession) -> PublicHomepageResponse:
+    """Assemble all dynamic homepage content from database tables."""
+    bind = db.bind
+    if isinstance(bind, AsyncEngine) and bind.dialect.name != "sqlite":
+        session_factory = async_sessionmaker(
+            bind=bind,
+            class_=AsyncSession,
+            expire_on_commit=False,
+            autoflush=False,
+        )
+        (
+            featured_properties,
+            latest_properties,
+            menus,
+            (banners, sections),
+            (popular_locations, categories),
+            (featured_agents, site_settings),
+        ) = await asyncio.gather(
+            _fetch_featured_group(db),
+            _run_with_pooled_session(session_factory, _fetch_latest_group),
+            _run_with_pooled_session(session_factory, _fetch_menus_group),
+            _run_with_pooled_session(session_factory, _fetch_banners_and_sections),
+            _run_with_pooled_session(session_factory, _fetch_locations_and_categories),
+            _run_with_pooled_session(session_factory, _fetch_agents_and_settings),
+        )
+    else:
+        featured_properties = await _fetch_featured_group(db)
+        latest_properties = await _fetch_latest_group(db)
+        menus = await _fetch_menus_group(db)
+        banners, sections = await _fetch_banners_and_sections(db)
+        popular_locations, categories = await _fetch_locations_and_categories(db)
+        featured_agents, site_settings = await _fetch_agents_and_settings(db)
 
     return PublicHomepageResponse(
-        banners=[BannerOut.model_validate(b) for b in banners],
-        sections=[HomepageSectionOut.model_validate(s) for s in sections],
-        featured_properties=[PropertyOut.model_validate(p) for p in featured_props],
-        latest_properties=[PropertyOut.model_validate(p) for p in latest_props],
-        popular_locations=[LocationOut.model_validate(loc) for loc in popular_locations],
-        categories=[CategoryOut.model_validate(c) for c in categories],
-        featured_agents=[AgentOut.model_validate(a) for a in featured_agents],
-        menus=public_menus,
-        site_settings=SiteSettingsOut.model_validate(site_settings) if site_settings else None,
+        banners=banners,
+        sections=sections,
+        featured_properties=featured_properties,
+        latest_properties=latest_properties,
+        popular_locations=popular_locations,
+        categories=categories,
+        featured_agents=featured_agents,
+        menus=menus,
+        site_settings=site_settings,
     )

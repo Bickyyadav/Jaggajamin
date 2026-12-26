@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { submitPublicInquiry } from "@/lib/api/public";
+import { submitPublicInquiry } from "@/lib/api/inquiries";
 import type { InquiryCreatePublic } from "@/types/api";
 import { CheckCircleIcon } from "@/components/icons/Icons";
 

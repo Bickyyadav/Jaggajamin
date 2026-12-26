@@ -3,7 +3,7 @@ from uuid import UUID
 
 from sqlalchemy import asc, desc, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
+from sqlalchemy.orm import joinedload, selectinload
 
 from app.core.constants import PropertyStatus
 from app.models.category import Category
@@ -19,9 +19,9 @@ class PropertyRepository(BaseRepository[Property]):
 
     def _base_query(self):
         return select(Property).options(
-            selectinload(Property.category),
-            selectinload(Property.location),
-            selectinload(Property.agent),
+            joinedload(Property.category),
+            joinedload(Property.location),
+            joinedload(Property.agent),
             selectinload(Property.images),
         )
 
@@ -35,7 +35,7 @@ class PropertyRepository(BaseRepository[Property]):
         stmt = self._base_query().where(Property.id == property_id)
         if not include_deleted:
             stmt = stmt.where(Property.deleted_at.is_(None))
-        return (await db.execute(stmt)).scalar_one_or_none()
+        return (await db.execute(stmt)).unique().scalar_one_or_none()
 
     async def get_by_slug(
         self,
@@ -50,7 +50,7 @@ class PropertyRepository(BaseRepository[Property]):
         )
         if published_only:
             stmt = stmt.where(Property.status == PropertyStatus.PUBLISHED.value)
-        return (await db.execute(stmt)).scalar_one_or_none()
+        return (await db.execute(stmt)).unique().scalar_one_or_none()
 
     async def slug_exists(self, db: AsyncSession, slug: str, exclude_id: UUID | None = None) -> bool:
         stmt = select(Property.id).where(Property.slug == slug)

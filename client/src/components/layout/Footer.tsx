@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { getPublicCategories, getPublicMenus, getSiteSettings } from "@/lib/api/public";
 import { resolveMediaUrl } from "@/lib/config";
@@ -74,11 +75,18 @@ function SocialIcon({ network }: { network: string }) {
   }
 }
 
+async function getCurrentYear(): Promise<number> {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
 export async function Footer() {
-  const [siteSettings, footerMenus, categories] = await Promise.all([
+  const [siteSettings, footerMenus, categories, currentYear] = await Promise.all([
     getSiteSettings(),
     getPublicMenus("footer"),
     getPublicCategories(),
+    getCurrentYear(),
   ]);
 
   const brandName = siteSettings?.website_name || "JaggaJamin Nepal";
@@ -92,7 +100,7 @@ export async function Footer() {
   const copyrightText =
     (typeof siteSettings?.footer_content?.copyright === "string" &&
       siteSettings.footer_content.copyright) ||
-    `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`;
+    `© ${currentYear} ${brandName}. All rights reserved.`;
 
   const footerMenuItems =
     footerMenus[0]?.items
