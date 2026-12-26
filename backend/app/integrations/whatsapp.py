@@ -1,3 +1,4 @@
+from datetime import timedelta, timezone
 import logging
 
 import httpx
@@ -6,23 +7,55 @@ from app.core.config import get_settings
 from app.schemas.inquiry import InquiryOut
 
 logger = logging.getLogger(__name__)
+NEPAL_TZ = timezone(timedelta(hours=5, minutes=45))
+
+
+def _format_nepal_timestamp(inquiry: InquiryOut) -> str:
+    created_at = inquiry.created_at
+    if created_at.tzinfo is None:
+        created_at = created_at.replace(tzinfo=timezone.utc)
+    local_dt = created_at.astimezone(NEPAL_TZ)
+    return local_dt.strftime("%d %b %Y, %I:%M %p NPT")
 
 
 def format_inquiry_whatsapp_message(inquiry: InquiryOut) -> str:
-    """Format a newly submitted inquiry into a readable WhatsApp notification."""
+    """Format a newly submitted inquiry into a clean, readable WhatsApp notification."""
+    short_ref = str(inquiry.id).split("-")[0].upper()
+    quoted_message = "\n".join(
+        f"> {line}" if line.strip() else ">"
+        for line in inquiry.message.strip().splitlines()
+    )
+
     lines = [
-        "*New Inquiry Received - JaggaJamin Nepal*",
+        "🏡 *NEW INQUIRY RECEIVED*",
+        "_JaggaJamin Nepal_",
+        "────────────────────",
+        f"📌 *Type:* {inquiry.inquiry_type}",
+        f"🆔 *Ref:* #{short_ref}",
+        f"🕒 *Time:* {_format_nepal_timestamp(inquiry)}",
         "",
-        f"*Type:* {inquiry.inquiry_type}",
-        f"*Name:* {inquiry.customer_name}",
-        f"*Phone:* {inquiry.phone}",
-        f"*Email:* {inquiry.email}",
+        "👤 *Customer Details*",
+        f"• *Name:* {inquiry.customer_name}",
+        f"• *Phone:* {inquiry.phone}",
+        f"• *Email:* {inquiry.email}",
     ]
-    if inquiry.property is not None:
-        lines.append(f"*Property:* {inquiry.property.title}")
-    if inquiry.assigned_agent is not None:
-        lines.append(f"*Advisor:* {inquiry.assigned_agent.name}")
-    lines.extend(["", "*Message:*", inquiry.message])
+
+    if inquiry.property is not None or inquiry.assigned_agent is not None:
+        lines.append("")
+        if inquiry.property is not None:
+            lines.append(f"🏠 *Property:* {inquiry.property.title}")
+        if inquiry.assigned_agent is not None:
+            lines.append(f"🤝 *Advisor:* {inquiry.assigned_agent.name}")
+
+    lines.extend(
+        [
+            "",
+            "💬 *Message*",
+            quoted_message,
+            "────────────────────",
+            "_Please follow up promptly via call or WhatsApp._",
+        ]
+    )
     return "\n".join(lines)
 
 
