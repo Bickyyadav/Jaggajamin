@@ -19,6 +19,7 @@ os.environ["CLOUDINARY_URL"] = ""
 os.environ["CLOUDINARY_CLOUD_NAME"] = ""
 os.environ["CLOUDINARY_API_KEY"] = ""
 os.environ["CLOUDINARY_API_SECRET"] = ""
+os.environ["WHATSAPP_ENABLED"] = "false"
 
 from app.core.constants import UserRole  # noqa: E402
 from app.core.security import hash_password  # noqa: E402

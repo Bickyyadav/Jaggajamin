@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -58,6 +58,13 @@ class Settings(BaseSettings):
     UPLOAD_DIR: str = "uploads"
     MAX_UPLOAD_SIZE_MB: int = 5
 
+    # WhatsApp Notification Service (configured via .env)
+    WHATSAPP_ENABLED: bool = False
+    WHATSAPP_SERVICE_URL: str = ""
+    WHATSAPP_INTERNAL_TOKEN: str = ""
+    WHATSAPP_NOTIFY_NUMBER: str = ""
+    WHATSAPP_REQUEST_TIMEOUT_SECONDS: float = 5.0
+
 
     model_config = SettingsConfigDict(
         env_file=BACKEND_DIR / ".env",
@@ -94,6 +101,15 @@ class Settings(BaseSettings):
     def normalize_samesite(cls, value: str) -> str:
         cleaned = str(value).strip().lower()
         return cleaned if cleaned in {"lax", "strict", "none"} else "lax"
+
+    @model_validator(mode="after")
+    def validate_whatsapp_config(self) -> "Settings":
+        if self.WHATSAPP_ENABLED:
+            if not self.WHATSAPP_SERVICE_URL.strip():
+                raise ValueError("WHATSAPP_SERVICE_URL must be configured in .env when WHATSAPP_ENABLED is true")
+            if not self.WHATSAPP_INTERNAL_TOKEN.strip():
+                raise ValueError("WHATSAPP_INTERNAL_TOKEN must be configured in .env when WHATSAPP_ENABLED is true")
+        return self
 
     @property
     def admin_email(self) -> str:
