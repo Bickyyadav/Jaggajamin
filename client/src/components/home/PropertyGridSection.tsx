@@ -18,7 +18,7 @@ export function PropertyGridSection({
   properties,
   config,
   defaultViewAllHref = "/properties",
-  backgroundClassName = "bg-white",
+  backgroundClassName = "border-t border-[#E7E6E2] bg-[#F7F6F2]",
 }: PropertyGridSectionProps) {
   const limit = config?.limit ?? 8;
   const items = properties.slice(0, limit);

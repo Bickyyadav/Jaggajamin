@@ -26,7 +26,7 @@ export function FeaturedAgentsSection({
   if (items.length === 0) return null;
 
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Trusted Advisors"

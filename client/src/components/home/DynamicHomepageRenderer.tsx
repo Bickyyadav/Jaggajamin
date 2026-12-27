@@ -12,6 +12,7 @@ import type {
 import { HeroBannerSection } from "@/components/home/HeroBannerSection";
 import { SearchPropertiesSection } from "@/components/home/SearchPropertiesSection";
 import { PropertyGridSection } from "@/components/home/PropertyGridSection";
+import { HandpickedPropertiesSection } from "@/components/home/handpicked-properties";
 import { PopularLocationsSection } from "@/components/home/PopularLocationsSection";
 import { FeaturedCategoriesSection } from "@/components/home/FeaturedCategoriesSection";
 import { FeaturedAgentsSection } from "@/components/home/FeaturedAgentsSection";
@@ -44,6 +45,11 @@ export function DynamicHomepageRenderer({
     (s) => s.section_type === "promotional_section" || s.section_type === "cta_section"
   );
 
+  const handpickedPool =
+    data.featured_properties.length > 0
+      ? data.featured_properties
+      : data.latest_properties;
+
   if (enabledSections.length === 0) {
     return (
       <>
@@ -53,17 +59,9 @@ export function DynamicHomepageRenderer({
           websiteName={data.site_settings?.website_name}
         />
         <FeaturedCategoriesSection categories={data.categories} />
-        <PropertyGridSection
-          eyebrow="Handpicked Listings"
-          title="Featured Properties"
-          properties={data.featured_properties}
-          defaultViewAllHref="/properties?is_featured=true"
-          config={{
-            subtitle: "Explore verified standout homes, land plots, and commercial properties.",
-            limit: 8,
-            view_all_label: "View Featured",
-            view_all_link: "/properties?is_featured=true",
-          }}
+        <HandpickedPropertiesSection
+          properties={handpickedPool}
+          defaultViewAllHref="/properties"
         />
         <PopularLocationsSection locations={data.popular_locations} />
         <PropertyGridSection
@@ -71,7 +69,6 @@ export function DynamicHomepageRenderer({
           title="Latest Properties"
           properties={data.latest_properties}
           defaultViewAllHref="/properties?sort_by=newest"
-          backgroundClassName="bg-white"
           config={{
             subtitle: "Freshly published listings across Nepal.",
             limit: 8,
@@ -151,13 +148,13 @@ export function DynamicHomepageRenderer({
 
           case "featured_properties":
             return (
-              <PropertyGridSection
+              <HandpickedPropertiesSection
                 key={section.id}
-                eyebrow="Handpicked Listings"
-                title={section.title}
-                properties={data.featured_properties}
+                eyebrow="Handpicked Properties"
+                title={section.title || "Exceptional properties worth exploring."}
+                properties={handpickedPool}
                 config={content as PropertyGridSectionContent}
-                defaultViewAllHref="/properties?is_featured=true"
+                defaultViewAllHref="/properties"
               />
             );
 
@@ -170,7 +167,6 @@ export function DynamicHomepageRenderer({
                 properties={data.latest_properties}
                 config={content as PropertyGridSectionContent}
                 defaultViewAllHref="/properties?sort_by=newest"
-                backgroundClassName="bg-slate-50/70"
               />
             );
 

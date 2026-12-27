@@ -8,14 +8,11 @@ export interface NavLinkItem {
 }
 
 export const DEFAULT_NAV_LINKS: NavLinkItem[] = [
-  { id: "home", label: "Home", url: "/" },
-  { id: "properties", label: "Properties", url: "/properties" },
   { id: "buy", label: "Buy", url: "/properties?listing_type=For+Sale" },
   { id: "rent", label: "Rent", url: "/properties?listing_type=For+Rent" },
   { id: "land", label: "Land", url: "/properties?property_type=Land" },
-  { id: "agents", label: "Agents", url: "/agents" },
-  { id: "about", label: "About Us", url: "/about" },
-  { id: "contact", label: "Contact Us", url: "/contact" },
+  { id: "commercial", label: "Commercial", url: "/properties?property_type=Commercial" },
+  { id: "about", label: "About", url: "/about" },
 ];
 
 export function mapMenuItemsToNavLinks(items?: MenuItemOut[]): NavLinkItem[] {

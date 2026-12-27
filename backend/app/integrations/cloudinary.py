@@ -72,7 +72,7 @@ async def upload_bytes_to_cloudinary(contents: bytes, folder: str) -> dict[str, 
             folder=target_folder,
             resource_type="image",
         )
-    except (CloudinaryError, OSError) as exc:
+    except (CloudinaryError, OSError, Exception) as exc:  # noqa: BLE001
         logger.error("Cloudinary upload failed: %s", exc)
         raise AppException(
             status.HTTP_502_BAD_GATEWAY,

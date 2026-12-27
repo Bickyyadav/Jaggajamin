@@ -16,7 +16,7 @@ export function TestimonialsSection({
   if (items.length === 0) return null;
 
   return (
-    <section className="border-t border-slate-200/70 bg-gradient-to-b from-slate-50 to-white py-16 sm:py-20">
+    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Client Stories"

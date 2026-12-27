@@ -1377,11 +1377,10 @@ export default function AdminHomepagePage() {
               {testimonialsItems.map((item, idx) => (
                 <div
                   key={idx}
-                  className={`space-y-2.5 rounded-xl border bg-white p-3 ${
-                    highlightedTestimonialIdx === idx
+                  className={`space-y-2.5 rounded-xl border bg-white p-3 ${highlightedTestimonialIdx === idx
                       ? "border-emerald-500 ring-2 ring-emerald-200"
                       : "border-slate-200"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold text-slate-500 uppercase">
@@ -1537,11 +1536,10 @@ export default function AdminHomepagePage() {
             sections.map((sec, idx) => (
               <div
                 key={sec.id}
-                className={`rounded-2xl border bg-white p-4 shadow-2xs transition-colors ${
-                  editing?.id === sec.id
+                className={`rounded-2xl border bg-white p-4 shadow-2xs transition-colors ${editing?.id === sec.id
                     ? "border-emerald-500 ring-1 ring-emerald-200"
                     : "border-slate-200"
-                }`}
+                  }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
@@ -1577,11 +1575,10 @@ export default function AdminHomepagePage() {
                     <button
                       type="button"
                       onClick={() => handleToggleEnabled(sec)}
-                      className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
-                        sec.is_enabled
+                      className={`rounded-lg px-2.5 py-1 text-xs font-bold ${sec.is_enabled
                           ? "bg-emerald-50 text-emerald-800"
                           : "bg-slate-100 text-slate-500"
-                      }`}
+                        }`}
                     >
                       {sec.is_enabled ? "Visible" : "Hidden"}
                     </button>
@@ -1590,11 +1587,10 @@ export default function AdminHomepagePage() {
                       onClick={() =>
                         editing?.id === sec.id ? startCreate() : startEdit(sec)
                       }
-                      className={`rounded-lg px-3 py-1 text-xs font-bold ${
-                        editing?.id === sec.id
+                      className={`rounded-lg px-3 py-1 text-xs font-bold ${editing?.id === sec.id
                           ? "bg-emerald-700 text-white hover:bg-emerald-800"
                           : "bg-slate-900 text-white hover:bg-emerald-700"
-                      }`}
+                        }`}
                     >
                       {editing?.id === sec.id ? "Editing" : "Edit"}
                     </button>

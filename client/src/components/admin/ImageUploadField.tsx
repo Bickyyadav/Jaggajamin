@@ -16,6 +16,53 @@ interface ImageUploadFieldProps {
   previewAspectClass?: string;
 }
 
+const MAX_DIMENSION = 2000;
+const COMPRESS_THRESHOLD_BYTES = 1.5 * 1024 * 1024; // 1.5 MB
+const COMPRESSIBLE_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
+
+async function compressImageIfNeeded(file: File): Promise<File> {
+  if (!COMPRESSIBLE_TYPES.has(file.type.toLowerCase()) || file.size <= COMPRESS_THRESHOLD_BYTES) {
+    return file;
+  }
+
+  try {
+    const bitmap = await createImageBitmap(file);
+    const { width, height } = bitmap;
+    const scale = Math.min(1, MAX_DIMENSION / Math.max(width, height));
+    const targetWidth = Math.max(1, Math.round(width * scale));
+    const targetHeight = Math.max(1, Math.round(height * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = targetWidth;
+    canvas.height = targetHeight;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      bitmap.close();
+      return file;
+    }
+    ctx.drawImage(bitmap, 0, 0, targetWidth, targetHeight);
+    bitmap.close();
+
+    const outputType = file.type === "image/png" ? "image/webp" : "image/jpeg";
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, outputType, 0.86)
+    );
+
+    if (!blob || blob.size >= file.size) {
+      return file;
+    }
+
+    const baseName = file.name.replace(/\.[^.]+$/, "");
+    const ext = outputType === "image/webp" ? ".webp" : ".jpg";
+    return new File([blob], `${baseName}${ext}`, {
+      type: outputType,
+      lastModified: Date.now(),
+    });
+  } catch {
+    return file;
+  }
+}
+
 export function ImageUploadField({
   label,
   value,
@@ -37,8 +84,9 @@ export function ImageUploadField({
     setUploading(true);
     setUploadError(null);
     try {
+      const preparedFile = await compressImageIfNeeded(file);
       const media = await uploadAdminMedia(
-        file,
+        preparedFile,
         folder,
         altText?.trim() || file.name
       );

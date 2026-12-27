@@ -35,13 +35,13 @@ async def upload_media(
 ) -> MediaOut:
     uploaded = await save_uploaded_image(file, folder=folder)
     media = Media(
-        file_name=str(uploaded["file_name"]),
-        url=str(uploaded["url"]),
-        public_id=str(uploaded["public_id"]),
-        mime_type=str(uploaded["mime_type"]),
+        file_name=str(uploaded["file_name"])[:255],
+        url=str(uploaded["url"])[:500],
+        public_id=str(uploaded["public_id"])[:255],
+        mime_type=str(uploaded["mime_type"])[:100],
         file_size=int(uploaded["file_size"]),
-        folder=str(uploaded["folder"]),
-        alt_text=alt_text,
+        folder=str(uploaded["folder"])[:100],
+        alt_text=alt_text[:255] if alt_text else None,
         uploaded_by=uploaded_by,
     )
     db.add(media)

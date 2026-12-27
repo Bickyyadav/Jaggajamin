@@ -23,7 +23,7 @@ export function AboutSection({ siteSettings }: { siteSettings?: SiteSettingsOut 
     "We help buyers, renters, and investors discover verified homes, residential land, and commercial properties across Nepal with complete confidence.";
 
   return (
-    <section className="border-t border-slate-200/70 bg-white py-16 sm:py-20">
+    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -102,7 +102,7 @@ export function AboutSection({ siteSettings }: { siteSettings?: SiteSettingsOut 
 
 export function CtaBannerSection() {
   return (
-    <section className="bg-slate-50/80 py-16 sm:py-20">
+    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-3xl border border-emerald-700/30 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-800 p-8 text-white shadow-[0_24px_50px_-18px_rgba(6,78,59,0.45)] sm:flex-row sm:items-center sm:p-12">
           <div className="pointer-events-none absolute -top-20 right-10 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl" />

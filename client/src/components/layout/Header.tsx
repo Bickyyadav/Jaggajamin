@@ -26,50 +26,39 @@ export async function Header() {
 
 export function HeaderFallback() {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/75 bg-white/88 shadow-[0_6px_28px_-12px_rgba(15,23,42,0.12)] backdrop-blur-xl">
-      <div className="mx-auto flex h-17 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex shrink-0 items-center gap-3 text-slate-900">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo.png"
-            alt="JaggaJamin Nepal"
-            className="h-10 w-auto object-contain"
-          />
-          <div className="flex flex-col leading-none">
-            <span className="text-base font-extrabold tracking-tight text-slate-950 sm:text-[17px]">
-              JaggaJamin Nepal
-            </span>
-            <span className="mt-1 text-[10px] font-bold tracking-[0.16em] text-emerald-700 uppercase">
-              Verified Properties
-            </span>
-          </div>
+    <header className="sticky top-0 z-40 border-b border-[#E7E6E2] bg-white">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-baseline gap-1.5">
+          <span className="text-[17px] font-medium tracking-[-0.02em] text-[#18181B]">
+            JaggaJamin
+          </span>
+          <span className="text-[12px] font-normal text-[#71717A]">Nepal</span>
         </Link>
 
-        <nav className="hidden items-center gap-0.5 rounded-full border border-slate-200/80 bg-slate-100/80 p-1 lg:flex">
+        <nav className="hidden items-center gap-7 lg:flex xl:gap-8">
           {DEFAULT_NAV_LINKS.map((item) => (
             <Link
               key={item.id}
               href={item.url}
-              className="rounded-full px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap text-slate-600 hover:bg-white/70 xl:px-3.5"
+              className="text-[13px] font-normal whitespace-nowrap text-[#52525B] hover:text-[#18181B]"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 sm:flex">
+        <div className="hidden items-center gap-2.5 sm:flex">
+          <Link
+            href="/contact"
+            className="inline-flex h-9 items-center justify-center rounded-[4px] border border-[#E4E4E7] bg-white px-4 text-xs font-medium text-[#18181B]"
+          >
+            List Your Property
+          </Link>
           <Link
             href="/login"
-            className="inline-flex h-9.5 items-center rounded-full border border-slate-200 bg-white px-4 text-xs font-bold text-slate-700"
-          >
-            Login
-          </Link>
-          <Link
-            href="/register"
-            className="inline-flex h-9.5 items-center rounded-full bg-gradient-to-r from-emerald-700 to-teal-700 px-4.5 text-xs font-bold text-white"
-          >
-            Get Started
-          </Link>
+            aria-label="Sign in"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#18181B]"
+          />
         </div>
       </div>
     </header>

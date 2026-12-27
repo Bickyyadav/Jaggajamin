@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { CategoryOut } from "@/types/api";
 import { ArrowRightIcon, BuildingIcon } from "@/components/icons/Icons";
 import { SafeImage } from "@/components/ui/SafeImage";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 
 interface FeaturedCategoriesSectionProps {
   title?: string;
@@ -10,89 +9,110 @@ interface FeaturedCategoriesSectionProps {
   categories: CategoryOut[];
 }
 
+const EDITORIAL_LAYOUT = [
+  {
+    colSpan: "lg:col-span-7",
+    imageHeight: "h-[240px] sm:h-[310px] lg:h-[360px]",
+  },
+  {
+    colSpan: "lg:col-span-5",
+    imageHeight: "h-[220px] sm:h-[260px] lg:h-[290px]",
+  },
+  {
+    colSpan: "lg:col-span-4",
+    imageHeight: "h-[260px] sm:h-[330px] lg:h-[380px]",
+  },
+  {
+    colSpan: "lg:col-span-8",
+    imageHeight: "h-[240px] sm:h-[290px] lg:h-[330px]",
+  },
+  {
+    colSpan: "lg:col-span-6",
+    imageHeight: "h-[230px] sm:h-[270px] lg:h-[295px]",
+  },
+  {
+    colSpan: "lg:col-span-6",
+    imageHeight: "h-[230px] sm:h-[270px] lg:h-[295px]",
+  },
+] as const;
+
 export function FeaturedCategoriesSection({
-  title = "Browse by Property Category",
-  subtitle = "Explore verified flats, family houses, luxury villas, land plots, and commercial hubs.",
+  title,
+  subtitle,
   categories,
 }: FeaturedCategoriesSectionProps) {
   if (categories.length === 0) return null;
 
-  const displayed = categories.slice(0, 11);
-  const showExploreAllCard = displayed.length % 4 === 3;
+  const displayed = categories.slice(0, 6);
+  const headingText = title?.trim() || "Find the right space\nfor your next chapter.";
+  const subtitleText =
+    subtitle?.trim() ||
+    "From modern apartments to investment-ready land, explore properties that match your lifestyle.";
 
   return (
-    <section className="border-y border-slate-200/70 bg-gradient-to-b from-white to-slate-50/80 py-14 sm:py-18">
+    <section className="bg-[#F7F6F2] py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Property Categories"
-          title={title}
-          subtitle={subtitle}
-          actionLabel="All Listings"
-          actionHref="/properties"
-        />
+        {/* Section Header */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div className="lg:col-span-7">
+            <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#71717A] uppercase">
+              Explore Properties
+            </p>
+            <h2 className="mt-2.5 whitespace-pre-line text-[30px] leading-[1.12] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[36px] lg:text-[42px] ">
+              {headingText}
+            </h2>
+          </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
-          {displayed.map((category) => (
-            <Link
-              key={category.id}
-              href={`/properties?category_slug=${encodeURIComponent(category.slug)}`}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_6px_22px_-8px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300/80 hover:shadow-[0_20px_40px_-14px_rgba(6,78,59,0.16)] sm:rounded-3xl"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                {category.image ? (
-                  <SafeImage
-                    src={category.image}
-                    alt={category.name}
-                    className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-108"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-emerald-50 text-emerald-700">
-                    <BuildingIcon className="h-9 w-9" />
+          <div className="lg:col-span-5 lg:pb-1 lg:pl-8">
+            <p className="max-w-md text-[13px] leading-relaxed text-[#52525B] sm:text-[14px]">
+              {subtitleText}
+            </p>
+          </div>
+        </div>
+
+        {/* Asymmetric Editorial Grid */}
+        <div className="mt-9 grid grid-cols-1 gap-x-6 gap-y-9 sm:mt-10 sm:grid-cols-2 lg:grid-cols-12 lg:items-start lg:gap-x-7 lg:gap-y-11">
+          {displayed.map((category, index) => {
+            const slot = EDITORIAL_LAYOUT[index % EDITORIAL_LAYOUT.length];
+            return (
+              <Link
+                key={category.id}
+                href={`/properties?category_slug=${encodeURIComponent(category.slug)}`}
+                className={`group block ${slot.colSpan}`}
+              >
+                <div
+                  className={`relative w-full overflow-hidden rounded-[2px] bg-[#E7E5DF] ${slot.imageHeight}`}
+                >
+                  {category.image ? (
+                    <SafeImage
+                      src={category.image}
+                      alt={category.name}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-[#EAE8E1] text-[#71717A]">
+                      <BuildingIcon className="h-9 w-9" />
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-3 flex items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <h3 className="text-[15px] font-medium tracking-[-0.01em] text-[#18181B] transition-colors group-hover:text-[#1D352B]">
+                      {category.name}
+                    </h3>
+                    {category.description ? (
+                      <p className="mt-1 line-clamp-2 text-[12px] leading-relaxed text-[#71717A]">
+                        {category.description}
+                      </p>
+                    ) : null}
                   </div>
-                )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-1.5 p-2.5 text-white sm:gap-2 sm:p-4">
-                  <h3 className="text-xs font-extrabold tracking-tight drop-shadow-xs sm:text-base">
-                    {category.name}
-                  </h3>
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/15 backdrop-blur-md transition-all group-hover:border-emerald-500 group-hover:bg-emerald-600 sm:h-8 sm:w-8">
-                    <ArrowRightIcon className="h-3 w-3 transition-transform group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" />
-                  </span>
-                </div>
-              </div>
 
-              {category.description ? (
-                <div className="flex flex-1 items-center justify-between gap-2 px-3 py-2 sm:px-4 sm:py-3">
-                  <p className="text-[11px] leading-relaxed text-slate-600 line-clamp-2 sm:text-xs">
-                    {category.description}
-                  </p>
+                  <ArrowRightIcon className="mt-1 h-4 w-4 shrink-0 text-[#52525B] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#18181B]" />
                 </div>
-              ) : null}
-            </Link>
-          ))}
-
-          {showExploreAllCard ? (
-            <Link
-              href="/properties"
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-emerald-800/30 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-3.5 text-white shadow-[0_14px_34px_-12px_rgba(2,6,23,0.4)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-12px_rgba(6,78,59,0.3)] sm:rounded-3xl sm:p-6"
-            >
-              <div>
-                <span className="inline-flex items-center rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-emerald-300 uppercase sm:px-3 sm:py-1 sm:text-[11px]">
-                  Full Marketplace
-                </span>
-                <h3 className="mt-2.5 text-sm font-extrabold tracking-tight sm:mt-4 sm:text-xl">
-                  Explore All Verified Listings
-                </h3>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300 line-clamp-3 sm:mt-2 sm:text-xs sm:line-clamp-none">
-                  Filter by Flat, House, Villa, Land, Office, Shop, budget, and district.
-                </p>
-              </div>
-              <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 sm:mt-6 sm:gap-2 sm:text-xs">
-                <span>Browse Marketplace</span>
-                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 sm:h-4 sm:w-4" />
-              </span>
-            </Link>
-          ) : null}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

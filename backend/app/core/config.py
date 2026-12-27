@@ -56,7 +56,7 @@ class Settings(BaseSettings):
     CLOUDINARY_API_SECRET: str = ""
     CLOUDINARY_UPLOAD_FOLDER: str = "jaggajaminnepal"
     UPLOAD_DIR: str = "uploads"
-    MAX_UPLOAD_SIZE_MB: int = 5
+    MAX_UPLOAD_SIZE_MB: int = 10
 
     # WhatsApp Notification Service (configured via .env)
     WHATSAPP_ENABLED: bool = False
