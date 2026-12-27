@@ -55,7 +55,7 @@ function defaultContentForType(type: BackendSectionType): Record<string, unknown
       return { show_overlay: true, autoplay_seconds: 6, max_slides: 5 };
     case "search_properties":
       return {
-        heading: "Find Your Ideal Home, Hotel, or Land",
+        heading: "Find Your Ideal Home, Flat, or Land",
         subheading: "Search verified properties across Nepal",
         placeholder: "Search by location, title, or keyword...",
         show_property_type: true,
@@ -77,19 +77,19 @@ function defaultContentForType(type: BackendSectionType): Record<string, unknown
       return { subtitle: "Connect with trusted local advisors", limit: 6 };
     case "promotional_section":
       return {
-        heading: "Explore Verified Hotels & Resorts",
-        description: "Discover hospitality and commercial investment opportunities.",
+        heading: "Explore Verified Commercial & Land Plots",
+        description: "Discover commercial and residential investment opportunities.",
         image_url: "",
-        cta_text: "Browse Hotels",
-        cta_link: "/properties?property_type=Hotel",
+        cta_text: "Browse Commercial",
+        cta_link: "/properties?property_type=Commercial",
       };
     case "testimonials":
       return {
-        subtitle: "Real stories from families and hospitality investors across Nepal.",
+        subtitle: "Real stories from families and property investors across Nepal.",
         items: [
           {
             name: "Ramesh Basnet",
-            role: "Hotel Investor, Kathmandu",
+            role: "Property Investor, Kathmandu",
             quote: "Smooth, transparent experience from inquiry to closing.",
             avatar: null,
             rating: 5,
@@ -807,7 +807,7 @@ export default function AdminHomepagePage() {
         ...(targetSec.content_json || {}),
         subtitle:
           targetSec.content_json?.subtitle ||
-          "Real stories from families and hospitality investors across Nepal.",
+          "Real stories from families and property investors across Nepal.",
         items: nextItems,
       });
       setHighlightedTestimonialIdx(nextItems.length - 1);
@@ -819,7 +819,7 @@ export default function AdminHomepagePage() {
       setIsEnabled(true);
       setSortOrder(String(sections.length + 1));
       setContentJson({
-        subtitle: "Real stories from families and hospitality investors across Nepal.",
+        subtitle: "Real stories from families and property investors across Nepal.",
         items: [{ name: "", role: "", quote: "", avatar: null, rating: 5 }],
       });
       setHighlightedTestimonialIdx(0);
@@ -1077,7 +1077,7 @@ export default function AdminHomepagePage() {
                 minLength={2}
                 value={sectionKey}
                 onChange={(e) => setSectionKey(e.target.value)}
-                placeholder="hotel_promo"
+                placeholder="commercial_promo"
                 className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm"
               />
             </div>
@@ -1349,7 +1349,7 @@ export default function AdminHomepagePage() {
                   type="text"
                   value={String(contentJson.subtitle ?? "")}
                   onChange={(e) => setField("subtitle", e.target.value)}
-                  placeholder="Real stories from families and hospitality investors across Nepal."
+                  placeholder="Real stories from families and property investors across Nepal."
                   className="h-9.5 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs"
                 />
               </div>

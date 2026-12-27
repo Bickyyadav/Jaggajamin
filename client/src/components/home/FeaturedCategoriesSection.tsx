@@ -12,7 +12,7 @@ interface FeaturedCategoriesSectionProps {
 
 export function FeaturedCategoriesSection({
   title = "Browse by Property Category",
-  subtitle = "Explore verified flats, family houses, luxury villas, hotels, land plots, and commercial hubs.",
+  subtitle = "Explore verified flats, family houses, luxury villas, land plots, and commercial hubs.",
   categories,
 }: FeaturedCategoriesSectionProps) {
   if (categories.length === 0) return null;
@@ -84,7 +84,7 @@ export function FeaturedCategoriesSection({
                   Explore All Verified Listings
                 </h3>
                 <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300 line-clamp-3 sm:mt-2 sm:text-xs sm:line-clamp-none">
-                  Filter by Flat, House, Villa, Hotel, Land, Office, Shop, budget, and district.
+                  Filter by Flat, House, Villa, Land, Office, Shop, budget, and district.
                 </p>
               </div>
               <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 sm:mt-6 sm:gap-2 sm:text-xs">

@@ -73,7 +73,7 @@ export default function AdminMediaPage() {
       <div>
         <h1 className="text-2xl font-extrabold text-slate-900">Media Library</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Upload images and copy URLs for banners, hotels, properties, categories, and locations.
+          Upload images and copy URLs for banners, properties, categories, and locations.
         </p>
       </div>
 
@@ -90,7 +90,7 @@ export default function AdminMediaPage() {
             type="text"
             value={folder}
             onChange={(e) => setFolder(e.target.value)}
-            placeholder="hotels"
+            placeholder="properties"
             className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm"
           />
         </div>
@@ -102,7 +102,7 @@ export default function AdminMediaPage() {
             type="text"
             value={altText}
             onChange={(e) => setAltText(e.target.value)}
-            placeholder="Boutique Hotel Lobby"
+            placeholder="Modern Villa Exterior"
             className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm"
           />
         </div>

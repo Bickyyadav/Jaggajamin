@@ -14,7 +14,6 @@ ADMIN_PANEL_ROLES = {
 class PropertyType(StrEnum):
     HOUSE = "House"
     LAND = "Land"
-    HOTEL = "Hotel"
     APARTMENT = "Apartment"
     COMMERCIAL = "Commercial"
     OFFICE = "Office"

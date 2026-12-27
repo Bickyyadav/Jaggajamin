@@ -27,7 +27,6 @@ const HERO_QUICK_TYPES = [
   { label: "Flats", value: "Flat" },
   { label: "Houses", value: "House" },
   { label: "Villas", value: "Villa" },
-  { label: "Hotels", value: "Hotel" },
   { label: "Land", value: "Land" },
   { label: "Apartments", value: "Apartment" },
   { label: "Commercial", value: "Commercial" },
@@ -86,7 +85,7 @@ export function HeroBannerSection({
     currentBanner?.title || `Find Your Dream Property Across Nepal with ${websiteName}`;
   const subtitle =
     currentBanner?.subtitle ||
-    "Explore verified flats, family houses, luxury villas, boutique hotels, and prime land curated by trusted local experts.";
+    "Explore verified flats, family houses, luxury villas, commercial spaces, and prime land curated by trusted local experts.";
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -138,7 +137,7 @@ export function HeroBannerSection({
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em] text-emerald-200 uppercase backdrop-blur-md">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-              <span>Verified Real Estate &amp; Hospitality in Nepal</span>
+              <span>Verified Real Estate &amp; Land in Nepal</span>
             </span>
 
             <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
@@ -198,7 +197,7 @@ export function HeroBannerSection({
 
               <div className="mt-5 grid grid-cols-3 gap-3">
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
-                  <p className="text-xl font-extrabold text-white">9 Types</p>
+                  <p className="text-xl font-extrabold text-white">8 Types</p>
                   <p className="mt-0.5 text-[11px] text-slate-300">Flat to Villa</p>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
@@ -245,7 +244,7 @@ export function HeroBannerSection({
                 </Link>
 
                 <Link
-                  href="/properties?property_type=Hotel"
+                  href="/properties?property_type=Land"
                   className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 transition-all hover:border-emerald-400/50 hover:bg-white/10"
                 >
                   <div className="flex items-center gap-3">
@@ -253,8 +252,8 @@ export function HeroBannerSection({
                       <BuildingIcon className="h-4.5 w-4.5" />
                     </span>
                     <div>
-                      <p className="text-sm font-bold text-white">Hotels, Resorts &amp; Land</p>
-                      <p className="text-xs text-slate-300">Thamel, Lakeside Pokhara &amp; Chitwan</p>
+                      <p className="text-sm font-bold text-white">Commercial &amp; Land Plots</p>
+                      <p className="text-xs text-slate-300">Kathmandu, Pokhara &amp; Chitwan</p>
                     </div>
                   </div>
                   <ArrowRightIcon className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-1 group-hover:text-sky-300" />
@@ -324,7 +323,7 @@ export function HeroBannerSection({
                 !isSearchExpanded && "lg:hidden"
               )}
             >
-              Instant search across Flats, Houses, Villas, Hotels &amp; Land
+              Instant search across Flats, Houses, Villas, Commercial &amp; Land
             </p>
           </div>
 

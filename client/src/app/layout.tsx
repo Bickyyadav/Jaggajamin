@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | JaggaJamin Nepal",
   },
   description:
-    "Discover verified houses, hotels, land, apartments, and commercial spaces across Nepal.",
+    "Discover verified houses, land, apartments, and commercial spaces across Nepal.",
 };
 
 export default function RootLayout({

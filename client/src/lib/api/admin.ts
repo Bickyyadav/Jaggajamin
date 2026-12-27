@@ -70,7 +70,7 @@ export async function fetchAdminDashboard(): Promise<DashboardStatsOut> {
   });
 }
 
-// Properties & Hotels
+// Properties
 export async function fetchAdminProperties(params?: {
   keyword?: string;
   status?: string;

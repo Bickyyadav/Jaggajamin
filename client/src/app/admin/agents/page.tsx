@@ -167,7 +167,7 @@ export default function AdminAgentsPage() {
               type="text"
               value={designation}
               onChange={(e) => setDesignation(e.target.value)}
-              placeholder="Senior Hospitality Advisor"
+              placeholder="Senior Property Advisor"
               className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm"
             />
           </div>

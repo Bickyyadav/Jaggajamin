@@ -56,7 +56,7 @@ export default function AdminDashboardPage() {
 
   const statCards = [
     {
-      label: "Total Properties & Hotels",
+      label: "Total Properties",
       value: stats.total_properties,
       sub: `${stats.published_properties} Published • ${stats.draft_properties} Draft`,
       href: "/admin/properties",
@@ -82,7 +82,7 @@ export default function AdminDashboardPage() {
   ];
 
   const quickActions = [
-    { label: "Manage Properties & Hotels", href: "/admin/properties" },
+    { label: "Manage Properties", href: "/admin/properties" },
     { label: "Edit Homepage Sections", href: "/admin/homepage" },
     { label: "Manage Hero Banners", href: "/admin/banners" },
     { label: "Edit Header & Footer Menus", href: "/admin/menus" },

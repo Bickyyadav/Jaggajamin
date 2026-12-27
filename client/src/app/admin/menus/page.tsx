@@ -343,7 +343,7 @@ export default function AdminMenusPage() {
                       next[idx] = { ...item, label: e.target.value };
                       setMenuItems(next);
                     }}
-                    placeholder="Label (e.g. Hotels)"
+                    placeholder="Label (e.g. Land)"
                     className="col-span-4 h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs"
                   />
                   <input
@@ -355,7 +355,7 @@ export default function AdminMenusPage() {
                       next[idx] = { ...item, url: e.target.value };
                       setMenuItems(next);
                     }}
-                    placeholder="/properties?property_type=Hotel"
+                    placeholder="/properties?property_type=Land"
                     className="col-span-5 h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs"
                   />
                   <label className="col-span-2 flex items-center gap-1 text-[11px] font-semibold">

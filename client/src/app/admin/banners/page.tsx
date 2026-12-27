@@ -198,7 +198,7 @@ export default function AdminBannersPage() {
                 type="text"
                 value={buttonText}
                 onChange={(e) => setButtonText(e.target.value)}
-                placeholder="Explore Hotels"
+                placeholder="Explore Properties"
                 className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm"
               />
             </div>
@@ -210,7 +210,7 @@ export default function AdminBannersPage() {
                 type="text"
                 value={buttonLink}
                 onChange={(e) => setButtonLink(e.target.value)}
-                placeholder="/properties?property_type=Hotel"
+                placeholder="/properties?property_type=Land"
                 className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm"
               />
             </div>

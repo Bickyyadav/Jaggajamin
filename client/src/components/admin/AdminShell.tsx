@@ -30,7 +30,7 @@ interface NavItem {
 
 const ADMIN_NAV_ITEMS: NavItem[] = [
   { label: "Dashboard", href: "/admin", permission: "dashboard:view", icon: "dashboard" },
-  { label: "Properties & Hotels", href: "/admin/properties", permission: "properties:read", icon: "properties" },
+  { label: "Properties", href: "/admin/properties", permission: "properties:read", icon: "properties" },
   { label: "Categories", href: "/admin/categories", permission: "categories:manage", icon: "categories" },
   { label: "Locations", href: "/admin/locations", permission: "locations:manage", icon: "locations" },
   { label: "Agents", href: "/admin/agents", permission: "agents:manage", icon: "agents" },
@@ -246,7 +246,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 href="/admin/properties?new=1"
                 className="rounded-full bg-gradient-to-r from-emerald-700 to-teal-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:from-emerald-800 hover:to-teal-800"
               >
-                + Add Property / Hotel
+                + Add Property
               </Link>
               <Link
                 href="/"

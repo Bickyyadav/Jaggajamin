@@ -77,7 +77,7 @@ export function PropertyEditorModal({
   const [title, setTitle] = useState(property?.title || "");
   const [slug, setSlug] = useState(property?.slug || "");
   const [description, setDescription] = useState(property?.description || "");
-  const [propertyType, setPropertyType] = useState(property?.property_type || "Hotel");
+  const [propertyType, setPropertyType] = useState(property?.property_type || "House");
   const [listingType, setListingType] = useState(property?.listing_type || "For Sale");
   const [price, setPrice] = useState(property ? String(property.price) : "");
   const [currency, setCurrency] = useState(property?.currency || "NPR");
@@ -330,7 +330,7 @@ export function PropertyEditorModal({
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
           <div>
             <h2 className="text-lg font-extrabold text-slate-900">
-              {isEditing ? `Edit: ${property?.title}` : "Add New Property / Hotel"}
+              {isEditing ? `Edit: ${property?.title}` : "Add New Property"}
             </h2>
             <p className="text-xs text-slate-500">
               Full CRUD access across all property fields, pricing, status, and gallery images.
@@ -365,7 +365,7 @@ export function PropertyEditorModal({
                 minLength={3}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. Himalayan Heritage Boutique Hotel in Thamel"
+                placeholder="e.g. Modern 2.5 Storey House in Budhanilkantha"
                 className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
               />
             </div>
@@ -378,7 +378,7 @@ export function PropertyEditorModal({
                 type="text"
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
-                placeholder="himalayan-heritage-boutique-hotel"
+                placeholder="modern-house-budhanilkantha"
                 className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
               />
             </div>
@@ -492,7 +492,7 @@ export function PropertyEditorModal({
                 rows={4}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Detailed property / hotel description..."
+                placeholder="Detailed property description..."
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
               />
             </div>
@@ -935,7 +935,7 @@ export function PropertyEditorModal({
                 ? "Saving..."
                 : isEditing
                 ? "Save Changes"
-                : "Create Property / Hotel"}
+                : "Create Property"}
             </button>
           </div>
         </form>

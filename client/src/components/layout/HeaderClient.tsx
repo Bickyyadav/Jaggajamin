@@ -77,7 +77,7 @@ export function HeaderClient({
           <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6 lg:px-8">
             <p className="flex items-center gap-2 truncate font-medium text-slate-300">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-              <span>{siteSettings?.tagline || "Trusted Real Estate & Hospitality Marketplace"}</span>
+              <span>{siteSettings?.tagline || "Trusted Real Estate & Land Marketplace"}</span>
             </p>
             <div className="flex items-center gap-5">
               {phone ? (

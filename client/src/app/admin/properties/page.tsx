@@ -141,10 +141,10 @@ export default function AdminPropertiesPage() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900">
-            Properties & Hotels Manager
+            Properties Manager
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Create, edit, publish, feature, and manage photos for hotels, homes, land, and commercial listings.
+            Create, edit, publish, feature, and manage photos for homes, flats, land, and commercial listings.
           </p>
         </div>
         <button
@@ -152,7 +152,7 @@ export default function AdminPropertiesPage() {
           onClick={() => setEditorTarget({ open: true, property: null })}
           className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-800"
         >
-          + Add Property / Hotel
+          + Add Property
         </button>
       </div>
 
@@ -165,7 +165,7 @@ export default function AdminPropertiesPage() {
             setKeyword(e.target.value);
             setPage(1);
           }}
-          placeholder="Search title, hotel, address..."
+          placeholder="Search title, area, address..."
           className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none lg:col-span-2"
         />
         <select
@@ -227,7 +227,7 @@ export default function AdminPropertiesPage() {
           <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
             <thead className="bg-slate-50 text-xs font-bold text-slate-600 uppercase">
               <tr>
-                <th className="px-4 py-3.5">Property / Hotel</th>
+                <th className="px-4 py-3.5">Property</th>
                 <th className="px-4 py-3.5">Type & Listing</th>
                 <th className="px-4 py-3.5">Price</th>
                 <th className="px-4 py-3.5">Status</th>

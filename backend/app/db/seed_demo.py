@@ -141,12 +141,7 @@ async def ensure_demo_cloudinary_images(
     """Ensure every demo image exists in Cloudinary and is tracked in the Media table."""
     specs: list[tuple[str, str, str, str, str, str]] = [
         ("banner-hero-1.png", "banners", "Himalayan Luxury & Heritage Homes", "#0F172A", "#0D7A5F", "#34D399"),
-        ("banner-hero-2.png", "banners", "Prime Land & Hospitality Investments", "#064E3B", "#1E293B", "#FBBF24"),
-        ("hotel-thamel-1.png", "properties", "Himalayan Heritage Boutique Hotel", "#134E4A", "#0F172A", "#F59E0B"),
-        ("hotel-thamel-2.png", "properties", "Courtyard Lounge & Rooftop Terrace", "#0F172A", "#1E3A8A", "#34D399"),
-        ("hotel-pokhara-1.png", "properties", "Fewa Lakeside Resort & Spa", "#0C4A6E", "#065F46", "#38BDF8"),
-        ("hotel-pokhara-2.png", "properties", "Lakefront Dining & Infinity Deck", "#065F46", "#0F172A", "#FBBF24"),
-        ("hotel-chitwan-1.png", "properties", "Sauraha Riverside Eco Hotel", "#14532D", "#1E293B", "#4ADE80"),
+        ("banner-hero-2.png", "banners", "Prime Land & Commercial Investments", "#064E3B", "#1E293B", "#FBBF24"),
         ("house-budhanilkantha.png", "properties", "Modern 2.5 Storey Residence", "#1E293B", "#0D7A5F", "#34D399"),
         ("villa-bhaisepati.png", "properties", "Luxury Garden Villa", "#0F172A", "#065F46", "#FBBF24"),
         ("flat-baneshwor.png", "properties", "Modern 2BHK Flat in New Baneshwor", "#1E293B", "#0F766E", "#38BDF8"),
@@ -186,7 +181,7 @@ def _needs_cloud_migration(url: str | None) -> bool:
 
 
 async def seed_demo() -> None:
-    """Populate realistic demo properties (Flat, House, Villa, Hotel, Land, etc.) using Cloudinary URLs."""
+    """Populate realistic demo properties (Flat, House, Villa, Land, etc.) using Cloudinary URLs."""
     session_factory = get_session_factory()
 
     async with session_factory() as db:
@@ -200,7 +195,7 @@ async def seed_demo() -> None:
 
         # Update site settings with rich contact, social, and footer details
         settings_row.website_name = "JaggaJamin Nepal"
-        settings_row.tagline = "Trusted Real Estate, Hotels & Land Marketplace in Nepal"
+        settings_row.tagline = "Trusted Real Estate & Land Marketplace in Nepal"
         settings_row.contact_email = "info@jaggajaminnepal.com"
         settings_row.phone = "+977-01-5550100"
         settings_row.whatsapp = "+977-9851000100"
@@ -212,7 +207,7 @@ async def seed_demo() -> None:
             "linkedin": "https://linkedin.com",
         }
         settings_row.footer_content = {
-            "about_text": "JaggaJamin Nepal connects buyers, investors, and hospitality operators with verified homes, flats, villas, boutique hotels, land plots, and commercial spaces across Nepal.",
+            "about_text": "JaggaJamin Nepal connects buyers and investors with verified homes, flats, villas, land plots, and commercial spaces across Nepal.",
             "copyright": "© 2026 JaggaJamin Nepal. All rights reserved.",
         }
 
@@ -242,10 +237,9 @@ async def seed_demo() -> None:
             ("Flats & Floors", "flats", "Modern 2BHK and 3BHK residential flats across Kathmandu Valley", images["flat-baneshwor.png"]["url"], 1),
             ("Residential Houses", "residential-houses", "Modern family homes and bungalows", images["house-budhanilkantha.png"]["url"], 2),
             ("Villas", "villas", "Private gated villas with landscaped gardens", images["villa-bhaisepati.png"]["url"], 3),
-            ("Hotels & Resorts", "hotels-resorts", "Boutique hotels, eco lodges, and lakeside resorts", images["hotel-thamel-1.png"]["url"], 4),
-            ("Land & Plots", "land-plots", "Residential and commercial land parcels", images["land-hattigauda.png"]["url"], 5),
-            ("Luxury Apartments", "luxury-apartments", "Serviced apartments and skyline suites", images["apartment-jhamsikhel.png"]["url"], 6),
-            ("Commercial Spaces", "commercial-spaces", "Prime office floors, retail shops, and business hubs", images["commercial-durbarmarg.png"]["url"], 7),
+            ("Land & Plots", "land-plots", "Residential and commercial land parcels", images["land-hattigauda.png"]["url"], 4),
+            ("Luxury Apartments", "luxury-apartments", "Serviced apartments and skyline suites", images["apartment-jhamsikhel.png"]["url"], 5),
+            ("Commercial Spaces", "commercial-spaces", "Prime office floors, retail shops, and business hubs", images["commercial-durbarmarg.png"]["url"], 6),
         ]
         categories: dict[str, Category] = {}
         for name, slug, desc, img_url, order in cat_specs:
@@ -345,8 +339,8 @@ async def seed_demo() -> None:
                 "profile_image": images["agent-aarav.png"]["url"],
                 "phone": "+977-9851100201",
                 "email": "aarav@jaggajaminnepal.com",
-                "designation": "Senior Hospitality & Luxury Advisor",
-                "bio": "Specializes in boutique hotels, heritage commercial buildings, and luxury homes across Kathmandu Valley.",
+                "designation": "Senior Luxury & Commercial Advisor",
+                "bio": "Specializes in heritage commercial buildings, modern villas, and luxury homes across Kathmandu Valley.",
                 "is_featured": True,
             },
             {
@@ -355,8 +349,8 @@ async def seed_demo() -> None:
                 "profile_image": images["agent-priya.png"]["url"],
                 "phone": "+977-9856000302",
                 "email": "priya@jaggajaminnepal.com",
-                "designation": "Pokhara Resort & Villa Specialist",
-                "bio": "Over 9 years advising investors on lakeside resorts, vacation villas, and scenic flats in Gandaki & Lalitpur.",
+                "designation": "Pokhara Villa & Land Specialist",
+                "bio": "Over 9 years advising investors on lakeside properties, vacation villas, and scenic flats in Gandaki & Lalitpur.",
                 "is_featured": True,
             },
             {
@@ -366,7 +360,7 @@ async def seed_demo() -> None:
                 "phone": "+977-9845000403",
                 "email": "bikash@jaggajaminnepal.com",
                 "designation": "Land & Commercial Investment Advisor",
-                "bio": "Focused on highway commercial parcels, eco-lodges, and residential developments in Lalitpur and Chitwan.",
+                "bio": "Focused on highway commercial parcels and residential developments in Lalitpur and Chitwan.",
                 "is_featured": True,
             },
         ]
@@ -381,7 +375,7 @@ async def seed_demo() -> None:
                 agent.profile_image = spec["profile_image"]
             agents[spec["slug"]] = agent
 
-        # Properties (Flat + House + Villa + Hotel + Land + Apartment + Commercial + Office + Shop)
+        # Properties (Flat + House + Villa + Land + Apartment + Commercial + Office + Shop)
         now = datetime.now(timezone.utc)
         property_specs = [
             {
@@ -525,114 +519,6 @@ async def seed_demo() -> None:
                 ],
             },
             {
-                "title": "Himalayan Heritage Boutique Hotel in Thamel",
-                "slug": "himalayan-heritage-boutique-hotel-thamel",
-                "description": (
-                    "Turnkey 24-suite boutique hotel in the heart of Thamel, Kathmandu. Features a carved Newari brick facade, "
-                    "rooftop mountain-view restaurant, lobby cafe, elevator, backup generator, and strong year-round tourist occupancy."
-                ),
-                "property_type": PropertyType.HOTEL.value,
-                "listing_type": ListingType.FOR_SALE.value,
-                "price": Decimal("185000000.00"),
-                "province": "Bagmati Province",
-                "district": "Kathmandu",
-                "municipality": "Kathmandu Metropolitan",
-                "area_name": "Thamel",
-                "address": "JP Road, Thamel, Kathmandu",
-                "bedrooms": 24,
-                "bathrooms": 26,
-                "kitchens": 2,
-                "parking_spaces": 8,
-                "land_area": Decimal("1.50"),
-                "land_area_unit": AreaUnit.ROPANI.value,
-                "built_area": Decimal("18500.00"),
-                "built_area_unit": AreaUnit.SQ_FT.value,
-                "property_condition": PropertyCondition.LIKE_NEW.value,
-                "furnishing_status": FurnishingStatus.FULLY_FURNISHED.value,
-                "facing_direction": FacingDirection.EAST.value,
-                "ownership_type": OwnershipType.COMPANY.value,
-                "is_featured": True,
-                "is_verified": True,
-                "category_id": categories["hotels-resorts"].id,
-                "location_id": kathmandu.id,
-                "agent_id": agents["aarav-shrestha"].id,
-                "gallery": [
-                    (images["hotel-thamel-1.png"], "Himalayan Heritage Boutique Hotel exterior", True),
-                    (images["hotel-thamel-2.png"], "Rooftop terrace and lounge", False),
-                ],
-            },
-            {
-                "title": "Fewa Lakeside Resort & Spa in Pokhara",
-                "slug": "fewa-lakeside-resort-spa-pokhara",
-                "description": (
-                    "Premium 32-room lakeside resort just 2 minutes from Fewa Lake with Annapurna range views. "
-                    "Includes infinity pool deck, spa wellness wing, conference hall, manicured gardens, and full hospitality license."
-                ),
-                "property_type": PropertyType.HOTEL.value,
-                "listing_type": ListingType.FOR_SALE.value,
-                "price": Decimal("240000000.00"),
-                "province": "Gandaki Province",
-                "district": "Kaski",
-                "municipality": "Pokhara",
-                "area_name": "Lakeside",
-                "address": "Street No. 14, Lakeside, Pokhara",
-                "bedrooms": 32,
-                "bathrooms": 34,
-                "kitchens": 2,
-                "parking_spaces": 18,
-                "land_area": Decimal("2.50"),
-                "land_area_unit": AreaUnit.ROPANI.value,
-                "built_area": Decimal("26000.00"),
-                "built_area_unit": AreaUnit.SQ_FT.value,
-                "property_condition": PropertyCondition.BRAND_NEW.value,
-                "furnishing_status": FurnishingStatus.FULLY_FURNISHED.value,
-                "facing_direction": FacingDirection.NORTH.value,
-                "ownership_type": OwnershipType.COMPANY.value,
-                "is_featured": True,
-                "is_verified": True,
-                "category_id": categories["hotels-resorts"].id,
-                "location_id": pokhara.id,
-                "agent_id": agents["priya-gurung"].id,
-                "gallery": [
-                    (images["hotel-pokhara-1.png"], "Fewa Lakeside Resort facade", True),
-                    (images["hotel-pokhara-2.png"], "Lakefront dining deck", False),
-                ],
-            },
-            {
-                "title": "Sauraha Riverside Eco Hotel for Lease",
-                "slug": "sauraha-riverside-eco-hotel-lease",
-                "description": (
-                    "Operational 18-room eco-friendly jungle hotel near Rapti River in Sauraha, Chitwan. "
-                    "Available on long-term lease for hospitality operators with dining pavilion and safari tour desk."
-                ),
-                "property_type": PropertyType.HOTEL.value,
-                "listing_type": ListingType.FOR_LEASE.value,
-                "price": Decimal("450000.00"),
-                "province": "Bagmati Province",
-                "district": "Chitwan",
-                "municipality": "Ratnanagar",
-                "area_name": "Sauraha",
-                "address": "Rapti Riverside Road, Sauraha, Chitwan",
-                "bedrooms": 18,
-                "bathrooms": 18,
-                "kitchens": 1,
-                "parking_spaces": 10,
-                "land_area": Decimal("12.00"),
-                "land_area_unit": AreaUnit.KATTHA.value,
-                "property_condition": PropertyCondition.GOOD.value,
-                "furnishing_status": FurnishingStatus.FULLY_FURNISHED.value,
-                "facing_direction": FacingDirection.SOUTH.value,
-                "ownership_type": OwnershipType.LEASEHOLD.value,
-                "is_featured": False,
-                "is_verified": True,
-                "category_id": categories["hotels-resorts"].id,
-                "location_id": chitwan.id,
-                "agent_id": agents["bikash-adhikari"].id,
-                "gallery": [
-                    (images["hotel-chitwan-1.png"], "Sauraha Riverside Eco Hotel", True),
-                ],
-            },
-            {
                 "title": "Prime Residential Plot in Hattigauda",
                 "slug": "prime-residential-plot-hattigauda",
                 "description": (
@@ -665,7 +551,7 @@ async def seed_demo() -> None:
                 "slug": "commercial-highway-land-bharatpur",
                 "description": (
                     "High-visibility 10 Kattha commercial land parcel fronting East-West Highway in Bharatpur. "
-                    "Ideal for showroom, hotel development, healthcare facility, or warehouse."
+                    "Ideal for showroom, commercial complex, healthcare facility, or warehouse."
                 ),
                 "property_type": PropertyType.LAND.value,
                 "listing_type": ListingType.FOR_SALE.value,
@@ -905,7 +791,7 @@ async def seed_demo() -> None:
         banner_specs = [
             {
                 "title": "Find Verified Flats, Houses, Villas & Land Across Nepal",
-                "subtitle": "Explore luxury villas, modern flats, family homes, boutique hotels, and prime land parcels curated by trusted local experts.",
+                "subtitle": "Explore luxury villas, modern flats, family homes, commercial spaces, and prime land parcels curated by trusted local experts.",
                 "desktop_image": images["banner-hero-1.png"]["url"],
                 "mobile_image": images["banner-hero-1.png"]["url"],
                 "button_text": "Explore Properties",
@@ -913,12 +799,12 @@ async def seed_demo() -> None:
                 "sort_order": 1,
             },
             {
-                "title": "Invest in Prime Hospitality & Land Assets",
+                "title": "Invest in Prime Commercial & Land Assets",
                 "subtitle": "Handpicked properties in Kathmandu, Pokhara, Lalitpur, and Chitwan with transparent NPR pricing.",
                 "desktop_image": images["banner-hero-2.png"]["url"],
                 "mobile_image": images["banner-hero-2.png"]["url"],
-                "button_text": "Explore Hotels & Resorts",
-                "button_link": "/properties?property_type=Hotel",
+                "button_text": "Explore Land & Plots",
+                "button_link": "/properties?property_type=Land",
                 "sort_order": 2,
             },
         ]
@@ -950,10 +836,9 @@ async def seed_demo() -> None:
                     MenuItem(label="Buy", url="/properties?listing_type=For+Sale", sort_order=2, is_visible=True),
                     MenuItem(label="Rent", url="/properties?listing_type=For+Rent", sort_order=3, is_visible=True),
                     MenuItem(label="Land", url="/properties?property_type=Land", sort_order=4, is_visible=True),
-                    MenuItem(label="Hotels", url="/properties?property_type=Hotel", sort_order=5, is_visible=True),
-                    MenuItem(label="Agents", url="/agents", sort_order=6, is_visible=True),
-                    MenuItem(label="About Us", url="/about", sort_order=7, is_visible=True),
-                    MenuItem(label="Contact Us", url="/contact", sort_order=8, is_visible=True),
+                    MenuItem(label="Agents", url="/agents", sort_order=5, is_visible=True),
+                    MenuItem(label="About Us", url="/about", sort_order=6, is_visible=True),
+                    MenuItem(label="Contact Us", url="/contact", sort_order=7, is_visible=True),
                 ],
             )
             db.add(header_menu)
@@ -973,11 +858,10 @@ async def seed_demo() -> None:
                     MenuItem(label="Flats", url="/properties?property_type=Flat", sort_order=2, is_visible=True),
                     MenuItem(label="Houses", url="/properties?property_type=House", sort_order=3, is_visible=True),
                     MenuItem(label="Villas", url="/properties?property_type=Villa", sort_order=4, is_visible=True),
-                    MenuItem(label="Hotels & Resorts", url="/properties?property_type=Hotel", sort_order=5, is_visible=True),
-                    MenuItem(label="Land & Plots", url="/properties?property_type=Land", sort_order=6, is_visible=True),
-                    MenuItem(label="Our Agents", url="/agents", sort_order=7, is_visible=True),
-                    MenuItem(label="About Us", url="/about", sort_order=8, is_visible=True),
-                    MenuItem(label="Contact Us", url="/contact", sort_order=9, is_visible=True),
+                    MenuItem(label="Land & Plots", url="/properties?property_type=Land", sort_order=5, is_visible=True),
+                    MenuItem(label="Our Agents", url="/agents", sort_order=6, is_visible=True),
+                    MenuItem(label="About Us", url="/about", sort_order=7, is_visible=True),
+                    MenuItem(label="Contact Us", url="/contact", sort_order=8, is_visible=True),
                 ],
             )
             db.add(footer_menu)
@@ -996,7 +880,7 @@ async def seed_demo() -> None:
                 "title": "Search Verified Properties",
                 "section_type": HomepageSectionType.SEARCH_PROPERTIES.value,
                 "content_json": {
-                    "heading": "Find Your Ideal Flat, House, Villa, Hotel, or Land",
+                    "heading": "Find Your Ideal Flat, House, Villa, or Land",
                     "subheading": "Search across Nepal by location, property type, budget, and bedrooms.",
                     "placeholder": "Search Baneshwor, Bhaisepati, Pokhara, Flat, Villa...",
                     "show_property_type": True,
@@ -1008,10 +892,10 @@ async def seed_demo() -> None:
             },
             {
                 "section_key": "featured_properties",
-                "title": "Featured Properties & Hotels",
+                "title": "Featured Properties",
                 "section_type": HomepageSectionType.FEATURED_PROPERTIES.value,
                 "content_json": {
-                    "subtitle": "Handpicked flats, luxury villas, modern houses, boutique hotels, and prime land.",
+                    "subtitle": "Handpicked flats, luxury villas, modern houses, commercial spaces, and prime land.",
                     "limit": 8,
                     "view_all_label": "View Featured",
                     "view_all_link": "/properties?is_featured=true",
@@ -1023,7 +907,7 @@ async def seed_demo() -> None:
                 "title": "Popular Locations in Nepal",
                 "section_type": HomepageSectionType.POPULAR_LOCATIONS.value,
                 "content_json": {
-                    "subtitle": "Explore high-demand residential, commercial, and hospitality destinations.",
+                    "subtitle": "Explore high-demand residential, commercial, and land destinations.",
                     "limit": 8,
                 },
                 "sort_order": 4,
@@ -1033,7 +917,7 @@ async def seed_demo() -> None:
                 "title": "Latest Published Listings",
                 "section_type": HomepageSectionType.LATEST_PROPERTIES.value,
                 "content_json": {
-                    "subtitle": "Freshly added flats, houses, villas, resorts, land plots, and offices.",
+                    "subtitle": "Freshly added flats, houses, villas, land plots, and offices.",
                     "limit": 8,
                     "view_all_label": "Explore All Listings",
                     "view_all_link": "/properties?sort_by=newest",
@@ -1041,15 +925,15 @@ async def seed_demo() -> None:
                 "sort_order": 5,
             },
             {
-                "section_key": "hotel_promo",
-                "title": "Hospitality Portfolio",
+                "section_key": "commercial_promo",
+                "title": "Commercial & Land Portfolio",
                 "section_type": HomepageSectionType.PROMOTIONAL_SECTION.value,
                 "content_json": {
-                    "heading": "Explore Verified Hotels & Lakeside Resorts in Nepal",
-                    "description": "From turnkey heritage boutique hotels in Thamel to scenic resort estates in Pokhara and eco-lodges in Sauraha, discover vetted hospitality investments.",
-                    "image_url": images["hotel-pokhara-1.png"]["url"],
-                    "cta_text": "Browse Demo Hotels",
-                    "cta_link": "/properties?property_type=Hotel",
+                    "heading": "Explore Verified Commercial Spaces & Land Plots in Nepal",
+                    "description": "From prime office floors in Kathmandu to scenic residential plots in Pokhara and highway parcels in Chitwan, discover vetted real estate investments.",
+                    "image_url": images["commercial-durbarmarg.png"]["url"],
+                    "cta_text": "Browse Commercial Spaces",
+                    "cta_link": "/properties?property_type=Commercial",
                 },
                 "sort_order": 6,
             },
@@ -1068,12 +952,12 @@ async def seed_demo() -> None:
                 "title": "Trusted by Buyers & Investors",
                 "section_type": HomepageSectionType.TESTIMONIALS.value,
                 "content_json": {
-                    "subtitle": "Real stories from families and hospitality investors across Nepal.",
+                    "subtitle": "Real stories from families and property investors across Nepal.",
                     "items": [
                         {
                             "name": "Ramesh Basnet",
-                            "role": "Boutique Hotel Investor, Kathmandu",
-                            "quote": "JaggaJamin Nepal helped us inspect three verified properties in Thamel and close our acquisition smoothly.",
+                            "role": "Property Investor, Kathmandu",
+                            "quote": "JaggaJamin Nepal helped us inspect three verified properties in Kathmandu and close our acquisition smoothly.",
                             "rating": 5,
                         },
                         {
@@ -1084,7 +968,7 @@ async def seed_demo() -> None:
                         },
                         {
                             "name": "Dipendra Karki",
-                            "role": "Resort Operator, Pokhara",
+                            "role": "Commercial Buyer, Pokhara",
                             "quote": "From initial inquiry to site visit scheduling in Lakeside, the entire process felt transparent and trustworthy.",
                             "rating": 5,
                         },
@@ -1103,10 +987,10 @@ async def seed_demo() -> None:
             ).scalar_one_or_none()
             if existing_sec is None:
                 db.add(HomepageSection(**sec, is_enabled=True))
-            elif sec["section_key"] == "hotel_promo":
+            elif sec["section_key"] == "commercial_promo":
                 cjson = dict(existing_sec.content_json or {})
                 if _needs_cloud_migration(cjson.get("image_url")):
-                    cjson["image_url"] = images["hotel-pokhara-1.png"]["url"]
+                    cjson["image_url"] = images["commercial-durbarmarg.png"]["url"]
                     existing_sec.content_json = cjson
 
         # Sidebar Items
@@ -1116,7 +1000,7 @@ async def seed_demo() -> None:
                 [
                     SidebarItem(
                         title="Featured Properties",
-                        description="Handpicked flats, villas, houses, and hotels across Nepal.",
+                        description="Handpicked flats, villas, houses, and land across Nepal.",
                         image=images["villa-bhaisepati.png"]["url"],
                         link="/properties?is_featured=true",
                         widget_type=SidebarWidgetType.FEATURED_LISTINGS.value,
@@ -1126,7 +1010,7 @@ async def seed_demo() -> None:
                     ),
                     SidebarItem(
                         title="Browse by Category",
-                        description="Flats, Houses, Villas, Hotels, Land & Commercial.",
+                        description="Flats, Houses, Villas, Land & Commercial.",
                         link="/properties",
                         widget_type=SidebarWidgetType.CATEGORIES.value,
                         position=SidebarPosition.RIGHT.value,
@@ -1155,16 +1039,15 @@ async def seed_demo() -> None:
                     title="About JaggaJamin Nepal",
                     slug="about-us",
                     content=(
-                        "<p><strong>JaggaJamin Nepal</strong> is a modern, transparent real estate marketplace built for Nepal's residential, commercial, land, and hospitality markets.</p>"
+                        "<p><strong>JaggaJamin Nepal</strong> is a modern, transparent real estate marketplace built for Nepal's residential, commercial, and land markets.</p>"
                         "<h2>Why Choose Us</h2>"
                         "<ul>"
-                        "<li>Verified property listings including flats, houses, villas, hotels, and land with clear Ropani, Aana, Kattha, and Sq. Ft. measurements.</li>"
-                        "<li>Dedicated portfolio of boutique hotels, lakeside resorts, and eco-lodges.</li>"
+                        "<li>Verified property listings including flats, houses, villas, commercial spaces, and land with clear Ropani, Aana, Kattha, and Sq. Ft. measurements.</li>"
                         "<li>Direct access to trusted regional advisors in Kathmandu, Pokhara, Lalitpur, and Chitwan.</li>"
                         "</ul>"
                     ),
                     meta_title="About Us | JaggaJamin Nepal",
-                    meta_description="Learn about JaggaJamin Nepal's verified real estate and hospitality listings.",
+                    meta_description="Learn about JaggaJamin Nepal's verified real estate and land listings.",
                     status=PageStatus.PUBLISHED.value,
                     published_at=now,
                 )

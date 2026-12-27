@@ -32,7 +32,6 @@ export function resolveMediaUrl(url?: string | null): string | null {
 export const PROPERTY_TYPES = [
   "House",
   "Land",
-  "Hotel",
   "Apartment",
   "Commercial",
   "Office",

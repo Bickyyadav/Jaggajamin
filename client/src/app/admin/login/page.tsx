@@ -52,7 +52,7 @@ function AdminLoginForm() {
           Administrator Sign In
         </h1>
         <p className="mt-1 text-sm text-slate-500">
-          Sign in to edit hotels, properties, banners, menus, agents, and settings.
+          Sign in to edit properties, banners, menus, agents, and settings.
         </p>
       </div>
 

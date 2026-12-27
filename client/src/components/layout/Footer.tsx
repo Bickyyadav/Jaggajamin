@@ -25,7 +25,7 @@ const DEFAULT_CATEGORY_LINKS = [
   { name: "Flats & Floors", href: "/properties?property_type=Flat" },
   { name: "Residential Houses", href: "/properties?property_type=House" },
   { name: "Villas", href: "/properties?property_type=Villa" },
-  { name: "Hotels & Resorts", href: "/properties?property_type=Hotel" },
+  { name: "Commercial Spaces", href: "/properties?property_type=Commercial" },
   { name: "Land & Plots", href: "/properties?property_type=Land" },
 ];
 
@@ -95,7 +95,7 @@ export async function Footer() {
     (typeof siteSettings?.footer_content?.about_text === "string" &&
       siteSettings.footer_content.about_text) ||
     siteSettings?.tagline ||
-    "Discover verified flats, houses, villas, hotels, and land across Nepal with trusted advisors.";
+    "Discover verified flats, houses, villas, commercial spaces, and land across Nepal with trusted advisors.";
 
   const copyrightText =
     (typeof siteSettings?.footer_content?.copyright === "string" &&
