@@ -182,8 +182,8 @@ async def test_homepage_concurrent_pooled_branch_and_engine_pool_settings(monkey
 
     monkeypatch.setattr(
         homepage_service,
-        "async_sessionmaker",
-        lambda **kwargs: FakeSessionFactory(**kwargs),
+        "create_pooled_session_factory",
+        lambda bind: FakeSessionFactory(bind=bind),
     )
     monkeypatch.setattr(homepage_service.property_repo, "get_featured", AsyncMock(return_value=[]))
     monkeypatch.setattr(homepage_service.property_repo, "get_latest", AsyncMock(return_value=[]))

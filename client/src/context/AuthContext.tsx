@@ -7,6 +7,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { useRouter } from "next/navigation";
@@ -39,6 +40,17 @@ interface AuthContextValue {
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
+const EMPTY_FAVORITES: FavoriteOut[] = [];
+const EMPTY_FAVORITE_IDS = new Set<string>();
+const emptySubscribe = () => () => {};
+
+function useIsHydrated(): boolean {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserOut | null>(null);
@@ -71,19 +83,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const me = await fetchCurrentUser();
         if (cancelled) return;
         setUser(me);
-        try {
-          const favs = await fetchMyFavorites();
-          if (!cancelled) setFavorites(favs);
-        } catch {
-          if (!cancelled) setFavorites([]);
+        setIsLoading(false);
+
+        const isAdminRoute =
+          typeof window !== "undefined" &&
+          window.location.pathname.startsWith("/admin");
+        if (!isAdminRoute) {
+          fetchMyFavorites()
+            .then((favs) => {
+              if (!cancelled) setFavorites(favs);
+            })
+            .catch(() => {
+              if (!cancelled) setFavorites([]);
+            });
         }
       } catch {
         if (!cancelled) {
           setUser(null);
           setFavorites([]);
+          setIsLoading(false);
         }
-      } finally {
-        if (!cancelled) setIsLoading(false);
       }
     }
     void loadSession();
@@ -196,5 +215,15 @@ export function useAuth(): AuthContextValue {
   if (!ctx) {
     throw new Error("useAuth must be used inside AuthProvider");
   }
-  return ctx;
+  const isHydrated = useIsHydrated();
+  return useMemo(() => {
+    if (isHydrated) return ctx;
+    return {
+      ...ctx,
+      user: null,
+      favorites: EMPTY_FAVORITES,
+      favoriteIds: EMPTY_FAVORITE_IDS,
+      isLoading: true,
+    };
+  }, [ctx, isHydrated]);
 }

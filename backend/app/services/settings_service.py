@@ -1,8 +1,11 @@
-from sqlalchemy import func, select
-from sqlalchemy.ext.asyncio import AsyncSession
+import asyncio
+
+from sqlalchemy import case, func, select
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 
 from app.core.constants import InquiryStatus, PropertyStatus
 from app.db.init_db import seed_default_site_settings
+from app.db.session import create_pooled_session_factory, run_with_pooled_session
 from app.models.agent import Agent
 from app.models.inquiry import Inquiry
 from app.models.property import Property
@@ -46,56 +49,58 @@ async def update_site_settings(
     return SiteSettingsOut.model_validate(row)
 
 
-async def get_admin_dashboard_stats(db: AsyncSession) -> DashboardStatsOut:
-    """Aggregate real-time dashboard counts and recent records from PostgreSQL."""
+async def _fetch_dashboard_counts(
+    db: AsyncSession,
+) -> tuple[int, int, int, int, int, int, int, int]:
     active_prop_filter = Property.deleted_at.is_(None)
-
-    total_properties = int(
-        (await db.execute(select(func.count(Property.id)).where(active_prop_filter))).scalar_one()
-    )
-    published_properties = int(
-        (
-            await db.execute(
-                select(func.count(Property.id)).where(
-                    active_prop_filter, Property.status == PropertyStatus.PUBLISHED.value
-                )
+    prop_counts_row = (
+        await db.execute(
+            select(
+                func.count(Property.id),
+                func.count(case((Property.status == PropertyStatus.PUBLISHED.value, Property.id))),
+                func.count(case((Property.status == PropertyStatus.DRAFT.value, Property.id))),
+                func.count(case((Property.status == PropertyStatus.PENDING.value, Property.id))),
+            ).where(active_prop_filter)
+        )
+    ).one()
+    summary_row = (
+        await db.execute(
+            select(
+                select(func.count(User.id)).scalar_subquery(),
+                select(func.count(Agent.id)).scalar_subquery(),
+                select(func.count(Inquiry.id)).scalar_subquery(),
+                select(func.count(Inquiry.id))
+                .where(Inquiry.status == InquiryStatus.NEW.value)
+                .scalar_subquery(),
             )
-        ).scalar_one()
-    )
-    draft_properties = int(
-        (
-            await db.execute(
-                select(func.count(Property.id)).where(
-                    active_prop_filter, Property.status == PropertyStatus.DRAFT.value
-                )
-            )
-        ).scalar_one()
-    )
-    pending_properties = int(
-        (
-            await db.execute(
-                select(func.count(Property.id)).where(
-                    active_prop_filter, Property.status == PropertyStatus.PENDING.value
-                )
-            )
-        ).scalar_one()
-    )
-    total_users = int((await db.execute(select(func.count(User.id)))).scalar_one())
-    total_agents = int((await db.execute(select(func.count(Agent.id)))).scalar_one())
-    total_inquiries = int((await db.execute(select(func.count(Inquiry.id)))).scalar_one())
-    new_inquiries = int(
-        (
-            await db.execute(
-                select(func.count(Inquiry.id)).where(Inquiry.status == InquiryStatus.NEW.value)
-            )
-        ).scalar_one()
+        )
+    ).one()
+    return (
+        int(prop_counts_row[0] or 0),
+        int(prop_counts_row[1] or 0),
+        int(prop_counts_row[2] or 0),
+        int(prop_counts_row[3] or 0),
+        int(summary_row[0] or 0),
+        int(summary_row[1] or 0),
+        int(summary_row[2] or 0),
+        int(summary_row[3] or 0),
     )
 
-    recent_props, _ = await property_repo.search_and_filter(
-        db, published_only=False, sort_by="newest", offset=0, limit=5
-    )
-    recent_inqs, _ = await inquiry_repo.list_paginated(db, offset=0, limit=5)
 
+async def _fetch_recent_properties(db: AsyncSession) -> list[PropertyOut]:
+    recent_props = await property_repo.get_recent(db, limit=5)
+    return [PropertyOut.model_validate(p) for p in recent_props]
+
+
+async def _fetch_recent_inquiries(db: AsyncSession) -> list[InquiryOut]:
+    recent_inqs = await inquiry_repo.list_recent(db, limit=5)
+    return [InquiryOut.model_validate(i) for i in recent_inqs]
+
+
+async def _fetch_property_breakdowns(
+    db: AsyncSession,
+) -> tuple[list[PropertyStatItem], list[PropertyStatItem]]:
+    active_prop_filter = Property.deleted_at.is_(None)
     type_rows = (
         await db.execute(
             select(Property.property_type, func.count(Property.id))
@@ -110,6 +115,44 @@ async def get_admin_dashboard_stats(db: AsyncSession) -> DashboardStatsOut:
             .group_by(Property.listing_type)
         )
     ).all()
+    return (
+        [PropertyStatItem(label=row[0], count=int(row[1])) for row in type_rows],
+        [PropertyStatItem(label=row[0], count=int(row[1])) for row in listing_rows],
+    )
+
+
+async def get_admin_dashboard_stats(db: AsyncSession) -> DashboardStatsOut:
+    """Aggregate real-time dashboard counts and recent records from PostgreSQL."""
+    bind = db.bind
+    if isinstance(bind, AsyncEngine) and bind.dialect.name != "sqlite":
+        session_factory = create_pooled_session_factory(bind)
+        (
+            recent_properties,
+            counts,
+            recent_inquiries,
+            (property_stats_by_type, property_stats_by_listing_type),
+        ) = await asyncio.gather(
+            _fetch_recent_properties(db),
+            run_with_pooled_session(session_factory, _fetch_dashboard_counts),
+            run_with_pooled_session(session_factory, _fetch_recent_inquiries),
+            run_with_pooled_session(session_factory, _fetch_property_breakdowns),
+        )
+    else:
+        recent_properties = await _fetch_recent_properties(db)
+        counts = await _fetch_dashboard_counts(db)
+        recent_inquiries = await _fetch_recent_inquiries(db)
+        property_stats_by_type, property_stats_by_listing_type = await _fetch_property_breakdowns(db)
+
+    (
+        total_properties,
+        published_properties,
+        draft_properties,
+        pending_properties,
+        total_users,
+        total_agents,
+        total_inquiries,
+        new_inquiries,
+    ) = counts
 
     return DashboardStatsOut(
         total_properties=total_properties,
@@ -120,10 +163,8 @@ async def get_admin_dashboard_stats(db: AsyncSession) -> DashboardStatsOut:
         total_agents=total_agents,
         total_inquiries=total_inquiries,
         new_inquiries=new_inquiries,
-        recent_properties=[PropertyOut.model_validate(p) for p in recent_props],
-        recent_inquiries=[InquiryOut.model_validate(i) for i in recent_inqs],
-        property_stats_by_type=[PropertyStatItem(label=row[0], count=int(row[1])) for row in type_rows],
-        property_stats_by_listing_type=[
-            PropertyStatItem(label=row[0], count=int(row[1])) for row in listing_rows
-        ],
+        recent_properties=recent_properties,
+        recent_inquiries=recent_inquiries,
+        property_stats_by_type=property_stats_by_type,
+        property_stats_by_listing_type=property_stats_by_listing_type,
     )

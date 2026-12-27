@@ -163,3 +163,134 @@ def test_single_admin_role_validation_rules():
     assert _validate_single_admin_roles(["admin"], target_user=admin) == ["admin"]
     with pytest.raises(BadRequestException):
         _validate_single_admin_roles(["customer"], target_user=admin)
+
+
+@pytest.mark.asyncio
+async def test_admin_dashboard_aggregation_and_inquiry_query_shape(
+    admin_client,
+    customer_client,
+    monkeypatch,
+):
+    from contextlib import asynccontextmanager
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    from sqlalchemy.dialects import postgresql
+
+    from app.repositories.inquiry_repository import InquiryRepository
+    from app.services import settings_service
+
+    # Verify InquiryRepository._base_query uses LEFT OUTER JOIN and does not selectinload Property relations
+    compiled_inquiry_sql = str(
+        InquiryRepository()._base_query().compile(dialect=postgresql.dialect())
+    )
+    assert "LEFT OUTER JOIN properties" in compiled_inquiry_sql
+    assert "LEFT OUTER JOIN agents" in compiled_inquiry_sql
+
+    # Seed properties (Published + Draft) and an inquiry linked to a property
+    prop1 = await admin_client.post(
+        "/api/v1/admin/properties",
+        json={
+            "title": "Dashboard House Published",
+            "description": "Published house for dashboard aggregation test.",
+            "property_type": "House",
+            "listing_type": "For Sale",
+            "price": "25000000.00",
+            "currency": "NPR",
+            "province": "Bagmati Province",
+            "district": "Kathmandu",
+            "municipality": "Kathmandu",
+            "address": "Baneshwor, Kathmandu",
+            "status": "Published",
+        },
+    )
+    assert prop1.status_code == 201
+
+    prop2 = await admin_client.post(
+        "/api/v1/admin/properties",
+        json={
+            "title": "Dashboard Land Draft",
+            "description": "Draft land for dashboard aggregation test.",
+            "property_type": "Land",
+            "listing_type": "For Rent",
+            "price": "500000.00",
+            "currency": "NPR",
+            "province": "Gandaki Province",
+            "district": "Kaski",
+            "municipality": "Pokhara",
+            "address": "Lakeside, Pokhara",
+            "status": "Draft",
+        },
+    )
+    assert prop2.status_code == 201
+
+    inq_res = await customer_client.post(
+        "/api/v1/public/inquiries",
+        json={
+            "property_id": prop1.json()["id"],
+            "customer_name": "Sita Gurung",
+            "email": "sita@example.com",
+            "phone": "+977-9841223344",
+            "message": "Interested in visiting this house.",
+            "inquiry_type": "Property Inquiry",
+        },
+    )
+    assert inq_res.status_code == 201
+
+    dash = await admin_client.get("/api/v1/admin/dashboard")
+    assert dash.status_code == 200
+    body = dash.json()
+    assert body["total_properties"] == 2
+    assert body["published_properties"] == 1
+    assert body["draft_properties"] == 1
+    assert body["pending_properties"] == 0
+    assert body["total_inquiries"] == 1
+    assert body["new_inquiries"] == 1
+    assert len(body["recent_properties"]) == 2
+    assert len(body["recent_inquiries"]) == 1
+    assert body["recent_inquiries"][0]["property"]["title"] == "Dashboard House Published"
+    assert {item["label"]: item["count"] for item in body["property_stats_by_type"]} == {
+        "House": 1,
+        "Land": 1,
+    }
+    assert {item["label"]: item["count"] for item in body["property_stats_by_listing_type"]} == {
+        "For Sale": 1,
+        "For Rent": 1,
+    }
+
+    # Verify concurrent pooled branch in get_admin_dashboard_stats
+    fake_pg_engine = SimpleNamespace(dialect=SimpleNamespace(name="postgresql"))
+    monkeypatch.setattr(settings_service, "AsyncEngine", type(fake_pg_engine))
+    opened_sessions: list[object] = []
+
+    class FakeSessionFactory:
+        @asynccontextmanager
+        async def __call__(self):
+            token = object()
+            opened_sessions.append(token)
+            yield token
+
+    monkeypatch.setattr(
+        settings_service,
+        "create_pooled_session_factory",
+        lambda _bind: FakeSessionFactory(),
+    )
+    monkeypatch.setattr(settings_service.property_repo, "get_recent", AsyncMock(return_value=[]))
+    monkeypatch.setattr(settings_service.inquiry_repo, "list_recent", AsyncMock(return_value=[]))
+    monkeypatch.setattr(
+        settings_service,
+        "_fetch_dashboard_counts",
+        AsyncMock(return_value=(2, 1, 1, 0, 5, 1, 3, 2)),
+    )
+    monkeypatch.setattr(
+        settings_service,
+        "_fetch_property_breakdowns",
+        AsyncMock(return_value=([], [])),
+    )
+
+    pooled_res = await settings_service.get_admin_dashboard_stats(
+        SimpleNamespace(bind=fake_pg_engine)  # type: ignore[arg-type]
+    )
+    assert pooled_res.total_properties == 2
+    assert pooled_res.new_inquiries == 2
+    assert len(opened_sessions) == 3

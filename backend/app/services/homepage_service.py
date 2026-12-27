@@ -1,11 +1,10 @@
 import asyncio
-from collections.abc import Awaitable, Callable
-from typing import TypeVar
 from uuid import UUID
 
-from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 
 from app.core.exceptions import BadRequestException, ConflictException, NotFoundException
+from app.db.session import create_pooled_session_factory, run_with_pooled_session
 from app.models.homepage_section import HomepageSection
 from app.repositories.banner_repository import BannerRepository
 from app.repositories.category_repository import CategoryRepository
@@ -132,9 +131,6 @@ async def reorder_homepage_sections(
     return [HomepageSectionOut.model_validate(s) for s in reloaded]
 
 
-T = TypeVar("T")
-
-
 def _serialize_public_menus(menus) -> list[MenuOut]:
     public_menus: list[MenuOut] = []
     for menu in menus:
@@ -196,24 +192,11 @@ async def _fetch_agents_and_settings(
     )
 
 
-async def _run_with_pooled_session(
-    session_factory: async_sessionmaker[AsyncSession],
-    fn: Callable[[AsyncSession], Awaitable[T]],
-) -> T:
-    async with session_factory() as session:
-        return await fn(session)
-
-
 async def get_public_homepage_payload(db: AsyncSession) -> PublicHomepageResponse:
     """Assemble all dynamic homepage content from database tables."""
     bind = db.bind
     if isinstance(bind, AsyncEngine) and bind.dialect.name != "sqlite":
-        session_factory = async_sessionmaker(
-            bind=bind,
-            class_=AsyncSession,
-            expire_on_commit=False,
-            autoflush=False,
-        )
+        session_factory = create_pooled_session_factory(bind)
         (
             featured_properties,
             latest_properties,
@@ -223,11 +206,11 @@ async def get_public_homepage_payload(db: AsyncSession) -> PublicHomepageRespons
             (featured_agents, site_settings),
         ) = await asyncio.gather(
             _fetch_featured_group(db),
-            _run_with_pooled_session(session_factory, _fetch_latest_group),
-            _run_with_pooled_session(session_factory, _fetch_menus_group),
-            _run_with_pooled_session(session_factory, _fetch_banners_and_sections),
-            _run_with_pooled_session(session_factory, _fetch_locations_and_categories),
-            _run_with_pooled_session(session_factory, _fetch_agents_and_settings),
+            run_with_pooled_session(session_factory, _fetch_latest_group),
+            run_with_pooled_session(session_factory, _fetch_menus_group),
+            run_with_pooled_session(session_factory, _fetch_banners_and_sections),
+            run_with_pooled_session(session_factory, _fetch_locations_and_categories),
+            run_with_pooled_session(session_factory, _fetch_agents_and_settings),
         )
     else:
         featured_properties = await _fetch_featured_group(db)

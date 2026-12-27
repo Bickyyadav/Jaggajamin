@@ -1,5 +1,6 @@
-from collections.abc import AsyncGenerator
+from collections.abc import AsyncGenerator, Awaitable, Callable
 import logging
+from typing import TypeVar
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import (
@@ -58,6 +59,28 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
             await session.rollback()
             raise
 
+
+
+T = TypeVar("T")
+
+
+def create_pooled_session_factory(bind: AsyncEngine) -> async_sessionmaker[AsyncSession]:
+    """Create a short-lived session factory sharing an existing AsyncEngine pool."""
+    return async_sessionmaker(
+        bind=bind,
+        class_=AsyncSession,
+        expire_on_commit=False,
+        autoflush=False,
+    )
+
+
+async def run_with_pooled_session(
+    session_factory: async_sessionmaker[AsyncSession],
+    fn: Callable[[AsyncSession], Awaitable[T]],
+) -> T:
+    """Execute an async query helper inside its own pooled AsyncSession."""
+    async with session_factory() as session:
+        return await fn(session)
 
 
 async def dispose_engine() -> None:

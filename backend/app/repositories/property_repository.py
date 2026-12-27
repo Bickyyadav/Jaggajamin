@@ -194,6 +194,15 @@ class PropertyRepository(BaseRepository[Property]):
         )
         return list((await db.execute(stmt)).scalars().unique().all())
 
+    async def get_recent(self, db: AsyncSession, *, limit: int = 5) -> list[Property]:
+        stmt = (
+            self._base_query()
+            .where(Property.deleted_at.is_(None))
+            .order_by(desc(Property.created_at))
+            .limit(limit)
+        )
+        return list((await db.execute(stmt)).scalars().unique().all())
+
     async def get_image_by_id(
         self,
         db: AsyncSession,

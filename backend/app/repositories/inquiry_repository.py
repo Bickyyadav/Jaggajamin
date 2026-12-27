@@ -2,9 +2,11 @@ from uuid import UUID
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
+from sqlalchemy.orm import joinedload
 
+from app.models.agent import Agent
 from app.models.inquiry import Inquiry
+from app.models.property import Property
 from app.repositories.base import BaseRepository
 
 
@@ -14,13 +16,25 @@ class InquiryRepository(BaseRepository[Inquiry]):
 
     def _base_query(self):
         return select(Inquiry).options(
-            selectinload(Inquiry.property),
-            selectinload(Inquiry.assigned_agent),
+            joinedload(Inquiry.property).load_only(Property.id, Property.title, Property.slug),
+            joinedload(Inquiry.property).raiseload("*"),
+            joinedload(Inquiry.assigned_agent).load_only(
+                Agent.id,
+                Agent.name,
+                Agent.slug,
+                Agent.phone,
+                Agent.email,
+            ),
+            joinedload(Inquiry.assigned_agent).raiseload("*"),
         )
 
     async def get_by_id_full(self, db: AsyncSession, inquiry_id: UUID) -> Inquiry | None:
         stmt = self._base_query().where(Inquiry.id == inquiry_id)
-        return (await db.execute(stmt)).scalar_one_or_none()
+        return (await db.execute(stmt)).unique().scalar_one_or_none()
+
+    async def list_recent(self, db: AsyncSession, *, limit: int = 5) -> list[Inquiry]:
+        stmt = self._base_query().order_by(Inquiry.created_at.desc()).limit(limit)
+        return list((await db.execute(stmt)).scalars().unique().all())
 
     async def list_paginated(
         self,
@@ -48,6 +62,6 @@ class InquiryRepository(BaseRepository[Inquiry]):
             count_stmt = count_stmt.where(*conditions)
 
         stmt = stmt.order_by(Inquiry.created_at.desc()).offset(offset).limit(limit)
-        items = list((await db.execute(stmt)).scalars().all())
+        items = list((await db.execute(stmt)).scalars().unique().all())
         total = int((await db.execute(count_stmt)).scalar_one())
         return items, total
