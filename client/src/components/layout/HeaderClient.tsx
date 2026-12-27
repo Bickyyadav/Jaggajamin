@@ -67,17 +67,17 @@ export function HeaderClient({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E7E6E2] bg-white">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Brand Lockup */}
         <Link
           href="/"
           className="flex shrink-0 items-baseline gap-1.5 focus:outline-none"
         >
-          <span className="text-[17px] font-medium tracking-[-0.02em] text-[#18181B]">
+          <span className="text-[19px] font-medium tracking-[-0.02em] text-[#18181B]">
             {primaryBrand}
           </span>
           {secondaryBrand ? (
-            <span className="text-[12px] font-normal text-[#71717A]">
+            <span className="text-[13px] font-normal text-[#71717A]">
               {secondaryBrand}
             </span>
           ) : null}
@@ -86,7 +86,7 @@ export function HeaderClient({
         {/* Centered Flat Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-7 lg:flex xl:gap-8"
+          className="hidden items-center gap-8 lg:flex xl:gap-9"
         >
           {desktopLinks.map((item) => {
             const active = isActiveLink(item.url);
@@ -97,7 +97,7 @@ export function HeaderClient({
                 target={item.openInNewTab ? "_blank" : undefined}
                 rel={item.openInNewTab ? "noopener noreferrer" : undefined}
                 className={cn(
-                  "text-[13px] whitespace-nowrap transition-colors duration-150",
+                  "text-[14px] whitespace-nowrap transition-colors duration-150",
                   active
                     ? "font-semibold text-[#18181B]"
                     : "font-normal text-[#52525B] hover:text-[#18181B]"
@@ -110,12 +110,12 @@ export function HeaderClient({
         </nav>
 
         {/* Right Actions */}
-        <div className="flex shrink-0 items-center gap-2.5">
-          <div className="hidden items-center gap-2.5 sm:flex">
+        <div className="flex shrink-0 items-center gap-3">
+          <div className="hidden items-center gap-3 sm:flex">
             {isAdmin ? (
               <Link
                 href="/admin"
-                className="inline-flex h-9 items-center rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-3.5 text-xs font-medium text-[#1D352B] transition-colors hover:bg-[#EFECE4]"
+                className="inline-flex h-10 items-center rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-4 text-[13px] font-medium text-[#1D352B] transition-colors hover:bg-[#EFECE4]"
               >
                 Admin
               </Link>
@@ -123,7 +123,7 @@ export function HeaderClient({
 
             <Link
               href="/contact"
-              className="inline-flex h-9 items-center justify-center rounded-[4px] border border-[#E4E4E7] bg-white px-4 text-xs font-medium text-[#18181B] transition-colors hover:bg-neutral-50"
+              className="inline-flex h-10 items-center justify-center rounded-[4px] border border-[#E4E4E7] bg-white px-4.5 text-[13px] font-medium text-[#18181B] transition-colors hover:bg-neutral-50"
             >
               List Your Property
             </Link>
@@ -132,7 +132,7 @@ export function HeaderClient({
               href={user ? "/account" : "/login"}
               aria-label={user ? `Account (${user.full_name})` : "Sign in"}
               title={user ? user.full_name : "Sign in"}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#18181B] transition-colors hover:bg-neutral-50"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#18181B] transition-colors hover:bg-neutral-50"
             >
               {user ? (
                 <span className="text-xs font-semibold text-[#1D352B]">
