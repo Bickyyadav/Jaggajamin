@@ -137,7 +137,7 @@ export function HeaderClient({
         {/* Centered Pill Navigation Rail */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-0.5 rounded-full border border-slate-200/80 bg-slate-100/80 p-1 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)] lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-slate-200/90 bg-gradient-to-b from-white via-slate-50/95 to-slate-100/90 p-1.5 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md lg:flex"
         >
           {desktopLinks.map((item) => {
             const active = isActiveLink(item.url);
@@ -148,13 +148,36 @@ export function HeaderClient({
                 target={item.openInNewTab ? "_blank" : undefined}
                 rel={item.openInNewTab ? "noopener noreferrer" : undefined}
                 className={cn(
-                  "rounded-full px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition-all xl:px-3.5",
+                  "group relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-all duration-200 xl:px-4",
                   active
-                    ? "bg-white text-emerald-800 shadow-xs ring-1 ring-slate-200/80"
-                    : "text-slate-600 hover:bg-white/70 hover:text-slate-950"
+                    ? "bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 text-white shadow-[0_6px_16px_-4px_rgba(4,120,87,0.55)] ring-1 ring-emerald-500/40"
+                    : "text-slate-700 hover:-translate-y-[0.5px] hover:bg-emerald-50/90 hover:text-emerald-900 hover:shadow-[0_2px_10px_-4px_rgba(4,120,87,0.22)]"
                 )}
               >
-                {item.label}
+                {active ? (
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.85)]"
+                  />
+                ) : null}
+                <span>{item.label}</span>
+                {item.openInNewTab ? (
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "text-[10px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
+                      active ? "text-emerald-100" : "text-slate-400 group-hover:text-emerald-600"
+                    )}
+                  >
+                    ↗
+                  </span>
+                ) : null}
+                {!active ? (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3 bottom-1 left-3 h-[2px] origin-center scale-x-0 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-transform duration-200 group-hover:scale-x-100"
+                  />
+                ) : null}
               </Link>
             );
           })}

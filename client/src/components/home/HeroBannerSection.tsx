@@ -83,6 +83,13 @@ export function HeroBannerSection({
 
   const heading =
     currentBanner?.title || `Find Your Dream Property Across Nepal with ${websiteName}`;
+  const headingWords = heading.trim().split(/\s+/);
+  const splitCount =
+    headingWords.length >= 6 ? 3 : headingWords.length >= 3 ? 2 : 0;
+  const headingLineOne =
+    splitCount > 0 ? headingWords.slice(0, -splitCount).join(" ") : heading;
+  const headingLineTwo =
+    splitCount > 0 ? headingWords.slice(-splitCount).join(" ") : "";
   const subtitle =
     currentBanner?.subtitle ||
     "Explore verified flats, family houses, luxury villas, commercial spaces, and prime land curated by trusted local experts.";
@@ -135,10 +142,30 @@ export function HeroBannerSection({
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           {/* Left Headline & Quick Links */}
           <div className="lg:col-span-7">
-           
-            <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
-              {heading}
-            </h1>
+            <div className="relative mt-5">
+              {/* Subtle hollow-stroke architectural watermark behind the headline */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-6 -left-2 -z-0 hidden font-black tracking-[0.14em] text-transparent uppercase select-none [-webkit-text-stroke:1px_rgba(255,255,255,0.11)] sm:block sm:text-7xl lg:text-[5.5rem]"
+              >
+                NEPAL
+              </span>
+
+              <h1 className="relative z-10 text-3xl font-extrabold tracking-tight text-white [text-shadow:0_4px_28px_rgba(2,6,23,0.75)] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.12]">
+                <span className="block">{headingLineOne}</span>
+                {headingLineTwo ? (
+                  <span className="mt-1.5 flex items-center gap-3.5 sm:mt-2 sm:pl-6">
+                    <span
+                      aria-hidden="true"
+                      className="hidden h-[3px] w-10 shrink-0 rounded-full bg-gradient-to-r from-emerald-400 to-amber-300 shadow-[0_0_12px_rgba(52,211,153,0.6)] sm:inline-block lg:w-14"
+                    />
+                    <span className="bg-gradient-to-r from-emerald-200 via-white to-amber-200 bg-clip-text font-black tracking-tight text-transparent italic">
+                      {headingLineTwo}
+                    </span>
+                  </span>
+                ) : null}
+              </h1>
+            </div>
 
             {/* <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200/95 sm:text-lg">
               {subtitle}
