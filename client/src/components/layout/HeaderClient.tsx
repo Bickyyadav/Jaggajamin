@@ -9,7 +9,6 @@ import { cn } from "@/lib/format";
 import type { SiteSettingsOut } from "@/types/api";
 import type { NavLinkItem } from "@/lib/navigation";
 import {
-  BrandMarkIcon,
   CloseIcon,
   HeartIcon,
   MailIcon,
@@ -118,9 +117,12 @@ export function HeaderClient({
               className="h-9.5 w-auto max-w-[150px] object-contain"
             />
           ) : (
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white shadow-md shadow-emerald-950/15 ring-1 ring-emerald-500/30 transition-transform duration-200 group-hover:scale-105">
-              <BrandMarkIcon className="h-6 w-6 text-white" />
-            </div>
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src="/logo.png"
+              alt={brandName}
+              className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            />
           )}
           <div className="flex flex-col leading-none">
             <span className="text-base font-extrabold tracking-tight text-slate-950 sm:text-[17px]">

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getPublicMenus, getSiteSettings } from "@/lib/api/public";
 import { DEFAULT_NAV_LINKS, mapMenuItemsToNavLinks } from "@/lib/navigation";
 import { HeaderClient } from "@/components/layout/HeaderClient";
-import { BrandMarkIcon } from "@/components/icons/Icons";
 
 export async function Header() {
   const [siteSettings, menus] = await Promise.all([
@@ -30,9 +29,12 @@ export function HeaderFallback() {
     <header className="sticky top-0 z-40 border-b border-slate-200/75 bg-white/88 shadow-[0_6px_28px_-12px_rgba(15,23,42,0.12)] backdrop-blur-xl">
       <div className="mx-auto flex h-17 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-3 text-slate-900">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white shadow-md shadow-emerald-950/15">
-            <BrandMarkIcon className="h-6 w-6 text-white" />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt="JaggaJamin Nepal"
+            className="h-10 w-auto object-contain"
+          />
           <div className="flex flex-col leading-none">
             <span className="text-base font-extrabold tracking-tight text-slate-950 sm:text-[17px]">
               JaggaJamin Nepal

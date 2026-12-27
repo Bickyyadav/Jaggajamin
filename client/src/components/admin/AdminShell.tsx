@@ -7,7 +7,6 @@ import { useAuth } from "@/context/AuthContext";
 import { AdminDialogProvider } from "@/components/admin/AdminDialogContext";
 import { cn } from "@/lib/format";
 import {
-  BrandMarkIcon,
   BuildingIcon,
   CloseIcon,
   GridIcon,
@@ -96,7 +95,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
       <AdminDialogProvider>
         <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
           <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-            <BrandMarkIcon className="mx-auto h-10 w-10 text-emerald-700" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt="JaggaJamin Nepal"
+              className="mx-auto h-12 w-auto object-contain"
+            />
             <p className="mt-4 text-sm font-semibold text-slate-700">
               Verifying administrator session...
             </p>
@@ -119,8 +123,13 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <div className="flex h-full flex-col justify-between">
       <div>
         <div className="flex items-center gap-3 border-b border-slate-800/80 px-5 py-4.5">
-          <div className="flex h-9.5 w-9.5 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 shadow-md shadow-emerald-950/30 ring-1 ring-emerald-400/30">
-            <BrandMarkIcon className="h-5.5 w-5.5 text-white" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt="JaggaJamin Nepal"
+              className="h-full w-full object-contain"
+            />
           </div>
           <div>
             <p className="text-sm font-extrabold tracking-tight text-white">

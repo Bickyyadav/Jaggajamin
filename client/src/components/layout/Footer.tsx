@@ -4,7 +4,6 @@ import { getPublicCategories, getPublicMenus, getSiteSettings } from "@/lib/api/
 import { resolveMediaUrl } from "@/lib/config";
 import {
   ArrowRightIcon,
-  BrandMarkIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
@@ -147,9 +146,12 @@ export async function Footer() {
                   className="h-9.5 w-auto max-w-[155px] object-contain"
                 />
               ) : (
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white shadow-sm shadow-emerald-950/15 transition-transform duration-200 group-hover:scale-105">
-                  <BrandMarkIcon className="h-6 w-6 text-white" />
-                </div>
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src="/logo.png"
+                  alt={brandName}
+                  className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                />
               )}
               <div className="flex flex-col leading-none">
                 <span className="text-base font-extrabold tracking-tight text-slate-950 sm:text-lg">

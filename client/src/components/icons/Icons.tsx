@@ -2,19 +2,6 @@ import type { SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
-export function BrandMarkIcon(props: IconProps) {
-  return (
-    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" {...props}>
-      <rect width="36" height="36" rx="10" fill="currentColor" />
-      <path
-        d="M9.5 18.2L18 10.5L26.5 18.2V26.5C26.5 27.05 26.05 27.5 25.5 27.5H20.5V21.5H15.5V27.5H10.5C9.95 27.5 9.5 27.05 9.5 26.5V18.2Z"
-        fill="white"
-      />
-      <path d="M18 7.5L28 16.5" stroke="#A7F3D0" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function SearchIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>

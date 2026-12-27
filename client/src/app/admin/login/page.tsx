@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { loginAdmin } from "@/lib/api/admin";
-import { BrandMarkIcon, ShieldCheckIcon } from "@/components/icons/Icons";
+import { ShieldCheckIcon } from "@/components/icons/Icons";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 
 function AdminLoginForm() {
@@ -43,7 +43,12 @@ function AdminLoginForm() {
   return (
     <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg">
       <div className="text-center">
-        <BrandMarkIcon className="mx-auto h-11 w-11 text-emerald-700" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo.png"
+          alt="JaggaJamin Nepal"
+          className="mx-auto h-14 w-auto object-contain"
+        />
         <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
           <ShieldCheckIcon className="h-4 w-4" />
           <span>Admin Dashboard Access</span>

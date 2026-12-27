@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { BrandMarkIcon } from "@/components/icons/Icons";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 
 function RegisterForm() {
@@ -50,7 +49,12 @@ function RegisterForm() {
   return (
     <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
       <div className="text-center">
-        <BrandMarkIcon className="mx-auto h-11 w-11 text-emerald-700" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo.png"
+          alt="JaggaJamin Nepal"
+          className="mx-auto h-14 w-auto object-contain"
+        />
         <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Create Account</h1>
         <p className="mt-1 text-sm text-slate-500">
           Save favorite properties and track your inquiries easily.
