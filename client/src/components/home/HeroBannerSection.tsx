@@ -135,18 +135,14 @@ export function HeroBannerSection({
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           {/* Left Headline & Quick Links */}
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em] text-emerald-200 uppercase backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-              <span>Verified Real Estate &amp; Land in Nepal</span>
-            </span>
-
+           
             <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
               {heading}
             </h1>
 
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200/95 sm:text-lg">
+            {/* <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200/95 sm:text-lg">
               {subtitle}
-            </p>
+            </p> */}
 
             {/* Quick Property Type Pills */}
             <div className="mt-6 flex flex-wrap items-center gap-2">
