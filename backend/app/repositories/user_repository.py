@@ -1,9 +1,11 @@
+import asyncio
 from uuid import UUID
 
 from sqlalchemy import func, select
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
+from sqlalchemy.orm import joinedload, selectinload
 
+from app.db.session import create_pooled_session_factory, run_with_pooled_session
 from app.models.permission import Permission
 from app.models.role import Role
 from app.models.user import User
@@ -17,18 +19,18 @@ class UserRepository(BaseRepository[User]):
     async def get_by_email(self, db: AsyncSession, email: str) -> User | None:
         stmt = (
             select(User)
-            .options(selectinload(User.roles).selectinload(Role.permissions))
+            .options(joinedload(User.roles).joinedload(Role.permissions))
             .where(User.email == email.strip().lower())
         )
-        return (await db.execute(stmt)).scalar_one_or_none()
+        return (await db.execute(stmt)).unique().scalar_one_or_none()
 
     async def get_with_roles(self, db: AsyncSession, user_id: UUID) -> User | None:
         stmt = (
             select(User)
-            .options(selectinload(User.roles).selectinload(Role.permissions))
+            .options(joinedload(User.roles).joinedload(Role.permissions))
             .where(User.id == user_id)
         )
-        return (await db.execute(stmt)).scalar_one_or_none()
+        return (await db.execute(stmt)).unique().scalar_one_or_none()
 
     async def list_paginated(
         self,
@@ -53,6 +55,22 @@ class UserRepository(BaseRepository[User]):
             count_stmt = count_stmt.where(cond)
 
         stmt = stmt.order_by(User.created_at.desc()).offset(offset).limit(limit)
+        bind = db.bind
+        if isinstance(bind, AsyncEngine) and bind.dialect.name != "sqlite":
+            session_factory = create_pooled_session_factory(bind)
+
+            async def _fetch_items() -> list[User]:
+                return list((await db.execute(stmt)).scalars().unique().all())
+
+            async def _fetch_count(session: AsyncSession) -> int:
+                return int((await session.execute(count_stmt)).scalar_one())
+
+            items, total = await asyncio.gather(
+                _fetch_items(),
+                run_with_pooled_session(session_factory, _fetch_count),
+            )
+            return items, total
+
         items = list((await db.execute(stmt)).scalars().unique().all())
         total = int((await db.execute(count_stmt)).scalar_one())
         return items, total

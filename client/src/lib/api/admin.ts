@@ -1,5 +1,61 @@
 import { apiFetch } from "@/lib/api/client";
 
+const ADMIN_CACHE_TTL_MS = 30_000;
+const adminResponseCache = new Map<string, { data: unknown; ts: number }>();
+const adminInFlight = new Map<string, Promise<unknown>>();
+
+function buildCacheKey(
+  path: string,
+  params?: Record<string, string | number | boolean | undefined | null>
+): string {
+  if (!params) return path;
+  const entries = Object.entries(params)
+    .filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== "")
+    .sort(([a], [b]) => a.localeCompare(b));
+  return entries.length > 0 ? `${path}?${JSON.stringify(entries)}` : path;
+}
+
+async function cachedAdminGet<T>(
+  path: string,
+  params?: Record<string, string | number | boolean | undefined | null>
+): Promise<T> {
+  const key = buildCacheKey(path, params);
+  const now = Date.now();
+  const cached = adminResponseCache.get(key);
+  if (cached && now - cached.ts < ADMIN_CACHE_TTL_MS) {
+    return cached.data as T;
+  }
+
+  const pending = adminInFlight.get(key);
+  if (pending) {
+    return pending as Promise<T>;
+  }
+
+  const req = apiFetch<T>(path, { params, retryOnUnauthorized: true })
+    .then((data) => {
+      adminResponseCache.set(key, { data, ts: Date.now() });
+      return data;
+    })
+    .finally(() => {
+      adminInFlight.delete(key);
+    });
+
+  adminInFlight.set(key, req);
+  return req;
+}
+
+export function invalidateAdminCache(prefixes?: string[]): void {
+  if (!prefixes || prefixes.length === 0) {
+    adminResponseCache.clear();
+    return;
+  }
+  for (const key of adminResponseCache.keys()) {
+    if (prefixes.some((prefix) => key.startsWith(prefix))) {
+      adminResponseCache.delete(key);
+    }
+  }
+}
+
 function invalidatePublicCache(tags: string[]): void {
   if (typeof window === "undefined" || tags.length === 0) return;
   void fetch("/api/revalidate", {
@@ -12,9 +68,11 @@ function invalidatePublicCache(tags: string[]): void {
 
 async function mutateAndRevalidate<T>(
   tags: string[],
-  request: Promise<T>
+  request: Promise<T>,
+  adminPrefixes?: string[]
 ): Promise<T> {
   const result = await request;
+  invalidateAdminCache(adminPrefixes);
   invalidatePublicCache(tags);
   return result;
 }
@@ -65,9 +123,7 @@ export async function loginAdmin(payload: {
 }
 
 export async function fetchAdminDashboard(): Promise<DashboardStatsOut> {
-  return apiFetch<DashboardStatsOut>("/admin/dashboard", {
-    retryOnUnauthorized: true,
-  });
+  return cachedAdminGet<DashboardStatsOut>("/admin/dashboard");
 }
 
 // Properties
@@ -81,16 +137,11 @@ export async function fetchAdminProperties(params?: {
   page?: number;
   page_size?: number;
 }): Promise<PaginatedResponse<PropertyOut>> {
-  return apiFetch<PaginatedResponse<PropertyOut>>("/admin/properties", {
-    params,
-    retryOnUnauthorized: true,
-  });
+  return cachedAdminGet<PaginatedResponse<PropertyOut>>("/admin/properties", params);
 }
 
 export async function fetchAdminProperty(id: string): Promise<PropertyOut> {
-  return apiFetch<PropertyOut>(`/admin/properties/${encodeURIComponent(id)}`, {
-    retryOnUnauthorized: true,
-  });
+  return cachedAdminGet<PropertyOut>(`/admin/properties/${encodeURIComponent(id)}`);
 }
 
 export async function createAdminProperty(
@@ -102,7 +153,8 @@ export async function createAdminProperty(
       method: "POST",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/properties", "/admin/dashboard"]
   );
 }
 
@@ -118,6 +170,7 @@ export async function updateAdminProperty(
       retryOnUnauthorized: true,
     }
   );
+  invalidateAdminCache(["/admin/properties", "/admin/dashboard"]);
   invalidatePublicCache(["properties", "homepage", `property:${updated.slug}`]);
   return updated;
 }
@@ -128,7 +181,8 @@ export async function deleteAdminProperty(id: string): Promise<MessageResponse> 
     apiFetch<MessageResponse>(`/admin/properties/${encodeURIComponent(id)}`, {
       method: "DELETE",
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/properties", "/admin/dashboard"]
   );
 }
 
@@ -144,6 +198,7 @@ export async function updateAdminPropertyStatus(
       retryOnUnauthorized: true,
     }
   );
+  invalidateAdminCache(["/admin/properties", "/admin/dashboard"]);
   invalidatePublicCache(["properties", "homepage", `property:${updated.slug}`]);
   return updated;
 }
@@ -160,6 +215,7 @@ export async function updateAdminPropertyFeatured(
       retryOnUnauthorized: true,
     }
   );
+  invalidateAdminCache(["/admin/properties", "/admin/dashboard"]);
   invalidatePublicCache(["properties", "homepage", `property:${updated.slug}`]);
   return updated;
 }
@@ -244,7 +300,7 @@ export async function deleteAdminPropertyImage(
 
 // Categories
 export async function fetchAdminCategories(): Promise<CategoryOut[]> {
-  return apiFetch<CategoryOut[]>("/admin/categories", { retryOnUnauthorized: true });
+  return cachedAdminGet<CategoryOut[]>("/admin/categories");
 }
 
 export async function createAdminCategory(
@@ -256,7 +312,8 @@ export async function createAdminCategory(
       method: "POST",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/categories"]
   );
 }
 
@@ -270,7 +327,8 @@ export async function updateAdminCategory(
       method: "PUT",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/categories"]
   );
 }
 
@@ -280,13 +338,14 @@ export async function deleteAdminCategory(id: string): Promise<MessageResponse> 
     apiFetch<MessageResponse>(`/admin/categories/${encodeURIComponent(id)}`, {
       method: "DELETE",
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/categories"]
   );
 }
 
 // Locations
 export async function fetchAdminLocations(): Promise<LocationOut[]> {
-  return apiFetch<LocationOut[]>("/admin/locations", { retryOnUnauthorized: true });
+  return cachedAdminGet<LocationOut[]>("/admin/locations");
 }
 
 export async function createAdminLocation(
@@ -298,7 +357,8 @@ export async function createAdminLocation(
       method: "POST",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/locations"]
   );
 }
 
@@ -312,7 +372,8 @@ export async function updateAdminLocation(
       method: "PUT",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/locations"]
   );
 }
 
@@ -322,13 +383,14 @@ export async function deleteAdminLocation(id: string): Promise<MessageResponse> 
     apiFetch<MessageResponse>(`/admin/locations/${encodeURIComponent(id)}`, {
       method: "DELETE",
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/locations"]
   );
 }
 
 // Agents
 export async function fetchAdminAgents(): Promise<AgentOut[]> {
-  return apiFetch<AgentOut[]>("/admin/agents", { retryOnUnauthorized: true });
+  return cachedAdminGet<AgentOut[]>("/admin/agents");
 }
 
 export async function createAdminAgent(
@@ -340,7 +402,8 @@ export async function createAdminAgent(
       method: "POST",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/agents", "/admin/dashboard"]
   );
 }
 
@@ -356,6 +419,7 @@ export async function updateAdminAgent(
       retryOnUnauthorized: true,
     }
   );
+  invalidateAdminCache(["/admin/agents", "/admin/dashboard"]);
   invalidatePublicCache(["agents", "homepage", `agent:${updated.slug}`]);
   return updated;
 }
@@ -366,7 +430,8 @@ export async function deleteAdminAgent(id: string): Promise<MessageResponse> {
     apiFetch<MessageResponse>(`/admin/agents/${encodeURIComponent(id)}`, {
       method: "DELETE",
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/agents", "/admin/dashboard"]
   );
 }
 
@@ -377,37 +442,44 @@ export async function fetchAdminInquiries(params?: {
   page?: number;
   page_size?: number;
 }): Promise<PaginatedResponse<InquiryOut>> {
-  return apiFetch<PaginatedResponse<InquiryOut>>("/admin/inquiries", {
-    params,
-    retryOnUnauthorized: true,
-  });
+  return cachedAdminGet<PaginatedResponse<InquiryOut>>("/admin/inquiries", params);
 }
 
 export async function updateAdminInquiryStatus(
   id: string,
   payload: { status: string; admin_notes?: string | null }
 ): Promise<InquiryOut> {
-  return apiFetch<InquiryOut>(`/admin/inquiries/${encodeURIComponent(id)}/status`, {
-    method: "PATCH",
-    body: JSON.stringify(payload),
-    retryOnUnauthorized: true,
-  });
+  const res = await apiFetch<InquiryOut>(
+    `/admin/inquiries/${encodeURIComponent(id)}/status`,
+    {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+      retryOnUnauthorized: true,
+    }
+  );
+  invalidateAdminCache(["/admin/inquiries", "/admin/dashboard"]);
+  return res;
 }
 
 export async function assignAdminInquiryAgent(
   id: string,
   assigned_agent_id: string | null
 ): Promise<InquiryOut> {
-  return apiFetch<InquiryOut>(`/admin/inquiries/${encodeURIComponent(id)}/assign`, {
-    method: "PATCH",
-    body: JSON.stringify({ assigned_agent_id }),
-    retryOnUnauthorized: true,
-  });
+  const res = await apiFetch<InquiryOut>(
+    `/admin/inquiries/${encodeURIComponent(id)}/assign`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({ assigned_agent_id }),
+      retryOnUnauthorized: true,
+    }
+  );
+  invalidateAdminCache(["/admin/inquiries", "/admin/dashboard"]);
+  return res;
 }
 
 // Banners
 export async function fetchAdminBanners(): Promise<BannerOut[]> {
-  return apiFetch<BannerOut[]>("/admin/banners", { retryOnUnauthorized: true });
+  return cachedAdminGet<BannerOut[]>("/admin/banners");
 }
 
 export async function createAdminBanner(
@@ -419,7 +491,8 @@ export async function createAdminBanner(
       method: "POST",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/banners"]
   );
 }
 
@@ -433,7 +506,8 @@ export async function updateAdminBanner(
       method: "PUT",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/banners"]
   );
 }
 
@@ -443,15 +517,14 @@ export async function deleteAdminBanner(id: string): Promise<MessageResponse> {
     apiFetch<MessageResponse>(`/admin/banners/${encodeURIComponent(id)}`, {
       method: "DELETE",
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/banners"]
   );
 }
 
 // Homepage Sections
 export async function fetchAdminHomepageSections(): Promise<HomepageSectionOut[]> {
-  return apiFetch<HomepageSectionOut[]>("/admin/homepage/sections", {
-    retryOnUnauthorized: true,
-  });
+  return cachedAdminGet<HomepageSectionOut[]>("/admin/homepage/sections");
 }
 
 export async function createAdminHomepageSection(
@@ -463,7 +536,8 @@ export async function createAdminHomepageSection(
       method: "POST",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/homepage"]
   );
 }
 
@@ -480,7 +554,8 @@ export async function updateAdminHomepageSection(
         body: JSON.stringify(payload),
         retryOnUnauthorized: true,
       }
-    )
+    ),
+    ["/admin/homepage"]
   );
 }
 
@@ -495,7 +570,8 @@ export async function deleteAdminHomepageSection(
         method: "DELETE",
         retryOnUnauthorized: true,
       }
-    )
+    ),
+    ["/admin/homepage"]
   );
 }
 
@@ -508,13 +584,14 @@ export async function reorderAdminHomepageSections(
       method: "PATCH",
       body: JSON.stringify({ sections }),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/homepage"]
   );
 }
 
 // Menus & Sidebar
 export async function fetchAdminMenus(): Promise<MenuOut[]> {
-  return apiFetch<MenuOut[]>("/admin/menus", { retryOnUnauthorized: true });
+  return cachedAdminGet<MenuOut[]>("/admin/menus");
 }
 
 export async function createAdminMenu(
@@ -526,7 +603,8 @@ export async function createAdminMenu(
       method: "POST",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/menus"]
   );
 }
 
@@ -540,7 +618,8 @@ export async function updateAdminMenu(
       method: "PUT",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/menus"]
   );
 }
 
@@ -550,12 +629,13 @@ export async function deleteAdminMenu(id: string): Promise<MessageResponse> {
     apiFetch<MessageResponse>(`/admin/menus/${encodeURIComponent(id)}`, {
       method: "DELETE",
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/menus"]
   );
 }
 
 export async function fetchAdminSidebarItems(): Promise<SidebarItemOut[]> {
-  return apiFetch<SidebarItemOut[]>("/admin/sidebar", { retryOnUnauthorized: true });
+  return cachedAdminGet<SidebarItemOut[]>("/admin/sidebar");
 }
 
 export async function createAdminSidebarItem(
@@ -567,7 +647,8 @@ export async function createAdminSidebarItem(
       method: "POST",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/sidebar"]
   );
 }
 
@@ -581,7 +662,8 @@ export async function updateAdminSidebarItem(
       method: "PUT",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/sidebar"]
   );
 }
 
@@ -593,13 +675,14 @@ export async function deleteAdminSidebarItem(
     apiFetch<MessageResponse>(`/admin/sidebar/${encodeURIComponent(id)}`, {
       method: "DELETE",
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/sidebar"]
   );
 }
 
 // Pages
 export async function fetchAdminPages(): Promise<PageOut[]> {
-  return apiFetch<PageOut[]>("/admin/pages", { retryOnUnauthorized: true });
+  return cachedAdminGet<PageOut[]>("/admin/pages");
 }
 
 export async function createAdminPage(
@@ -610,6 +693,7 @@ export async function createAdminPage(
     body: JSON.stringify(payload),
     retryOnUnauthorized: true,
   });
+  invalidateAdminCache(["/admin/pages"]);
   invalidatePublicCache(["pages", "cms", `page:${created.slug}`]);
   return created;
 }
@@ -626,6 +710,7 @@ export async function updateAdminPage(
       retryOnUnauthorized: true,
     }
   );
+  invalidateAdminCache(["/admin/pages"]);
   invalidatePublicCache(["pages", "cms", `page:${updated.slug}`]);
   return updated;
 }
@@ -636,7 +721,8 @@ export async function deleteAdminPage(id: string): Promise<MessageResponse> {
     apiFetch<MessageResponse>(`/admin/pages/${encodeURIComponent(id)}`, {
       method: "DELETE",
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/pages"]
   );
 }
 
@@ -646,10 +732,7 @@ export async function fetchAdminMedia(params?: {
   page?: number;
   page_size?: number;
 }): Promise<MediaOut[]> {
-  return apiFetch<MediaOut[]>("/admin/media", {
-    params,
-    retryOnUnauthorized: true,
-  });
+  return cachedAdminGet<MediaOut[]>("/admin/media", params);
 }
 
 export async function uploadAdminMedia(
@@ -661,23 +744,27 @@ export async function uploadAdminMedia(
   form.append("file", file);
   form.append("folder", folder);
   if (altText) form.append("alt_text", altText);
-  return apiFetch<MediaOut>("/admin/media/upload", {
+  const res = await apiFetch<MediaOut>("/admin/media/upload", {
     method: "POST",
     body: form,
     retryOnUnauthorized: true,
   });
+  invalidateAdminCache(["/admin/media"]);
+  return res;
 }
 
 export async function deleteAdminMedia(id: string): Promise<MessageResponse> {
-  return apiFetch<MessageResponse>(`/admin/media/${encodeURIComponent(id)}`, {
+  const res = await apiFetch<MessageResponse>(`/admin/media/${encodeURIComponent(id)}`, {
     method: "DELETE",
     retryOnUnauthorized: true,
   });
+  invalidateAdminCache(["/admin/media"]);
+  return res;
 }
 
 // Site Settings
 export async function fetchAdminSettings(): Promise<SiteSettingsOut> {
-  return apiFetch<SiteSettingsOut>("/admin/settings", { retryOnUnauthorized: true });
+  return cachedAdminGet<SiteSettingsOut>("/admin/settings");
 }
 
 export async function updateAdminSettings(
@@ -689,7 +776,8 @@ export async function updateAdminSettings(
       method: "PUT",
       body: JSON.stringify(payload),
       retryOnUnauthorized: true,
-    })
+    }),
+    ["/admin/settings"]
   );
 }
 
@@ -700,29 +788,30 @@ export async function fetchAdminUsers(params?: {
   page?: number;
   page_size?: number;
 }): Promise<PaginatedResponse<UserOut>> {
-  return apiFetch<PaginatedResponse<UserOut>>("/admin/users", {
-    params,
-    retryOnUnauthorized: true,
-  });
+  return cachedAdminGet<PaginatedResponse<UserOut>>("/admin/users", params);
 }
 
 export async function createAdminUser(
   payload: UserCreateAdminPayload
 ): Promise<UserOut> {
-  return apiFetch<UserOut>("/admin/users", {
+  const res = await apiFetch<UserOut>("/admin/users", {
     method: "POST",
     body: JSON.stringify(payload),
     retryOnUnauthorized: true,
   });
+  invalidateAdminCache(["/admin/users", "/admin/dashboard"]);
+  return res;
 }
 
 export async function updateAdminUser(
   id: string,
   payload: UserUpdateAdminPayload
 ): Promise<UserOut> {
-  return apiFetch<UserOut>(`/admin/users/${encodeURIComponent(id)}`, {
+  const res = await apiFetch<UserOut>(`/admin/users/${encodeURIComponent(id)}`, {
     method: "PUT",
     body: JSON.stringify(payload),
     retryOnUnauthorized: true,
   });
+  invalidateAdminCache(["/admin/users", "/admin/dashboard"]);
+  return res;
 }

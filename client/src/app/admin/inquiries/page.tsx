@@ -22,18 +22,26 @@ export default function AdminInquiriesPage() {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([
-      fetchAdminInquiries({
-        status: statusFilter || undefined,
-        page: 1,
-        page_size: 50,
-      }),
-      fetchAdminAgents(),
-    ])
-      .then(([inqRes, agentsRes]) => {
+    fetchAdminAgents()
+      .then((agentsRes) => {
+        if (!cancelled) setAgents(agentsRes);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchAdminInquiries({
+      status: statusFilter || undefined,
+      page: 1,
+      page_size: 50,
+    })
+      .then((inqRes) => {
         if (!cancelled) {
           setData(inqRes);
-          setAgents(agentsRes);
         }
       })
       .catch((err) => {

@@ -13,6 +13,7 @@ export default function AdminUsersPage() {
   const { user: currentUser } = useAuth();
   const [data, setData] = useState<PaginatedResponse<UserOut> | null>(null);
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,9 +30,16 @@ export default function AdminUsersPage() {
   }, []);
 
   useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search.trim());
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  useEffect(() => {
     let cancelled = false;
     fetchAdminUsers({
-      search: search.trim() || undefined,
+      search: debouncedSearch || undefined,
       page: 1,
       page_size: 50,
     })
@@ -49,7 +57,7 @@ export default function AdminUsersPage() {
     return () => {
       cancelled = true;
     };
-  }, [reloadTick, search]);
+  }, [debouncedSearch, reloadTick]);
 
   const handleCreateCustomer = async (e: React.FormEvent) => {
     e.preventDefault();

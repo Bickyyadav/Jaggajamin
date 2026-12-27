@@ -1,8 +1,11 @@
+import asyncio
 from uuid import UUID
 
 from sqlalchemy import func, select
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 from sqlalchemy.orm import joinedload
+
+from app.db.session import create_pooled_session_factory, run_with_pooled_session
 
 from app.models.agent import Agent
 from app.models.inquiry import Inquiry
@@ -62,6 +65,22 @@ class InquiryRepository(BaseRepository[Inquiry]):
             count_stmt = count_stmt.where(*conditions)
 
         stmt = stmt.order_by(Inquiry.created_at.desc()).offset(offset).limit(limit)
+        bind = db.bind
+        if isinstance(bind, AsyncEngine) and bind.dialect.name != "sqlite":
+            session_factory = create_pooled_session_factory(bind)
+
+            async def _fetch_items() -> list[Inquiry]:
+                return list((await db.execute(stmt)).scalars().unique().all())
+
+            async def _fetch_count(session: AsyncSession) -> int:
+                return int((await session.execute(count_stmt)).scalar_one())
+
+            items, total = await asyncio.gather(
+                _fetch_items(),
+                run_with_pooled_session(session_factory, _fetch_count),
+            )
+            return items, total
+
         items = list((await db.execute(stmt)).scalars().unique().all())
         total = int((await db.execute(count_stmt)).scalar_one())
         return items, total

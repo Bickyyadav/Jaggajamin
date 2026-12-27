@@ -1,11 +1,13 @@
+import asyncio
 from decimal import Decimal
 from uuid import UUID
 
 from sqlalchemy import asc, desc, func, or_, select
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 from sqlalchemy.orm import joinedload, selectinload
 
 from app.core.constants import PropertyStatus
+from app.db.session import create_pooled_session_factory, run_with_pooled_session
 from app.models.category import Category
 from app.models.location import Location
 from app.models.property import Property
@@ -165,6 +167,22 @@ class PropertyRepository(BaseRepository[Property]):
             stmt = stmt.order_by(order_clause)
 
         stmt = stmt.offset(offset).limit(limit)
+        bind = db.bind
+        if isinstance(bind, AsyncEngine) and bind.dialect.name != "sqlite":
+            session_factory = create_pooled_session_factory(bind)
+
+            async def _fetch_items() -> list[Property]:
+                return list((await db.execute(stmt)).scalars().unique().all())
+
+            async def _fetch_count(session: AsyncSession) -> int:
+                return int((await session.execute(count_stmt)).scalar_one())
+
+            items, total = await asyncio.gather(
+                _fetch_items(),
+                run_with_pooled_session(session_factory, _fetch_count),
+            )
+            return items, total
+
         items = list((await db.execute(stmt)).scalars().unique().all())
         total = int((await db.execute(count_stmt)).scalar_one())
         return items, total

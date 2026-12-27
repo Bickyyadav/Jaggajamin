@@ -231,7 +231,7 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* All Permissions Overview */}
+      {/* All Permissions Overview
       {user?.permissions && user.permissions.length > 0 ? (
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
           <h2 className="text-base font-bold text-slate-900">
@@ -248,7 +248,7 @@ export default function AdminDashboardPage() {
             ))}
           </div>
         </div>
-      ) : null}
+      ) : null} */}
     </div>
   );
 }

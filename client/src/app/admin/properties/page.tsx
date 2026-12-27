@@ -34,6 +34,7 @@ export default function AdminPropertiesPage() {
   const [agents, setAgents] = useState<AgentOut[]>([]);
 
   const [keyword, setKeyword] = useState("");
+  const [debouncedKeyword, setDebouncedKeyword] = useState("");
   const [propertyType, setPropertyType] = useState("");
   const [listingType, setListingType] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
@@ -53,26 +54,45 @@ export default function AdminPropertiesPage() {
   }, []);
 
   useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedKeyword(keyword.trim());
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [keyword]);
+
+  useEffect(() => {
     let cancelled = false;
     Promise.all([
-      fetchAdminProperties({
-        keyword: keyword.trim() || undefined,
-        property_type: propertyType || undefined,
-        listing_type: listingType || undefined,
-        status: statusFilter || undefined,
-        page,
-        page_size: 20,
-      }),
       fetchAdminCategories(),
       fetchAdminLocations(),
       fetchAdminAgents(),
     ])
-      .then(([propsRes, catsRes, locsRes, agentsRes]) => {
+      .then(([catsRes, locsRes, agentsRes]) => {
         if (!cancelled) {
-          setData(propsRes);
           setCategories(catsRes);
           setLocations(locsRes);
           setAgents(agentsRes);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchAdminProperties({
+      keyword: debouncedKeyword || undefined,
+      property_type: propertyType || undefined,
+      listing_type: listingType || undefined,
+      status: statusFilter || undefined,
+      page,
+      page_size: 20,
+    })
+      .then((propsRes) => {
+        if (!cancelled) {
+          setData(propsRes);
         }
       })
       .catch((err) => {
@@ -86,7 +106,7 @@ export default function AdminPropertiesPage() {
     return () => {
       cancelled = true;
     };
-  }, [keyword, listingType, page, propertyType, reloadTick, statusFilter]);
+  }, [debouncedKeyword, listingType, page, propertyType, reloadTick, statusFilter]);
 
   const handleQuickStatus = async (propId: string, nextStatus: string) => {
     try {
