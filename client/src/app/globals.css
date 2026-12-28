@@ -20,6 +20,7 @@
   --color-brand-dark: var(--accent-hover);
   --color-brand-soft: var(--accent-soft);
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 

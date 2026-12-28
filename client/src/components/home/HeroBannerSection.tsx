@@ -71,7 +71,7 @@ export function HeroBannerSection({
         {/* Top Editorial Row */}
         <div className="mt-2.5 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-center lg:gap-6">
           <div className="lg:col-span-7">
-            <h1 className="text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[42px] lg:text-[48px]">
+            <h1 className="font-display text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[42px] lg:text-[48px]">
               {currentBanner?.title ? (
                 currentBanner.title
               ) : (
@@ -130,7 +130,7 @@ export function HeroBannerSection({
                   id="hero-location"
                   value={locationSlug}
                   onChange={(e) => setLocationSlug(e.target.value)}
-                  className="h-10 w-full rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-xs font-medium text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-xs font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
                 >
                   <option value="">Kathmandu (All)</option>
                   {locations.map((loc) => (
@@ -153,7 +153,7 @@ export function HeroBannerSection({
                   id="hero-property-type"
                   value={propertyType}
                   onChange={(e) => setPropertyType(e.target.value)}
-                  className="h-10 w-full rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-xs font-medium text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-xs font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
                 >
                   <option value="">All Properties</option>
                   {PROPERTY_TYPES.map((type) => (
@@ -168,7 +168,7 @@ export function HeroBannerSection({
               <div className="lg:col-span-2">
                 <label
                   htmlFor="hero-purpose"
-                  className="mb-1.5 block text-[11px] font-medium text-[#71717A]"
+                  className="mb-1.5 block text-[11px] font-bold text-[#71717A]"
                 >
                   Purpose
                 </label>
@@ -176,7 +176,7 @@ export function HeroBannerSection({
                   id="hero-purpose"
                   value={listingType}
                   onChange={(e) => setListingType(e.target.value)}
-                  className="h-10 w-full rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-xs font-medium text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-[4px] border  border-[#E4E4E7] bg-[#F7F6F2] px-3 text-xs font-bold text-[#18181B] focus:border-[#1D352B]  focus:bg-white focus:outline-none"
                 >
                   {LISTING_TYPES.map((item) => (
                     <option key={item.value} value={item.value}>
@@ -188,7 +188,7 @@ export function HeroBannerSection({
 
               {/* Budget (NPR) */}
               <div className="lg:col-span-2">
-                <span className="mb-1.5 block text-[11px] font-medium text-[#71717A]">
+                <span className="mb-1.5 block text-[11px] font-bold text-[#71717A]">
                   Budget (NPR)
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -201,7 +201,7 @@ export function HeroBannerSection({
                     onChange={(e) => setMinPrice(e.target.value)}
                     placeholder="Min"
                     aria-label="Minimum budget in NPR"
-                    className="h-10 w-full rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-xs text-[#18181B] placeholder:text-[#71717A] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-xs font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
                   />
                   <input
                     id="hero-max-price"
@@ -212,7 +212,7 @@ export function HeroBannerSection({
                     onChange={(e) => setMaxPrice(e.target.value)}
                     placeholder="Max"
                     aria-label="Maximum budget in NPR"
-                    className="h-10 w-full rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-xs text-[#18181B] placeholder:text-[#71717A] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-xs font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>

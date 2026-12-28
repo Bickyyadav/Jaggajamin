@@ -58,6 +58,19 @@ export function HandpickedPropertiesSection({
   const viewAllLabel = config?.view_all_label || "Explore All Properties";
   const viewAllHref = config?.view_all_link || defaultViewAllHref;
 
+  const tabCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: properties.length };
+    for (const tab of FILTER_TABS) {
+      if (tab.id === "all") continue;
+      counts[tab.id] = properties.filter((p) =>
+        tab.types.some(
+          (t) => t.toLowerCase() === (p.property_type || "").toLowerCase()
+        )
+      ).length;
+    }
+    return counts;
+  }, [properties]);
+
   const filteredItems = useMemo(() => {
     const tab = FILTER_TABS.find((t) => t.id === activeTab);
     if (!tab || tab.types.length === 0) {
@@ -75,49 +88,58 @@ export function HandpickedPropertiesSection({
   return (
     <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        {/* Editorial Header */}
+        <div className="flex flex-col gap-5 border-b border-[#E7E6E2] pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#71717A] uppercase">
-              {eyebrow}
-            </p>
-            <h2 className="mt-2.5 text-[30px] leading-[1.12] font-normal tracking-[-0.03em] text-[#18181B] sm:text-[36px] lg:text-[40px]">
+            <div className="inline-flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1D352B]" aria-hidden="true" />
+              <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#71717A] uppercase">
+                {eyebrow}
+              </p>
+            </div>
+            <h2 className="font-display mt-2.5 text-[30px] leading-[1.12] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[36px] lg:text-[42px]">
               {title}
             </h2>
-            <p className="mt-2.5 max-w-lg text-[13px] leading-relaxed text-[#52525B] sm:text-[14px]">
+            <p className="mt-2.5 max-w-xl text-[13px] leading-relaxed text-[#52525B] sm:text-[14px]">
               {subtitle}
             </p>
           </div>
 
           <Link
             href={viewAllHref}
-            className="inline-flex shrink-0 items-center gap-1.5 text-[12px] font-medium text-[#18181B] transition-colors hover:text-[#1D352B]"
+            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#E4E4E7] bg-white px-4.5 py-2 text-[12px] font-medium text-[#18181B] shadow-2xs transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white lg:self-end"
           >
             <span>{viewAllLabel}</span>
-            <ArrowRightIcon className="h-3.5 w-3.5" />
+            <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
         </div>
 
-        {/* Filter Pills */}
-        <div className="mt-6 flex flex-wrap items-center gap-2">
-          {FILTER_TABS.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={cn(
-                  "rounded-full border px-4 py-1.5 text-[12px] transition-colors",
-                  isActive
-                    ? "border-[#1D352B]/35 bg-[#D9E5DF] font-medium text-[#1D352B]"
-                    : "border-[#E4E4E7] bg-white font-normal text-[#52525B] hover:border-[#D4D4D8] hover:text-[#18181B]"
-                )}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+        {/* Filter Bar + Live Count */}
+        <div className="mt-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-2">
+            {FILTER_TABS.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={cn(
+                    "rounded-full border px-4 py-1.5 text-[12px] transition-all duration-200",
+                    isActive
+                      ? "border-[#1D352B] bg-[#1D352B] font-medium text-white shadow-xs"
+                      : "border-[#E4E4E7] bg-white font-normal text-[#52525B] hover:border-[#1D352B]/40 hover:text-[#18181B]"
+                  )}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="font-mono text-[11px] text-[#71717A]">
+            Showing {filteredItems.length} of {tabCounts[activeTab] ?? 0} curated
+          </p>
         </div>
 
         {/* Editorial Grid */}
@@ -137,7 +159,7 @@ export function HandpickedPropertiesSection({
             })}
           </div>
         ) : (
-          <div className="mt-8 rounded-[4px] border border-dashed border-[#D4D4D8] bg-white/70 px-6 py-12 text-center">
+          <div className="mt-8 rounded-[6px] border border-dashed border-[#D4D4D8] bg-white/70 px-6 py-12 text-center">
             <p className="text-sm font-medium text-[#18181B]">
               No properties found in this category yet.
             </p>
