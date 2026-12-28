@@ -136,19 +136,25 @@ export function PropertiesExplorer({
   }
 
   return (
-    <div className="bg-slate-50/70 py-10 sm:py-12">
+    <div className="bg-[#F7F6F2] py-10 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Page Heading + Search Bar */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <div className="rounded-[10px] border border-[#E7E6E2] bg-white p-6 shadow-[0_14px_36px_-14px_rgba(24,24,27,0.08)] sm:p-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div>
-              <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
-                Verified Listings Marketplace
-              </span>
-              <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+              <div className="inline-flex items-center gap-2">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-[#1D352B]"
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#71717A] uppercase">
+                  Verified Listings Marketplace
+                </span>
+              </div>
+              <h1 className="font-display mt-2 text-[28px] leading-[1.12] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[34px]">
                 Explore Properties in Nepal
               </h1>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1.5 text-[13.5px] text-[#52525B] sm:text-[14px]">
                 Browse houses, residential land, apartments, and commercial properties.
               </p>
             </div>
@@ -158,19 +164,19 @@ export function PropertiesExplorer({
               className="flex w-full flex-col gap-2.5 sm:flex-row lg:max-w-lg"
             >
               <div className="relative flex-1">
-                <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
                 <input
                   key={initialFilters.keyword ?? ""}
                   name="keyword"
                   type="text"
                   defaultValue={initialFilters.keyword || ""}
                   placeholder="Search by title, area, municipality, or district..."
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pr-3 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-11 w-full rounded-[6px] border border-[#E7E6E2] bg-[#F7F6F2] pr-3 pl-10 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#1D352B] focus:bg-white focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-emerald-700 px-5 text-sm font-bold text-white transition-colors hover:bg-emerald-800"
+                className="inline-flex h-11 shrink-0 items-center justify-center rounded-[6px] bg-[#1D352B] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#152820]"
               >
                 Search
               </button>

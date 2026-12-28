@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getSiteSettings } from "@/lib/api/public";
-import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/icons/Icons";
+import { CheckCircleIcon, MailIcon, MapPinIcon, PhoneIcon } from "@/components/icons/Icons";
 import { InquiryForm } from "@/components/properties/InquiryForm";
 
 export const metadata: Metadata = {
@@ -12,57 +12,89 @@ export const metadata: Metadata = {
 async function ContactContent() {
   const settings = await getSiteSettings();
   const brandName = settings?.website_name || "JaggaJamin Nepal";
+  const phone = settings?.phone || "+977-01-5550100";
+  const email = settings?.contact_email || "info@jaggajaminnepal.com";
 
   return (
-    <div className="bg-slate-50/70 py-12 sm:py-16">
+    <div className="bg-[#F7F6F2] py-10 sm:py-14 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 uppercase">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#1D352B]/20 bg-[#1D352B] px-3.5 py-1 font-mono text-[11px] font-medium tracking-[0.14em] text-white uppercase shadow-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" aria-hidden="true" />
               Contact Us
             </span>
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            <h1 className="font-display mt-3.5 text-3xl leading-[1.12] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-4xl lg:text-[42px]">
               Speak with {brandName}
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
+            <p className="mt-3 text-[14px] leading-relaxed text-[#52525B] sm:text-[15px]">
               Have questions about a property, valuation, or scheduling a visit? Reach out to our team directly.
             </p>
 
-            <div className="mt-8 space-y-4">
-              <div className="flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-white p-5">
-                <MapPinIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-                <div>
-                  <h2 className="text-sm font-bold text-slate-900">Office Address</h2>
-                  <p className="mt-1 text-sm text-slate-600">
+            <div className="mt-7 space-y-3.5">
+              <div className="flex items-start gap-3.5 rounded-[10px] border border-[#E7E6E2] bg-white p-4.5 transition-colors hover:border-[#1D352B]/35 sm:p-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2]">
+                  <MapPinIcon className="h-4.5 w-4.5" />
+                </span>
+                <div className="min-w-0">
+                  <h2 className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#71717A] uppercase">
+                    Office Address
+                  </h2>
+                  <p className="mt-1 text-sm font-medium text-[#18181B]">
                     {settings?.address || "Kathmandu, Nepal"}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-white p-5">
-                <PhoneIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-                <div>
-                  <h2 className="text-sm font-bold text-slate-900">Phone & WhatsApp</h2>
-                  <p className="mt-1 text-sm text-slate-600">
-                    {settings?.phone || "+977-01-5550100"}
+              <a
+                href={`tel:${phone.replace(/\s+/g, "")}`}
+                className="group flex items-start gap-3.5 rounded-[10px] border border-[#E7E6E2] bg-white p-4.5 transition-colors hover:border-[#1D352B]/35 sm:p-5"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2] transition-colors group-hover:bg-[#1D352B] group-hover:text-white">
+                  <PhoneIcon className="h-4.5 w-4.5" />
+                </span>
+                <div className="min-w-0">
+                  <h2 className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#71717A] uppercase">
+                    Phone &amp; WhatsApp
+                  </h2>
+                  <p className="mt-1 text-sm font-semibold text-[#18181B] tabular-nums transition-colors group-hover:text-[#1D352B]">
+                    {phone}
                   </p>
                   {settings?.whatsapp ? (
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-[#71717A]">
                       WhatsApp: {settings.whatsapp}
                     </p>
                   ) : null}
                 </div>
-              </div>
+              </a>
 
-              <div className="flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-white p-5">
-                <MailIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-                <div>
-                  <h2 className="text-sm font-bold text-slate-900">Email</h2>
-                  <p className="mt-1 text-sm text-slate-600">
-                    {settings?.contact_email || "info@jaggajaminnepal.com"}
+              <a
+                href={`mailto:${email}`}
+                className="group flex items-start gap-3.5 rounded-[10px] border border-[#E7E6E2] bg-white p-4.5 transition-colors hover:border-[#1D352B]/35 sm:p-5"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2] transition-colors group-hover:bg-[#1D352B] group-hover:text-white">
+                  <MailIcon className="h-4.5 w-4.5" />
+                </span>
+                <div className="min-w-0">
+                  <h2 className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#71717A] uppercase">
+                    Email
+                  </h2>
+                  <p className="mt-1 truncate text-sm font-semibold text-[#18181B] transition-colors group-hover:text-[#1D352B]">
+                    {email}
                   </p>
                 </div>
-              </div>
+              </a>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[10px] border border-[#E7E6E2] bg-white/70 px-4.5 py-3 text-xs font-medium text-[#1D352B]">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircleIcon className="h-4 w-4 shrink-0" />
+                Verified Local Advisors
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircleIcon className="h-4 w-4 shrink-0" />
+                24h Response Time
+              </span>
             </div>
           </div>
 

@@ -48,14 +48,14 @@ export function AboutSection({ siteSettings }: { siteSettings?: SiteSettingsOut 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/about"
-                className="group inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-emerald-700"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#1D352B] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#152820]"
               >
                 <span>Learn More About Us</span>
                 <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
               <Link
                 href="/agents"
-                className="inline-flex items-center rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-all hover:border-emerald-300 hover:bg-emerald-50/50 hover:text-emerald-800"
+                className="inline-flex items-center rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-all hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
               >
                 Meet Our Advisors
               </Link>

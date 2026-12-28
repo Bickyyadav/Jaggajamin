@@ -28,11 +28,21 @@ export function HeaderFallback() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#E7E6E2] bg-white">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex shrink-0 items-baseline gap-1.5">
-          <span className="text-[19px] font-medium tracking-[-0.02em] text-[#18181B]">
-            JaggaJamin
-          </span>
-          <span className="text-[13px] font-normal text-[#71717A]">Nepal</span>
+        <Link href="/" className="inline-flex shrink-0 items-center gap-2.5 text-[#18181B]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt="JaggaJamin Nepal"
+            className="h-9 w-auto object-contain"
+          />
+          <div className="flex flex-col leading-none">
+            <span className="font-display text-base font-bold tracking-[-0.03em] text-[#18181B] sm:text-lg">
+              JaggaJamin Nepal
+            </span>
+            <span className="mt-0.5 font-mono text-[9.5px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
+              Verified Properties
+            </span>
+          </div>
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex xl:gap-9">

@@ -165,7 +165,7 @@ export function InquiryForm({
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="mt-4 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-800"
+          className="mt-4 rounded-xl bg-[#1D352B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#152820]"
         >
           Send Another Message
         </button>
@@ -270,7 +270,7 @@ export function InquiryForm({
         <button
           type="submit"
           disabled={submitting || isLoading}
-          className="flex h-11 w-full items-center justify-center rounded-xl bg-emerald-700 px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-11 w-full items-center justify-center rounded-xl bg-[#1D352B] px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#152820] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? "Sending Inquiry..." : "Submit Inquiry"}
         </button>

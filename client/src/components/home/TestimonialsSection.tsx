@@ -1,7 +1,6 @@
 import type { TestimonialsContent } from "@/types/api";
 import { StarIcon } from "@/components/icons/Icons";
 import { SafeImage } from "@/components/ui/SafeImage";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 
 interface TestimonialsSectionProps {
   title?: string;
@@ -15,58 +14,86 @@ export function TestimonialsSection({
   const items = config.items || [];
   if (items.length === 0) return null;
 
-  return (
-    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Client Stories"
-          title={title}
-          subtitle={
-            config.subtitle ||
-            "Hear from families, homeowners, and investors who found their ideal property with us."
-          }
-          align="center"
-        />
+  const subtitle =
+    config.subtitle ||
+    "Hear from families, homeowners, and investors who found their ideal property with us.";
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+  return (
+    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Minimalist Centered Header */}
+        <div className="mx-auto max-w-2xl text-center">
+          <div className="inline-flex items-center gap-2">
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-[#1D352B]"
+              aria-hidden="true"
+            />
+            <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#71717A] uppercase">
+              Client Stories
+            </p>
+          </div>
+          <h2 className="font-display mt-2.5 text-[30px] leading-[1.12] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[36px] lg:text-[42px]">
+            {title}
+          </h2>
+          <p className="mt-3 text-[13.5px] leading-relaxed text-[#52525B] sm:text-[15px]">
+            {subtitle}
+          </p>
+        </div>
+
+        {/* Minimalist Editorial Grid */}
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-10">
           {items.map((item, idx) => (
             <article
               key={`${item.name}-${idx}`}
-              className="relative flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-7 shadow-[0_4px_20px_-6px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-[0_18px_36px_-12px_rgba(6,78,59,0.12)]"
+              className="group relative flex flex-col justify-between border-t border-[#DEDCD6] pt-6 transition-colors duration-300"
             >
+              {/* Animated top accent line */}
+              <span
+                aria-hidden="true"
+                className="absolute -top-px left-0 h-[1.5px] w-10 bg-[#1D352B] transition-all duration-500 ease-out group-hover:w-full"
+              />
+
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1 text-amber-500">
+                  <div className="flex items-center gap-1 text-[#1D352B]">
                     {Array.from({ length: 5 }).map((_, starIdx) => (
                       <StarIcon
                         key={starIdx}
                         filled={starIdx < (item.rating || 5)}
-                        className="h-4 w-4"
+                        className="h-3.5 w-3.5"
                       />
                     ))}
                   </div>
-                  <span className="font-serif text-3xl leading-none text-emerald-200 select-none">
+                  <span
+                    className="font-serif text-3xl leading-none text-[#1D352B]/20 select-none transition-colors duration-300 group-hover:text-[#1D352B]/40"
+                    aria-hidden="true"
+                  >
                     &rdquo;
                   </span>
                 </div>
-                <blockquote className="mt-4 text-sm leading-relaxed text-slate-700">
+
+                <blockquote className="mt-4 text-[14.5px] leading-[1.7] text-[#27272A]">
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>
               </div>
 
-              <div className="mt-6 flex items-center gap-3.5 border-t border-slate-100 pt-4">
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-emerald-200/70 bg-emerald-50 ring-2 ring-emerald-50">
+              <div className="mt-7 flex items-center gap-3">
+                <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#E7E5DF] ring-1 ring-[#18181B]/10">
                   <SafeImage
                     src={item.avatar}
                     alt={item.name}
                     fallbackLabel={item.name.slice(0, 2).toUpperCase()}
-                    className="h-full w-full"
+                    className="h-full w-full object-cover"
                   />
                 </div>
-                <div>
-                  <p className="text-sm font-extrabold text-slate-900">{item.name}</p>
+                <div className="min-w-0">
+                  <p className="font-display truncate text-[14px] font-semibold tracking-[-0.01em] text-[#18181B]">
+                    {item.name}
+                  </p>
                   {item.role ? (
-                    <p className="text-xs font-medium text-slate-500">{item.role}</p>
+                    <p className="truncate text-[12px] text-[#71717A]">
+                      {item.role}
+                    </p>
                   ) : null}
                 </div>
               </div>

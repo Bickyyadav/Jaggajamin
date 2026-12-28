@@ -30,7 +30,7 @@ export function PropertyFilterSidebar({
         <button
           type="button"
           onClick={onResetFilters}
-          className="text-xs font-semibold text-emerald-700 hover:text-emerald-900"
+          className="text-xs font-semibold text-[#1D352B] hover:text-[#152820]"
         >
           Reset All
         </button>
@@ -47,8 +47,8 @@ export function PropertyFilterSidebar({
             onClick={() => onChangeFilter({ listing_type: undefined })}
             className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
               !filters.listing_type
-                ? "border-emerald-700 bg-emerald-700 text-white"
-                : "border-slate-200 bg-white text-slate-700 hover:border-emerald-300"
+                ? "border-[#1D352B] bg-[#1D352B] text-white"
+                : "border-slate-200 bg-white text-slate-700 hover:border-[#1D352B]"
             }`}
           >
             All
@@ -66,8 +66,8 @@ export function PropertyFilterSidebar({
                 }
                 className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
                   active
-                    ? "border-emerald-700 bg-emerald-700 text-white"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-emerald-300"
+                    ? "border-[#1D352B] bg-[#1D352B] text-white"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-[#1D352B]"
                 }`}
               >
                 {item.value}
@@ -302,7 +302,7 @@ export function PropertyFilterSidebar({
           onChange={(e) =>
             onChangeFilter({ is_featured: e.target.checked ? "true" : undefined })
           }
-          className="h-4 w-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600"
+          className="h-4 w-4 rounded border-slate-300 accent-[#1D352B] focus:ring-[#1D352B]"
         />
       </label>
     </div>

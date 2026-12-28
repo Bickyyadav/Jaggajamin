@@ -40,14 +40,14 @@ export function PromotionalSection({ title, config }: PromotionalSectionProps) {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   href={config.cta_link || "/properties"}
-                  className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/30 transition-all hover:from-emerald-500 hover:to-teal-500"
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/25  px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/30 transition-all hover:from-emerald-500 hover:to-teal-500"
                 >
                   <span>{config.cta_text || "Explore Properties"}</span>
                   <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                  className="inline-flex items-center rounded-full border border-white/25  px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
                 >
                   Talk to an Advisor
                 </Link>
