@@ -68,32 +68,32 @@ export function HeaderClient({
   return (
     <header className="sticky top-0 z-40 border-b border-[#E7E6E2] bg-[#F7F6F2]/88 backdrop-blur-md">
       <div className="h-[2px] w-full bg-[#1D352B]" aria-hidden="true" />
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-18 sm:gap-4 sm:px-6 lg:px-8">
         {/* Brand Lockup */}
         <Link
           href="/"
-          className="group inline-flex shrink-0 items-center gap-2.5 text-[#18181B] focus:outline-none"
+          className="group inline-flex min-w-0 flex-1 items-center gap-2.5 text-[#18181B] focus:outline-none sm:flex-initial sm:shrink-0"
         >
           {logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={logoUrl}
               alt={brandName}
-              className="h-9 w-auto max-w-[145px] object-contain"
+              className="h-9 w-auto max-w-[145px] shrink-0 object-contain"
             />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src="/logo.png"
               alt={brandName}
-              className="h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+              className="h-9 w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
             />
           )}
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-base font-bold tracking-[-0.03em] text-[#18181B] sm:text-lg">
+          <div className="flex min-w-0 flex-col leading-none">
+            <span className="font-display truncate text-base font-bold tracking-[-0.03em] text-[#18181B] sm:text-lg">
               {brandName}
             </span>
-            <span className="mt-0.5 font-mono text-[9.5px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
+            <span className="mt-0.5 truncate font-mono text-[9.5px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
               Verified Properties
             </span>
           </div>

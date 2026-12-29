@@ -23,9 +23,9 @@ export function AboutSection({ siteSettings }: { siteSettings?: SiteSettingsOut 
     "We help buyers, renters, and investors discover verified homes, residential land, and commercial properties across Nepal with complete confidence.";
 
   return (
-    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-16 sm:py-20">
+    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-12 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 uppercase">
               <ShieldCheckIcon className="h-3.5 w-3.5" />
@@ -63,30 +63,30 @@ export function AboutSection({ siteSettings }: { siteSettings?: SiteSettingsOut 
           </div>
 
           <div className="lg:col-span-6">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-3xl border border-slate-200/80 bg-slate-50/90 p-6 shadow-2xs">
-                <p className="text-3xl font-extrabold text-emerald-700">77</p>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/90 p-4.5 shadow-2xs sm:rounded-3xl sm:p-6">
+                <p className="text-2xl font-extrabold text-emerald-700 sm:text-3xl">77</p>
                 <p className="mt-1 text-sm font-bold text-slate-900">District Coverage</p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-500">
                   Hierarchical province, district, and municipality property discovery.
                 </p>
               </div>
-              <div className="rounded-3xl border border-emerald-600/30 bg-gradient-to-br from-emerald-700 to-teal-800 p-6 text-white shadow-lg shadow-emerald-950/15">
-                <p className="text-3xl font-extrabold">100%</p>
+              <div className="rounded-2xl border border-emerald-600/30 bg-gradient-to-br from-emerald-700 to-teal-800 p-4.5 text-white shadow-lg shadow-emerald-950/15 sm:rounded-3xl sm:p-6">
+                <p className="text-2xl font-extrabold sm:text-3xl">100%</p>
                 <p className="mt-1 text-sm font-bold">Verified Listings</p>
                 <p className="mt-1 text-xs leading-relaxed text-emerald-100">
                   Reviewed by our team before publishing to the public marketplace.
                 </p>
               </div>
-              <div className="rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 to-slate-950 p-6 text-white shadow-lg">
-                <p className="text-3xl font-extrabold text-emerald-400">Direct</p>
+              <div className="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 to-slate-950 p-4.5 text-white shadow-lg sm:rounded-3xl sm:p-6">
+                <p className="text-2xl font-extrabold text-emerald-400 sm:text-3xl">Direct</p>
                 <p className="mt-1 text-sm font-bold">Agent Support</p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-300">
                   Schedule site visits and request callbacks directly on any listing.
                 </p>
               </div>
-              <div className="rounded-3xl border border-slate-200/80 bg-slate-50/90 p-6 shadow-2xs">
-                <p className="text-3xl font-extrabold text-slate-900">NPR</p>
+              <div className="rounded-2xl border border-slate-200/80 bg-slate-50/90 p-4.5 shadow-2xs sm:rounded-3xl sm:p-6">
+                <p className="text-2xl font-extrabold text-slate-900 sm:text-3xl">NPR</p>
                 <p className="mt-1 text-sm font-bold text-slate-900">Local Area Units</p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-500">
                   Ropani, Aana, Paisa, Bigha, Kattha, and Sq. Ft. specifications.
@@ -102,9 +102,9 @@ export function AboutSection({ siteSettings }: { siteSettings?: SiteSettingsOut 
 
 export function CtaBannerSection() {
   return (
-    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-16 sm:py-20">
+    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-12 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-3xl border border-emerald-700/30 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-800 p-8 text-white shadow-[0_24px_50px_-18px_rgba(6,78,59,0.45)] sm:flex-row sm:items-center sm:p-12">
+        <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl border border-emerald-700/30 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-800 p-6 text-white shadow-[0_24px_50px_-18px_rgba(6,78,59,0.45)] sm:flex-row sm:items-center sm:rounded-3xl sm:p-12">
           <div className="pointer-events-none absolute -top-20 right-10 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl" />
           <div className="relative max-w-2xl">
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
@@ -115,17 +115,17 @@ export function CtaBannerSection() {
               and verified market guidance.
             </p>
           </div>
-          <div className="relative flex shrink-0 flex-wrap gap-3">
+          <div className="relative flex w-full shrink-0 flex-wrap gap-3 sm:w-auto">
             <Link
               href="/properties"
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-emerald-900 shadow-md transition-all hover:bg-emerald-50"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-emerald-900 shadow-md transition-all hover:bg-emerald-50 sm:w-auto"
             >
               <span>Explore Listings</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-full border border-white/35 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+              className="inline-flex w-full items-center justify-center rounded-full border border-white/35 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20 sm:w-auto"
             >
               Contact Us
             </Link>

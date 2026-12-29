@@ -6,6 +6,7 @@ import type { PropertyGridSectionContent, PropertyOut } from "@/types/api";
 import { ArrowRightIcon } from "@/components/icons/Icons";
 import { cn } from "@/lib/format";
 import { HandpickedPropertyCard } from "./HandpickedPropertyCard";
+import { RealEstateOptionsShowcase } from "./RealEstateOptionsShowcase";
 
 interface HandpickedPropertiesSectionProps {
   eyebrow?: string;
@@ -26,19 +27,19 @@ const FILTER_TABS = [
 const EDITORIAL_GRID_SLOTS = [
   {
     colSpan: "lg:col-span-7",
-    imageHeight: "h-[240px] sm:h-[310px] lg:h-[350px]",
+    imageHeight: "h-[210px] sm:h-[310px] lg:h-[350px]",
   },
   {
     colSpan: "lg:col-span-5",
-    imageHeight: "h-[220px] sm:h-[260px] lg:h-[285px]",
+    imageHeight: "h-[210px] sm:h-[260px] lg:h-[285px]",
   },
   {
     colSpan: "lg:col-span-5",
-    imageHeight: "h-[220px] sm:h-[260px] lg:h-[285px]",
+    imageHeight: "h-[210px] sm:h-[260px] lg:h-[285px]",
   },
   {
     colSpan: "lg:col-span-7",
-    imageHeight: "h-[240px] sm:h-[310px] lg:h-[350px]",
+    imageHeight: "h-[210px] sm:h-[310px] lg:h-[350px]",
   },
 ] as const;
 
@@ -86,10 +87,12 @@ export function HandpickedPropertiesSection({
   }, [activeTab, limit, properties]);
 
   return (
-    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-14 sm:py-16 lg:py-20">
+    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-4 sm:py-6 lg:py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <RealEstateOptionsShowcase properties={properties} />
+
         {/* Editorial Header */}
-        <div className="flex flex-col gap-5 border-b border-[#E7E6E2] pb-6 lg:flex-row lg:items-end lg:justify-between">
+        {/* <div className="flex flex-col gap-5 border-b border-[#E7E6E2] pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-[#1D352B]" aria-hidden="true" />
@@ -97,7 +100,7 @@ export function HandpickedPropertiesSection({
                 {eyebrow}
               </p>
             </div>
-            <h2 className="font-display mt-2.5 text-[30px] leading-[1.12] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[36px] lg:text-[42px]">
+            <h2 className="font-display mt-2.5 text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[36px] sm:leading-[1.12] lg:text-[42px]">
               {title}
             </h2>
             <p className="mt-2.5 max-w-xl text-[13px] leading-relaxed text-[#52525B] sm:text-[14px]">
@@ -112,11 +115,11 @@ export function HandpickedPropertiesSection({
             <span>{viewAllLabel}</span>
             <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
-        </div>
+        </div> */}
 
         {/* Filter Bar + Live Count */}
-        <div className="mt-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-2">
+        {/* <div className="mt-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {FILTER_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -125,7 +128,7 @@ export function HandpickedPropertiesSection({
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    "rounded-full border px-4 py-1.5 text-[12px] transition-all duration-200",
+                    "shrink-0 rounded-full border px-4 py-1.5 text-[12px] transition-all duration-200",
                     isActive
                       ? "border-[#1D352B] bg-[#1D352B] font-medium text-white shadow-xs"
                       : "border-[#E4E4E7] bg-white font-normal text-[#52525B] hover:border-[#1D352B]/40 hover:text-[#18181B]"
@@ -140,11 +143,11 @@ export function HandpickedPropertiesSection({
           <p className="font-mono text-[11px] text-[#71717A]">
             Showing {filteredItems.length} of {tabCounts[activeTab] ?? 0} curated
           </p>
-        </div>
+        </div> */}
 
-        {/* Editorial Grid */}
-        {filteredItems.length > 0 ? (
-          <div className="mt-7 grid grid-cols-1 gap-x-7 gap-y-10 sm:mt-8 lg:grid-cols-12 lg:items-start">
+        {/* Editorial Grid (Horizontal scroll on mobile only) */}
+        {/* {filteredItems.length > 0 ? (
+          <div className="no-scrollbar -mx-4 mt-7 flex flex-nowrap snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:mt-8 sm:grid sm:grid-cols-1 sm:gap-x-7 sm:gap-y-10 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-12 lg:items-start">
             {filteredItems.map((property, index) => {
               const slot =
                 EDITORIAL_GRID_SLOTS[index % EDITORIAL_GRID_SLOTS.length];
@@ -167,7 +170,7 @@ export function HandpickedPropertiesSection({
               Try selecting another filter or explore all verified listings.
             </p>
           </div>
-        )}
+        )} */}
       </div>
     </section>
   );

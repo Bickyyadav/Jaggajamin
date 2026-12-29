@@ -41,6 +41,12 @@ export function DynamicHomepageRenderer({
     (s) => s.section_type === "featured_categories"
   );
   const hasAboutInSections = enabledSections.some((s) => s.section_type === "about_section");
+  const hasPopularLocationsInSections = enabledSections.some(
+    (s) => s.section_type === "popular_locations"
+  );
+  const featuredPropertiesSection = enabledSections.find(
+    (s) => s.section_type === "featured_properties"
+  );
   const hasPromoOrCta = enabledSections.some(
     (s) => s.section_type === "promotional_section" || s.section_type === "cta_section"
   );
@@ -58,12 +64,16 @@ export function DynamicHomepageRenderer({
           locations={searchLocations}
           websiteName={data.site_settings?.website_name}
         />
-        <FeaturedCategoriesSection categories={data.categories} />
+        <FeaturedCategoriesSection
+          categories={data.categories}
+          properties={handpickedPool}
+          locations={searchLocations}
+        />
+        <PopularLocationsSection locations={data.popular_locations} />
         <HandpickedPropertiesSection
           properties={handpickedPool}
           defaultViewAllHref="/properties"
         />
-        <PopularLocationsSection locations={data.popular_locations} />
         <PropertyGridSection
           eyebrow="Just Listed"
           title="Latest Properties"
@@ -97,7 +107,11 @@ export function DynamicHomepageRenderer({
             websiteName={data.site_settings?.website_name}
           />
           {!hasCategoriesInSections && data.categories.length > 0 ? (
-            <FeaturedCategoriesSection categories={data.categories} />
+            <FeaturedCategoriesSection
+              categories={data.categories}
+              properties={handpickedPool}
+              locations={searchLocations}
+            />
           ) : null}
         </>
       ) : null}
@@ -120,7 +134,11 @@ export function DynamicHomepageRenderer({
                   websiteName={data.site_settings?.website_name}
                 />
                 {shouldRenderCategoriesAfterHero ? (
-                  <FeaturedCategoriesSection categories={data.categories} />
+                  <FeaturedCategoriesSection
+                    categories={data.categories}
+                    properties={handpickedPool}
+                    locations={searchLocations}
+                  />
                 ) : null}
               </div>
             );
@@ -143,10 +161,15 @@ export function DynamicHomepageRenderer({
                 title={section.title}
                 subtitle={(content as { subtitle?: string }).subtitle}
                 categories={data.categories}
+                properties={handpickedPool}
+                locations={searchLocations}
               />
             );
 
           case "featured_properties":
+            if (hasPopularLocationsInSections) {
+              return null;
+            }
             return (
               <HandpickedPropertiesSection
                 key={section.id}
@@ -170,15 +193,31 @@ export function DynamicHomepageRenderer({
               />
             );
 
-          case "popular_locations":
+          case "popular_locations": {
+            const featuredContent = (featuredPropertiesSection?.content_json ||
+              {}) as PropertyGridSectionContent;
             return (
-              <PopularLocationsSection
-                key={section.id}
-                title={section.title}
-                locations={data.popular_locations}
-                config={content as PopularLocationsContent}
-              />
+              <div key={section.id}>
+                <PopularLocationsSection
+                  title={section.title}
+                  locations={data.popular_locations}
+                  config={content as PopularLocationsContent}
+                />
+                {featuredPropertiesSection ? (
+                  <HandpickedPropertiesSection
+                    eyebrow="Handpicked Properties"
+                    title={
+                      featuredPropertiesSection.title ||
+                      "Exceptional properties worth exploring."
+                    }
+                    properties={handpickedPool}
+                    config={featuredContent}
+                    defaultViewAllHref="/properties"
+                  />
+                ) : null}
+              </div>
             );
+          }
 
           case "featured_agents":
             return (

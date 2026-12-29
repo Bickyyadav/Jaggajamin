@@ -381,10 +381,12 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
                   {specRows.map((row) => (
                     <div
                       key={row.label}
-                      className="flex items-center justify-between gap-3 rounded-[8px] border border-[#E7E6E2] bg-[#F7F6F2]/75 px-4 py-3 text-sm"
+                      className="flex items-center justify-between gap-3 rounded-[8px] border border-[#E7E6E2] bg-[#F7F6F2]/75 px-3.5 py-2.5 text-sm sm:px-4 sm:py-3"
                     >
-                      <dt className="font-medium text-[#71717A]">{row.label}</dt>
-                      <dd className="text-right font-semibold text-[#18181B]">{row.value}</dd>
+                      <dt className="shrink-0 font-medium text-[#71717A]">{row.label}</dt>
+                      <dd className="min-w-0 break-words text-right font-semibold text-[#18181B]">
+                        {row.value}
+                      </dd>
                     </div>
                   ))}
                 </dl>

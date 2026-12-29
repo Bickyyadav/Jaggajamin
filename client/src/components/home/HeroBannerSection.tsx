@@ -13,7 +13,7 @@ interface HeroBannerSectionProps {
   websiteName?: string;
 }
 
-const DEFAULT_HERO_IMAGE = "/images/hero-nepal-villa.jpg";
+const DEFAULT_HERO_IMAGE = "/images/hero-bg.webp";
 
 export function HeroBannerSection({
   banners,
@@ -61,68 +61,85 @@ export function HeroBannerSection({
   };
 
   return (
-    <section className="bg-[#F7F6F2] pt-6 pb-8 sm:pt-7 sm:pb-10 lg:pt-8 lg:pb-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Kicker */}
-        <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#71717A] uppercase">
-          Discover Better Places
-        </p>
+    <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#18181B] pt-8 pb-8 sm:pt-12 sm:pb-12 lg:pt-16 lg:pb-14">
+      {/* Full-screen Background Image */}
+      <div className="pointer-events-none absolute inset-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={desktopImg}
+          alt={currentBanner?.title || "Modern architectural home"}
+          className="hidden h-full w-full object-cover object-center transition-opacity duration-500 md:block"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={mobileImg}
+          alt={currentBanner?.title || "Modern architectural home"}
+          className="block h-full w-full object-cover object-center transition-opacity duration-500 md:hidden"
+        />
+        {/* Scrim for top text legibility & soft bottom fade */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white/75 to-transparent sm:h-32" />
+      </div>
 
-        {/* Top Editorial Row */}
-        <div className="mt-2.5 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-center lg:gap-6">
-          <div className="lg:col-span-7">
-            <h1 className="font-display text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[42px] lg:text-[48px]">
-              {currentBanner?.title ? (
-                currentBanner.title
-              ) : (
-                <>
-                  <span className="block">Find a place</span>
-                  <span className="block">that feels like yours.</span>
-                </>
-              )}
-            </h1>
+      {/* Top Editorial Content */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          {/* Kicker Pill */}
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-white/95 uppercase">
+              Discover Better Places
+            </span>
           </div>
 
-          <div className="lg:col-span-5 lg:flex lg:justify-end">
-            <div className="mt-2 flex flex-wrap items-center gap-3 lg:mt-0">
-              <Link
-                href={currentBanner?.button_link || "/properties"}
-                className="inline-flex h-10 items-center justify-center rounded-[4px] bg-[#1D352B] px-6 text-xs font-medium text-white transition-colors hover:bg-[#152820]"
+          {/* Headline */}
+          <h1 className="mt-4 font-display text-[32px] leading-[1.1] font-semibold tracking-[-0.03em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)] sm:text-[44px] sm:leading-[1.08] lg:text-[52px]">
+            {currentBanner?.title ? (
+              currentBanner.title
+            ) : (
+              <>
+                <span className="block">Find a place</span>
+                <span className="block">that feels like yours.</span>
+              </>
+            )}
+          </h1>
+
+          {/* Primary CTA */}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link
+              href={currentBanner?.button_link || "/properties"}
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-[6px] bg-white px-6 text-xs font-semibold tracking-wide text-[#18181B] shadow-[0_10px_25px_-5px_rgba(0,0,0,0.3)] transition-all hover:bg-[#F7F6F2] sm:text-[13px]"
+            >
+              <span>{currentBanner?.button_text || "Explore Properties"}</span>
+              <svg
+                className="h-4 w-4 text-[#1D352B] transition-transform duration-200 group-hover:translate-x-0.5"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
               >
-                {currentBanner?.button_text || "Explore Properties"}
-              </Link>
-            </div>
+                <path
+                  fillRule="evenodd"
+                  d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </Link>
           </div>
         </div>
+      </div>
 
-        {/* Hero Visual + Overlapping Search Bar */}
-        <div className="relative mt-6 sm:mt-7">
-          <div className="relative overflow-hidden bg-[#E7E5DF]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={desktopImg}
-              alt={currentBanner?.title || "Modern Nepali architectural home with mountains"}
-              className="hidden h-[300px] w-full object-cover object-center transition-opacity duration-500 sm:h-[330px] md:block lg:h-[350px] xl:h-[390px]"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={mobileImg}
-              alt={currentBanner?.title || "Modern Nepali architectural home with mountains"}
-              className="block h-[240px] w-full object-cover object-center transition-opacity duration-500 sm:h-[280px] md:hidden"
-            />
-          </div>
-
-          {/* Floating Search Console */}
-          <div className="relative z-10 mx-auto -mt-10 w-[calc(100%-1.5rem)] max-w-[1080px] rounded-[6px] border border-[#E7E6E2] bg-white p-4 shadow-[0_14px_36px_-10px_rgba(24,24,27,0.14)] sm:-mt-11 sm:w-[calc(100%-3rem)] sm:px-6 sm:py-4.5">
+      {/* Bottom Floating Search Console */}
+      <div className="relative z-10 mx-auto mt-16 w-full max-w-7xl px-4 sm:mt-24 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1080px] rounded-[6px] border border-[#E7E6E2] bg-white/95 p-3.5 shadow-[0_14px_36px_-10px_rgba(24,24,27,0.18)] backdrop-blur-sm sm:px-6 sm:py-4.5">
             <form
               onSubmit={handleSearchSubmit}
-              className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end lg:gap-3"
+              className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-12 lg:items-end lg:gap-3"
             >
               {/* Location */}
-              <div className="lg:col-span-3">
+              <div className="col-span-1 lg:col-span-3">
                 <label
                   htmlFor="hero-location"
-                  className="mb-1.5 block text-[11px] font-medium text-[#71717A]"
+                  className="mb-1 block text-[11px] font-medium text-[#71717A] sm:mb-1.5"
                 >
                   Location
                 </label>
@@ -130,7 +147,7 @@ export function HeroBannerSection({
                   id="hero-location"
                   value={locationSlug}
                   onChange={(e) => setLocationSlug(e.target.value)}
-                  className="h-10 w-full rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-xs font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                  className="h-10 w-full truncate rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[13px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-3 sm:text-xs"
                 >
                   <option value="">Kathmandu (All)</option>
                   {locations.map((loc) => (
@@ -142,10 +159,10 @@ export function HeroBannerSection({
               </div>
 
               {/* Property Type */}
-              <div className="lg:col-span-3">
+              <div className="col-span-1 lg:col-span-3">
                 <label
                   htmlFor="hero-property-type"
-                  className="mb-1.5 block text-[11px] font-medium text-[#71717A]"
+                  className="mb-1 block text-[11px] font-medium text-[#71717A] sm:mb-1.5"
                 >
                   Property type
                 </label>
@@ -153,7 +170,7 @@ export function HeroBannerSection({
                   id="hero-property-type"
                   value={propertyType}
                   onChange={(e) => setPropertyType(e.target.value)}
-                  className="h-10 w-full rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-xs font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                  className="h-10 w-full truncate rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[13px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-3 sm:text-xs"
                 >
                   <option value="">All Properties</option>
                   {PROPERTY_TYPES.map((type) => (
@@ -165,10 +182,10 @@ export function HeroBannerSection({
               </div>
 
               {/* Purpose */}
-              <div className="lg:col-span-2">
+              <div className="col-span-1 lg:col-span-2">
                 <label
                   htmlFor="hero-purpose"
-                  className="mb-1.5 block text-[11px] font-bold text-[#71717A]"
+                  className="mb-1 block text-[11px] font-bold text-[#71717A] sm:mb-1.5"
                 >
                   Purpose
                 </label>
@@ -176,7 +193,7 @@ export function HeroBannerSection({
                   id="hero-purpose"
                   value={listingType}
                   onChange={(e) => setListingType(e.target.value)}
-                  className="h-10 w-full rounded-[4px] border  border-[#E4E4E7] bg-[#F7F6F2] px-3 text-xs font-bold text-[#18181B] focus:border-[#1D352B]  focus:bg-white focus:outline-none"
+                  className="h-10 w-full truncate rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[13px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-3 sm:text-xs"
                 >
                   {LISTING_TYPES.map((item) => (
                     <option key={item.value} value={item.value}>
@@ -187,11 +204,11 @@ export function HeroBannerSection({
               </div>
 
               {/* Budget (NPR) */}
-              <div className="lg:col-span-2">
-                <span className="mb-1.5 block text-[11px] font-bold text-[#71717A]">
+              <div className="col-span-1 lg:col-span-2">
+                <span className="mb-1 block text-[11px] font-bold text-[#71717A] sm:mb-1.5">
                   Budget (NPR)
                 </span>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
                   <input
                     id="hero-min-price"
                     type="number"
@@ -201,7 +218,7 @@ export function HeroBannerSection({
                     onChange={(e) => setMinPrice(e.target.value)}
                     placeholder="Min"
                     aria-label="Minimum budget in NPR"
-                    className="h-10 w-full rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-xs font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                    className="h-10 w-full min-w-0 rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2 text-[13px] font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-2.5 sm:text-xs"
                   />
                   <input
                     id="hero-max-price"
@@ -212,13 +229,13 @@ export function HeroBannerSection({
                     onChange={(e) => setMaxPrice(e.target.value)}
                     placeholder="Max"
                     aria-label="Maximum budget in NPR"
-                    className="h-10 w-full rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-xs font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                    className="h-10 w-full min-w-0 rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2 text-[13px] font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-2.5 sm:text-xs"
                   />
                 </div>
               </div>
 
               {/* Search Button */}
-              <div className="sm:col-span-2 lg:col-span-2">
+              <div className="col-span-2 lg:col-span-2">
                 <button
                   type="submit"
                   className="flex h-10 w-full items-center justify-center rounded-[4px] bg-[#1D352B] px-5 text-xs font-medium text-white transition-colors hover:bg-[#152820]"
@@ -229,7 +246,6 @@ export function HeroBannerSection({
             </form>
           </div>
         </div>
-      </div>
     </section>
   );
 }

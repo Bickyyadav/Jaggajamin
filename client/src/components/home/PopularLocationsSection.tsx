@@ -30,7 +30,7 @@ export function PopularLocationsSection({
   const hasOddSecondary = secondaryLocations.length % 2 === 1;
 
   return (
-    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-14 sm:py-16 lg:py-20">
+    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-10 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Editorial Header */}
         <div className="flex flex-col gap-5 border-b border-[#E7E6E2] pb-6 sm:flex-row sm:items-end sm:justify-between">
@@ -44,7 +44,7 @@ export function PopularLocationsSection({
                 Explore Neighborhoods
               </p>
             </div>
-            <h2 className="font-display mt-2.5 whitespace-pre-line text-[30px] leading-[1.12] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[36px] lg:text-[42px]">
+            <h2 className="font-display mt-2.5 whitespace-pre-line text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[36px] sm:leading-[1.12] lg:text-[42px]">
               {headingText}
             </h2>
             {subtitleText ? (
@@ -71,7 +71,7 @@ export function PopularLocationsSection({
           <Link
             href={`/properties?location_slug=${encodeURIComponent(featuredLocation.slug)}`}
             className={cn(
-              "group relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[10px] bg-[#18181B] ring-1 ring-black/10 transition-shadow duration-300 hover:shadow-[0_22px_45px_-16px_rgba(24,24,27,0.32)] sm:min-h-[400px]",
+              "group relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-[10px] bg-[#18181B] ring-1 ring-black/10 transition-shadow duration-300 hover:shadow-[0_22px_45px_-16px_rgba(24,24,27,0.32)] sm:min-h-[400px]",
               secondaryLocations.length > 0
                 ? "lg:col-span-5 lg:min-h-[520px]"
                 : "lg:col-span-12 lg:min-h-[440px]"

@@ -310,7 +310,7 @@ export function PropertiesExplorer({
                   "mt-6 grid",
                   viewMode === "list"
                     ? "grid-cols-1 gap-6"
-                    : "grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-3"
+                    : "grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3"
                 )}
               >
                 {Array.from({ length: 6 }).map((_, idx) => (
@@ -324,7 +324,7 @@ export function PropertiesExplorer({
                     "mt-6 grid",
                     viewMode === "list"
                       ? "grid-cols-1 gap-6"
-                      : "grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-3"
+                      : "grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3"
                   )}
                 >
                   {initialData.items.map((property) => (

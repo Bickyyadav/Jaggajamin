@@ -79,7 +79,7 @@ export function HandpickedPropertyCard({
   return (
     <article
       className={cn(
-        "group flex flex-col rounded-[8px] border border-[#E7E6E2] bg-white p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1D352B]/30 hover:shadow-[0_22px_48px_-16px_rgba(24,24,27,0.14)]",
+        "group flex w-[84vw] max-w-[330px] shrink-0 snap-start flex-col rounded-[8px] border border-[#E7E6E2] bg-white p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1D352B]/30 hover:shadow-[0_22px_48px_-16px_rgba(24,24,27,0.14)] sm:w-auto sm:max-w-none sm:shrink",
         colSpanClass
       )}
     >

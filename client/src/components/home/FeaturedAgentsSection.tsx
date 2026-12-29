@@ -26,7 +26,7 @@ export function FeaturedAgentsSection({
   if (items.length === 0) return null;
 
   return (
-    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-16 sm:py-20">
+    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-12 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Trusted Advisors"
@@ -39,7 +39,7 @@ export function FeaturedAgentsSection({
           actionHref="/agents"
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {items.map((agent) => {
             const listingsCount = agent.active_listings_count ?? 0;
             return (
@@ -50,13 +50,13 @@ export function FeaturedAgentsSection({
                 {/* Top accent bar */}
                 <div className="h-1 w-full bg-[#1D352B]" aria-hidden="true" />
 
-                <div className="flex flex-1 flex-col justify-between p-6">
+                <div className="flex flex-1 flex-col justify-between p-4.5 sm:p-6">
                   <div>
                     {/* Agent Header */}
-                    <div className="flex items-start gap-4">
+                    <div className="flex items-start gap-3.5 sm:gap-4">
                       <Link
                         href={`/agents/${agent.slug}`}
-                        className="relative h-18 w-18 shrink-0 rounded-2xl ring-2 ring-[#1D352B]/15 ring-offset-2 transition-transform duration-300 group-hover:scale-[1.03]"
+                        className="relative h-14 w-14 shrink-0 rounded-2xl ring-2 ring-[#1D352B]/15 ring-offset-2 transition-transform duration-300 group-hover:scale-[1.03] sm:h-18 sm:w-18"
                       >
                         <SafeImage
                           src={agent.profile_image}

@@ -15,11 +15,11 @@ export function PromotionalSection({ title, config }: PromotionalSectionProps) {
     : undefined;
 
   return (
-    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-16 sm:py-20">
+    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-12 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           style={bgStyle}
-          className="relative overflow-hidden rounded-3xl border border-emerald-900/30 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-8 text-white shadow-[0_24px_60px_-20px_rgba(2,6,23,0.45)] sm:p-12 lg:p-14"
+          className="relative overflow-hidden rounded-2xl border border-emerald-900/30 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-6 text-white shadow-[0_24px_60px_-20px_rgba(2,6,23,0.45)] sm:rounded-3xl sm:p-12 lg:p-14"
         >
           <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-emerald-500/15 blur-3xl" />
           <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
@@ -37,17 +37,17 @@ export function PromotionalSection({ title, config }: PromotionalSectionProps) {
                 </p>
               ) : null}
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
                 <Link
                   href={config.cta_link || "/properties"}
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/25  px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/30 transition-all hover:from-emerald-500 hover:to-teal-500"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/30 transition-all hover:from-emerald-500 hover:to-teal-500 sm:w-auto"
                 >
                   <span>{config.cta_text || "Explore Properties"}</span>
                   <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center rounded-full border border-white/25  px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                  className="inline-flex w-full items-center justify-center rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 sm:w-auto"
                 >
                   Talk to an Advisor
                 </Link>
