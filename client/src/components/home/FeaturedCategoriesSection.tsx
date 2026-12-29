@@ -56,7 +56,7 @@ export function FeaturedCategoriesSection({
 
   return (
     <section className="bg-[#F7F6F2] pt-8 pb-4 sm:pt-12 sm:pb-6 lg:pt-14 lg:pb-8">
-      <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FeaturedHighlightsCarousel properties={properties} locations={locations} />
       </div>
     </section>

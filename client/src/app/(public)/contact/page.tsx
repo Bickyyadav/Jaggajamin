@@ -17,7 +17,7 @@ async function ContactContent() {
 
   return (
     <div className="bg-[#F7F6F2] py-10 sm:py-14 lg:py-16">
-      <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#1D352B]/20 bg-[#1D352B] px-3.5 py-1 font-mono text-[11px] font-medium tracking-[0.14em] text-white uppercase shadow-xs">
@@ -115,7 +115,7 @@ export default function ContactPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-screen-2xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="h-96 animate-pulse rounded-2xl bg-slate-100" />
         </div>
       }

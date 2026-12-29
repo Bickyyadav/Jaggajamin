@@ -18,7 +18,7 @@ async function AboutContent() {
     <div>
       {cmsPage ? (
         <section className="bg-[#F7F6F2] pt-10 pb-8 sm:pt-14 sm:pb-10">
-          <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="relative overflow-hidden rounded-[12px] border border-[#E7E6E2] bg-white p-6 shadow-[0_16px_40px_-18px_rgba(24,24,27,0.1)] sm:p-10 lg:p-12">
               <div className="absolute inset-x-0 top-0 h-1 bg-[#1D352B]" aria-hidden="true" />
               <span className="inline-flex items-center gap-2 rounded-full border border-[#1D352B]/20 bg-[#1D352B] px-3.5 py-1 font-mono text-[11px] font-medium tracking-[0.14em] text-white uppercase shadow-xs">

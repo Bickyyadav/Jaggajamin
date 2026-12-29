@@ -24,7 +24,7 @@ export function AboutSection({ siteSettings }: { siteSettings?: SiteSettingsOut 
 
   return (
     <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-12 sm:py-20">
-      <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 uppercase">
@@ -103,7 +103,7 @@ export function AboutSection({ siteSettings }: { siteSettings?: SiteSettingsOut 
 export function CtaBannerSection() {
   return (
     <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-12 sm:py-20">
-      <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl border border-emerald-700/30 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-800 p-6 text-white shadow-[0_24px_50px_-18px_rgba(6,78,59,0.45)] sm:flex-row sm:items-center sm:rounded-3xl sm:p-12">
           <div className="pointer-events-none absolute -top-20 right-10 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl" />
           <div className="relative max-w-2xl">

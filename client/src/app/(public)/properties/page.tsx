@@ -23,7 +23,7 @@ function readParam(value: string | string[] | undefined): string | undefined {
 function PropertiesLoadingSkeleton() {
   return (
     <div className="bg-slate-50/70 py-10 sm:py-12">
-      <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="h-32 animate-pulse rounded-2xl bg-white" />
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="hidden h-[560px] animate-pulse rounded-2xl bg-white lg:col-span-3 lg:block" />

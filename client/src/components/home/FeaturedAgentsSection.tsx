@@ -27,7 +27,7 @@ export function FeaturedAgentsSection({
 
   return (
     <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-12 sm:py-20">
-      <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Trusted Advisors"
           title={title}

@@ -24,13 +24,13 @@ export function PropertyFilterSidebar({
   );
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-        <h2 className="text-base font-bold text-slate-900">Filter Properties</h2>
+    <div className="space-y-3">
+      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+        <h2 className="text-[13px] font-bold text-slate-900">Filter Properties</h2>
         <button
           type="button"
           onClick={onResetFilters}
-          className="text-xs font-semibold text-[#1D352B] hover:text-[#152820]"
+          className="text-[11px] font-semibold text-[#1D352B] hover:text-[#152820]"
         >
           Reset All
         </button>
@@ -38,14 +38,14 @@ export function PropertyFilterSidebar({
 
       {/* Listing Type */}
       <div>
-        <label className="mb-2 block text-xs font-bold tracking-wide text-slate-700 uppercase">
+        <label className="mb-1 block text-[11px] font-bold tracking-wide text-slate-700 uppercase">
           Listing Type
         </label>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-1.5">
           <button
             type="button"
             onClick={() => onChangeFilter({ listing_type: undefined })}
-            className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+            className={`rounded-lg border px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors ${
               !filters.listing_type
                 ? "border-[#1D352B] bg-[#1D352B] text-white"
                 : "border-slate-200 bg-white text-slate-700 hover:border-[#1D352B]"
@@ -64,7 +64,7 @@ export function PropertyFilterSidebar({
                     listing_type: active ? undefined : item.value,
                   })
                 }
-                className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+                className={`rounded-lg border px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors ${
                   active
                     ? "border-[#1D352B] bg-[#1D352B] text-white"
                     : "border-slate-200 bg-white text-slate-700 hover:border-[#1D352B]"
@@ -81,7 +81,7 @@ export function PropertyFilterSidebar({
       <div>
         <label
           htmlFor="filter-property-type"
-          className="mb-2 block text-xs font-bold tracking-wide text-slate-700 uppercase"
+          className="mb-1 block text-[11px] font-bold tracking-wide text-slate-700 uppercase"
         >
           Property Type
         </label>
@@ -91,7 +91,7 @@ export function PropertyFilterSidebar({
           onChange={(e) =>
             onChangeFilter({ property_type: e.target.value || undefined })
           }
-          className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+          className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
         >
           <option value="">All Property Types</option>
           {PROPERTY_TYPES.map((type) => (
@@ -107,7 +107,7 @@ export function PropertyFilterSidebar({
         <div>
           <label
             htmlFor="filter-category"
-            className="mb-2 block text-xs font-bold tracking-wide text-slate-700 uppercase"
+            className="mb-1 block text-[11px] font-bold tracking-wide text-slate-700 uppercase"
           >
             Category
           </label>
@@ -117,7 +117,7 @@ export function PropertyFilterSidebar({
             onChange={(e) =>
               onChangeFilter({ category_slug: e.target.value || undefined })
             }
-            className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
           >
             <option value="">All Categories</option>
             {categories.map((cat) => (
@@ -133,7 +133,7 @@ export function PropertyFilterSidebar({
       <div>
         <label
           htmlFor="filter-location"
-          className="mb-2 block text-xs font-bold tracking-wide text-slate-700 uppercase"
+          className="mb-1 block text-[11px] font-bold tracking-wide text-slate-700 uppercase"
         >
           Location
         </label>
@@ -143,7 +143,7 @@ export function PropertyFilterSidebar({
           onChange={(e) =>
             onChangeFilter({ location_slug: e.target.value || undefined })
           }
-          className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+          className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
         >
           <option value="">All Locations</option>
           {locations.map((loc) => (
@@ -158,13 +158,13 @@ export function PropertyFilterSidebar({
           value={filters.district || ""}
           onChange={(e) => onChangeFilter({ district: e.target.value || undefined })}
           placeholder="Or type district (e.g. Kathmandu)"
-          className="mt-2 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none"
+          className="mt-1.5 h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none"
         />
       </div>
 
       {/* Price Range */}
       <div>
-        <label className="mb-2 block text-xs font-bold tracking-wide text-slate-700 uppercase">
+        <label className="mb-1 block text-[11px] font-bold tracking-wide text-slate-700 uppercase">
           Price Range (NPR)
         </label>
         <select
@@ -179,7 +179,7 @@ export function PropertyFilterSidebar({
               });
             }
           }}
-          className="mb-2.5 h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+          className="mb-1.5 h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
         >
           <option value="">Custom / Select Range</option>
           {PRICE_RANGE_PRESETS.map((preset, idx) => (
@@ -188,7 +188,7 @@ export function PropertyFilterSidebar({
             </option>
           ))}
         </select>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-1.5">
           <input
             type="number"
             min={0}
@@ -197,7 +197,7 @@ export function PropertyFilterSidebar({
               onChangeFilter({ min_price: e.target.value || undefined })
             }
             placeholder="Min NPR"
-            className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
           />
           <input
             type="number"
@@ -207,17 +207,17 @@ export function PropertyFilterSidebar({
               onChangeFilter({ max_price: e.target.value || undefined })
             }
             placeholder="Max NPR"
-            className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
           />
         </div>
       </div>
 
       {/* Bedrooms & Bathrooms */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-2">
         <div>
           <label
             htmlFor="filter-bedrooms"
-            className="mb-1.5 block text-xs font-bold tracking-wide text-slate-700 uppercase"
+            className="mb-1 block text-[11px] font-bold tracking-wide text-slate-700 uppercase"
           >
             Min Beds
           </label>
@@ -227,7 +227,7 @@ export function PropertyFilterSidebar({
             onChange={(e) =>
               onChangeFilter({ bedrooms: e.target.value || undefined })
             }
-            className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
           >
             <option value="">Any</option>
             <option value="1">1+ Beds</option>
@@ -241,7 +241,7 @@ export function PropertyFilterSidebar({
         <div>
           <label
             htmlFor="filter-bathrooms"
-            className="mb-1.5 block text-xs font-bold tracking-wide text-slate-700 uppercase"
+            className="mb-1 block text-[11px] font-bold tracking-wide text-slate-700 uppercase"
           >
             Min Baths
           </label>
@@ -251,7 +251,7 @@ export function PropertyFilterSidebar({
             onChange={(e) =>
               onChangeFilter({ bathrooms: e.target.value || undefined })
             }
-            className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
           >
             <option value="">Any</option>
             <option value="1">1+ Baths</option>
@@ -264,10 +264,10 @@ export function PropertyFilterSidebar({
 
       {/* Area Range */}
       <div>
-        <label className="mb-2 block text-xs font-bold tracking-wide text-slate-700 uppercase">
+        <label className="mb-1 block text-[11px] font-bold tracking-wide text-slate-700 uppercase">
           Area Range
         </label>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-1.5">
           <input
             type="number"
             min={0}
@@ -277,7 +277,7 @@ export function PropertyFilterSidebar({
               onChangeFilter({ min_area: e.target.value || undefined })
             }
             placeholder="Min Area"
-            className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
           />
           <input
             type="number"
@@ -288,14 +288,14 @@ export function PropertyFilterSidebar({
               onChangeFilter({ max_area: e.target.value || undefined })
             }
             placeholder="Max Area"
-            className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
           />
         </div>
       </div>
 
       {/* Featured Toggle */}
-      <label className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5">
-        <span className="text-xs font-semibold text-slate-800">Featured Listings Only</span>
+      <label className="flex cursor-pointer items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+        <span className="text-[11.5px] font-semibold text-slate-800">Featured Listings Only</span>
         <input
           type="checkbox"
           checked={filters.is_featured === "true"}

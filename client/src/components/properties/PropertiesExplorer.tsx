@@ -136,20 +136,20 @@ export function PropertiesExplorer({
   }
 
   return (
-    <div className="bg-[#F7F6F2] py-10 sm:py-12">
-      <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#F7F6F2] py-6 sm:py-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Page Heading + Search Bar */}
-        <div className="rounded-[10px] border border-[#E7E6E2] bg-white p-6 shadow-[0_14px_36px_-14px_rgba(24,24,27,0.08)] sm:p-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <div className="rounded-[10px] border border-[#E7E6E2] bg-white p-4 shadow-[0_14px_36px_-14px_rgba(24,24,27,0.08)] sm:px-6 sm:py-4.5">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
             <div>
-              <h1 className="font-display mt-2 text-[28px] leading-[1.12] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[34px]">
+              <h1 className="font-display text-[22px] leading-[1.15] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[26px]">
                 Explore Properties in Nepal
               </h1>
             </div>
 
             <form
               onSubmit={handleSearchSubmit}
-              className="flex w-full flex-col gap-2.5 sm:flex-row lg:max-w-lg"
+              className="flex w-full flex-col gap-2 sm:flex-row lg:max-w-lg"
             >
               <div className="relative flex-1">
                 <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
@@ -159,12 +159,12 @@ export function PropertiesExplorer({
                   type="text"
                   defaultValue={initialFilters.keyword || ""}
                   placeholder="Search by title, area, municipality, or district..."
-                  className="h-11 w-full rounded-[6px] border border-[#E7E6E2] bg-[#F7F6F2] pr-3 pl-10 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-[6px] border border-[#E7E6E2] bg-[#F7F6F2] pr-3 pl-10 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#1D352B] focus:bg-white focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex h-11 shrink-0 items-center justify-center rounded-[6px] bg-[#1D352B] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#152820]"
+                className="inline-flex h-10 shrink-0 items-center justify-center rounded-[6px] bg-[#1D352B] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#152820]"
               >
                 Search
               </button>
@@ -173,10 +173,10 @@ export function PropertiesExplorer({
         </div>
 
         {/* Main Content Grid: Sidebar + Results */}
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="mt-5 grid grid-cols-1 gap-6 sm:mt-6 lg:grid-cols-12">
           {/* Desktop Filter Sidebar */}
           <aside className="hidden lg:col-span-3 lg:block">
-            <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs">
               <PropertyFilterSidebar
                 filters={initialFilters}
                 categories={categories}
@@ -190,7 +190,7 @@ export function PropertiesExplorer({
           {/* Results Column */}
           <div className="lg:col-span-9">
             {/* Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-xs sm:px-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 shadow-xs sm:px-5">
               <div className="flex items-center gap-3">
                 <button
                   type="button"
@@ -309,10 +309,10 @@ export function PropertiesExplorer({
               <>
                 <div
                   className={cn(
-                    "mt-6 grid",
+                    "mt-5 grid",
                     viewMode === "list"
-                      ? "grid-cols-1 gap-6"
-                      : "grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3"
+                      ? "grid-cols-1 gap-5"
+                      : "grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3"
                   )}
                 >
                   {initialData.items.map((property) => (

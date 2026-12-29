@@ -40,7 +40,7 @@ export default function AccountPage() {
   if (isLoading) {
     return (
       <div className="bg-[#F7F6F2] py-12">
-        <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="h-48 animate-pulse rounded-[12px] bg-[#E7E5DF]" />
         </div>
       </div>
@@ -124,7 +124,7 @@ export default function AccountPage() {
 
   return (
     <div className="bg-[#F7F6F2] py-10 sm:py-14">
-      <div className="mx-auto max-w-screen-2xl space-y-10 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
         {/* Profile Header */}
         <div className="relative overflow-hidden rounded-[12px] border border-[#E7E6E2] bg-white p-6 shadow-[0_14px_38px_-18px_rgba(24,24,27,0.08)] sm:p-8">
           <div className="absolute inset-x-0 top-0 h-1 bg-[#1D352B]" aria-hidden="true" />

@@ -54,7 +54,7 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
   return (
     <article
       className={cn(
-        "group relative overflow-hidden rounded-[10px] border border-[#E7E6E2] bg-white p-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1D352B]/35 hover:shadow-[0_20px_44px_-16px_rgba(24,24,27,0.14)] sm:p-3",
+        "group relative overflow-hidden rounded-[10px] border border-[#E7E6E2] bg-white p-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1D352B]/35 hover:shadow-[0_20px_44px_-16px_rgba(24,24,27,0.14)]",
         isList ? "flex flex-col sm:flex-row sm:gap-4" : "flex flex-col"
       )}
     >
@@ -63,8 +63,8 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
         className={cn(
           "relative overflow-hidden rounded-[6px] bg-[#E7E5DF]",
           isList
-            ? "h-56 w-full shrink-0 sm:h-auto sm:w-72 md:w-80"
-            : "aspect-[16/10] w-full"
+            ? "h-52 w-full shrink-0 sm:h-auto sm:w-72 md:w-80"
+            : "aspect-[16/9] w-full"
         )}
       >
         <Link href={`/properties/${property.slug}`} className="block h-full w-full">
@@ -134,14 +134,14 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col justify-between px-1 pt-3 pb-1 sm:px-1.5 sm:pt-3.5">
+      <div className="flex flex-1 flex-col justify-between px-1 pt-2.5 pb-0.5">
         <div>
           <div className="flex items-center justify-between gap-2">
-            <p className="font-display text-[15px] font-semibold tracking-[-0.02em] text-[#1D352B] tabular-nums sm:text-[19px]">
+            <p className="font-display truncate text-[15px] font-semibold tracking-[-0.02em] text-[#1D352B] tabular-nums sm:text-[16.5px]">
               {priceLabel}
             </p>
             {property.category?.name ? (
-              <span className="hidden max-w-[115px] truncate rounded-[4px] border border-[#E4E4E7] px-2 py-0.5 font-mono text-[10px] font-medium text-[#52525B] sm:inline-block">
+              <span className="hidden max-w-[100px] shrink-0 truncate rounded-[4px] border border-[#E4E4E7] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#52525B] sm:inline-block">
                 {property.category.name}
               </span>
             ) : null}
@@ -149,70 +149,70 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
 
           <Link
             href={`/properties/${property.slug}`}
-            className="font-display mt-1.5 block text-[13px] leading-snug font-semibold tracking-[-0.015em] text-[#18181B] transition-colors group-hover:text-[#1D352B] line-clamp-2 sm:mt-2 sm:text-[16px]"
+            className="font-display mt-1 block text-[13.5px] leading-snug font-semibold tracking-[-0.015em] text-[#18181B] transition-colors group-hover:text-[#1D352B] line-clamp-2 sm:text-[14.5px]"
           >
             {property.title}
           </Link>
 
-          <div className="mt-1.5 flex items-center gap-1 text-[11px] text-[#71717A] sm:gap-1.5 sm:text-[12.5px]">
+          <div className="mt-1 flex items-center gap-1 text-[11.5px] text-[#71717A]">
             <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#1D352B]/70" />
             <span className="truncate">{locationLabel}</span>
           </div>
 
           {isList && property.description ? (
-            <p className="mt-2.5 text-[13px] leading-relaxed text-[#52525B] line-clamp-2">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-[#52525B] line-clamp-2">
               {property.description}
             </p>
           ) : null}
         </div>
 
-        <div className="mt-3 border-t border-[#E7E6E2] pt-2.5 sm:mt-4 sm:pt-3">
+        <div className="mt-2.5 border-t border-[#E7E6E2] pt-2">
           {/* Specs */}
-          <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] font-medium text-[#52525B] sm:text-[11.5px]">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#52525B]">
             {property.bedrooms !== null && property.bedrooms !== undefined ? (
-              <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#E4E4E7] px-2 py-0.5 sm:py-1">
-                <BedIcon className="h-3 w-3 text-[#1D352B]/75 sm:h-3.5 sm:w-3.5" />
+              <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#E4E4E7] px-1.5 py-0.5">
+                <BedIcon className="h-3 w-3 text-[#1D352B]/75" />
                 <span>
                   {property.bedrooms} {property.bedrooms === 1 ? "Bed" : "Beds"}
                 </span>
               </span>
             ) : null}
             {property.bathrooms !== null && property.bathrooms !== undefined ? (
-              <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#E4E4E7] px-2 py-0.5 sm:py-1">
-                <BathIcon className="h-3 w-3 text-[#1D352B]/75 sm:h-3.5 sm:w-3.5" />
+              <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#E4E4E7] px-1.5 py-0.5">
+                <BathIcon className="h-3 w-3 text-[#1D352B]/75" />
                 <span>
                   {property.bathrooms} {property.bathrooms === 1 ? "Bath" : "Baths"}
                 </span>
               </span>
             ) : null}
             {areaLabel ? (
-              <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#E4E4E7] px-2 py-0.5 sm:py-1">
-                <AreaIcon className="h-3 w-3 text-[#1D352B]/75 sm:h-3.5 sm:w-3.5" />
+              <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#E4E4E7] px-1.5 py-0.5">
+                <AreaIcon className="h-3 w-3 text-[#1D352B]/75" />
                 <span>{areaLabel}</span>
               </span>
             ) : null}
           </div>
 
           {/* Action footer */}
-          <div className="mt-2.5 flex items-center justify-between gap-2 sm:mt-3.5 sm:gap-3">
+          <div className="mt-2.5 flex items-center justify-between gap-2">
             {property.agent ? (
               <Link
                 href={`/agents/${property.agent.slug}`}
-                className="hidden truncate text-[12px] font-medium text-[#71717A] transition-colors hover:text-[#1D352B] sm:inline"
+                className="hidden truncate text-[11.5px] font-medium text-[#71717A] transition-colors hover:text-[#1D352B] sm:inline"
               >
                 By {property.agent.name}
               </Link>
             ) : (
-              <span className="hidden text-[12px] font-medium text-[#A1A1AA] sm:inline">
+              <span className="hidden text-[11.5px] font-medium text-[#A1A1AA] sm:inline">
                 {property.district}
               </span>
             )}
             <Link
               href={`/properties/${property.slug}`}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-3 py-1.5 text-[11px] font-medium text-[#18181B] transition-all duration-200 group-hover:border-[#1D352B] group-hover:bg-[#1D352B] group-hover:text-white sm:w-auto sm:px-3.5 sm:text-[12px]"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-1 rounded-full border border-[#E4E4E7] bg-white px-3 py-1 text-[11.5px] font-medium text-[#18181B] transition-all duration-200 group-hover:border-[#1D352B] group-hover:bg-[#1D352B] group-hover:text-white sm:w-auto"
             >
               <span>View Details</span>
-              <ArrowRightIcon className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" />
+              <ArrowRightIcon className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>

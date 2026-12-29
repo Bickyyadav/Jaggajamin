@@ -18,7 +18,7 @@ async function PropertyDetailLoader({
 
 function PropertyDetailSkeleton() {
   return (
-    <div className="mx-auto max-w-screen-2xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
           <div className="aspect-[16/10] animate-pulse rounded-2xl bg-slate-200" />
