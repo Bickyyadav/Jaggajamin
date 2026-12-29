@@ -132,7 +132,7 @@ export async function Footer() {
     <footer className="relative mt-auto overflow-hidden border-t border-[#E7E6E2] bg-[#F7F6F2] text-[#52525B]">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#1D352B]/35 to-transparent" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
+      <div className="relative mx-auto max-w-screen-2xl px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
         {/* Top Brand + Popular Hubs & Social Bar */}
         <div className="flex flex-col justify-between gap-3.5 border-b border-[#E7E6E2] pb-4 sm:pb-5 lg:flex-row lg:items-center">
           <div className="flex flex-wrap items-center gap-3.5">
@@ -382,7 +382,7 @@ export async function Footer() {
 export function FooterFallback() {
   return (
     <footer className="mt-auto border-t border-[#E7E6E2] bg-[#F7F6F2] py-10 text-slate-500">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
           <span className="text-sm font-bold text-slate-900">JaggaJamin Nepal</span>
           <span className="text-xs text-slate-400">

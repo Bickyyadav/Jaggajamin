@@ -68,7 +68,7 @@ export function HeaderClient({
   return (
     <header className="sticky top-0 z-40 border-b border-[#E7E6E2] bg-[#F7F6F2]/88 backdrop-blur-md">
       <div className="h-[2px] w-full bg-[#1D352B]" aria-hidden="true" />
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-18 sm:gap-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-screen-2xl items-center justify-between gap-3 px-4 sm:h-18 sm:gap-4 sm:px-6 lg:px-8">
         {/* Brand Lockup */}
         <Link
           href="/"
@@ -185,7 +185,7 @@ export function HeaderClient({
       {/* Mobile Navigation Drawer */}
       {mobileOpen ? (
         <div className="border-t border-[#E7E6E2] bg-white lg:hidden">
-          <div className="mx-auto max-w-7xl space-y-2 px-4 py-4 sm:px-6">
+          <div className="mx-auto max-w-screen-2xl space-y-2 px-4 py-4 sm:px-6">
             <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
               {mobileLinks.map((item) => {
                 const active = isActiveLink(item.url);

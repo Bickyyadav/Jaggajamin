@@ -27,7 +27,7 @@ export async function Header() {
 export function HeaderFallback() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#E7E6E2] bg-white">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-18 max-w-screen-2xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="inline-flex shrink-0 items-center gap-2.5 text-[#18181B]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

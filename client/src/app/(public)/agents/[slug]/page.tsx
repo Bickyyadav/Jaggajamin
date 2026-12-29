@@ -27,7 +27,7 @@ async function AgentProfileContent({
 
   return (
     <div className="bg-slate-50/70 py-10 sm:py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/agents"
           className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-emerald-700"
@@ -127,7 +127,7 @@ export default function AgentDetailPage(props: {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-screen-2xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="h-56 animate-pulse rounded-2xl bg-slate-100" />
         </div>
       }

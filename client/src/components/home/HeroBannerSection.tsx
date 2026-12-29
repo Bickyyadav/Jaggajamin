@@ -82,7 +82,7 @@ export function HeroBannerSection({
       </div>
 
       {/* Top Editorial Content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           {/* Kicker Pill */}
           <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 backdrop-blur-md">
@@ -129,7 +129,7 @@ export function HeroBannerSection({
       </div>
 
       {/* Bottom Floating Search Console */}
-      <div className="relative z-10 mx-auto mt-16 w-full max-w-7xl px-4 sm:mt-24 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto mt-16 w-full max-w-screen-2xl px-4 sm:mt-24 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1080px] rounded-[6px] border border-[#E7E6E2] bg-white/95 p-3.5 shadow-[0_14px_36px_-10px_rgba(24,24,27,0.18)] backdrop-blur-sm sm:px-6 sm:py-4.5">
             <form
               onSubmit={handleSearchSubmit}

@@ -137,7 +137,7 @@ export function PropertiesExplorer({
 
   return (
     <div className="bg-[#F7F6F2] py-10 sm:py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         {/* Page Heading + Search Bar */}
         <div className="rounded-[10px] border border-[#E7E6E2] bg-white p-6 shadow-[0_14px_36px_-14px_rgba(24,24,27,0.08)] sm:p-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
