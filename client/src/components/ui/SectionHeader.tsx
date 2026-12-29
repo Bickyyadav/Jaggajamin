@@ -30,20 +30,9 @@ export function SectionHeader({
       )}
     >
       <div className={cn("max-w-2xl", align === "center" && "mx-auto")}>
-        {eyebrow ? (
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3.5 py-1 text-[11px] font-bold tracking-[0.14em] text-emerald-800 uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-            <span>{eyebrow}</span>
-          </span>
-        ) : null}
-        <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl lg:text-[2rem]">
+        <h2 className="font-display mt-3 text-2xl leading-[1.15] font-bold tracking-[-0.03em] text-[#18181B] sm:text-3xl lg:text-[38px] lg:leading-[1.12]">
           {title}
         </h2>
-        {subtitle ? (
-          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
-            {subtitle}
-          </p>
-        ) : null}
       </div>
 
       {actionLabel && actionHref ? (

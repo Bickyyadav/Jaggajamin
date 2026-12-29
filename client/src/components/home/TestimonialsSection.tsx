@@ -23,21 +23,9 @@ export function TestimonialsSection({
       <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
         {/* Minimalist Centered Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-[#1D352B]"
-              aria-hidden="true"
-            />
-            <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#71717A] uppercase">
-              Client Stories
-            </p>
-          </div>
           <h2 className="font-display mt-2.5 text-[30px] leading-[1.12] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[36px] lg:text-[42px]">
             {title}
           </h2>
-          <p className="mt-3 text-[13.5px] leading-relaxed text-[#52525B] sm:text-[15px]">
-            {subtitle}
-          </p>
         </div>
 
         {/* Minimalist Editorial Grid */}

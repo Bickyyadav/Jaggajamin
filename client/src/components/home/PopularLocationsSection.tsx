@@ -40,24 +40,16 @@ export function PopularLocationsSection({
                 className="h-1.5 w-1.5 rounded-full bg-[#1D352B]"
                 aria-hidden="true"
               />
-              <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#71717A] uppercase">
-                Explore Neighborhoods
-              </p>
             </div>
-            <h2 className="font-display mt-2.5 whitespace-pre-line text-[26px] leading-[1.15] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[36px] sm:leading-[1.12] lg:text-[42px]">
+            <h2 className="font-display mt-2.5 whitespace-pre-line text-[26px] leading-[1.15] font-bold tracking-[-0.03em] text-[#18181B] sm:text-[36px] sm:leading-[1.12] lg:text-[42px]">
               {headingText}
             </h2>
-            {subtitleText ? (
-              <p className="mt-2.5 max-w-xl text-[13px] leading-relaxed text-[#52525B] sm:text-[14px]">
-                {subtitleText}
-              </p>
-            ) : null}
           </div>
 
           <div className="flex flex-wrap items-center gap-3 sm:flex-col sm:items-end sm:gap-2.5">
             <Link
               href="/properties"
-              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4.5 py-2 text-[12px] font-medium text-[#18181B] shadow-2xs transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4.5 py-2 text-[12px] font-semibold text-[#18181B] shadow-2xs transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
             >
               <span>View all locations</span>
               <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -102,7 +94,7 @@ export function PopularLocationsSection({
             {/* Bottom Content */}
             <div className="relative z-10 flex items-end justify-between gap-4 p-5 sm:p-6">
               <div className="min-w-0">
-                <h3 className="font-display truncate text-[26px] leading-tight font-semibold tracking-[-0.025em] text-white sm:text-[32px]">
+                <h3 className="font-display truncate text-[26px] leading-tight font-bold tracking-[-0.025em] text-white sm:text-[32px]">
                   {featuredLocation.name}
                 </h3>
               </div>
@@ -155,7 +147,7 @@ export function PopularLocationsSection({
                       )}
                     >
                       <div className="min-w-0">
-                        <h3 className="font-display truncate text-[17px] font-semibold tracking-[-0.02em] text-[#18181B] transition-colors duration-200 group-hover:text-[#1D352B]">
+                        <h3 className="font-display truncate text-[17px] font-bold tracking-[-0.02em] text-[#18181B] transition-colors duration-200 group-hover:text-[#1D352B]">
                           {loc.name}
                         </h3>
                       </div>

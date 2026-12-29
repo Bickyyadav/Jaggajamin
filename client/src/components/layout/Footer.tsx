@@ -129,12 +129,16 @@ export async function Footer() {
   );
 
   return (
-    <footer className="relative mt-auto overflow-hidden border-t border-[#E7E6E2] bg-[#F7F6F2] text-[#52525B]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#1D352B]/35 to-transparent" />
+    <footer className="relative mt-auto overflow-hidden border-t border-[#E2E0D8] bg-gradient-to-b from-[#F7F6F2] via-[#F4F2EC] to-[#EEECE4] text-[#52525B]">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#1D352B]/40 to-transparent" />
+      <div
+        className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-emerald-500/[0.04] blur-3xl"
+        aria-hidden="true"
+      />
 
-      <div className="relative mx-auto max-w-screen-2xl px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
+      <div className="relative mx-auto max-w-screen-2xl px-4 py-8 sm:px-6 sm:py-11 lg:px-8">
         {/* Top Brand + Popular Hubs & Social Bar */}
-        <div className="flex flex-col justify-between gap-3.5 border-b border-[#E7E6E2] pb-4 sm:pb-5 lg:flex-row lg:items-center">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#E2E0D8] pb-5 sm:pb-6 lg:flex-row lg:items-center">
           <div className="flex flex-wrap items-center gap-3.5">
             <Link href="/" className="group inline-flex items-center gap-3 text-[#18181B]">
               {logoUrl ? (
@@ -153,17 +157,17 @@ export async function Footer() {
                 />
               )}
               <div className="flex flex-col leading-none">
-                <span className="font-display text-lg font-bold tracking-[-0.03em] text-[#18181B] sm:text-xl">
+                <span className="font-display text-xl font-bold tracking-[-0.03em] text-[#18181B] sm:text-2xl">
                   {brandName}
                 </span>
-                <span className="mt-1 font-mono text-[10px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
+                <span className="mt-1 font-mono text-[11px] font-bold tracking-[0.16em] text-[#047857] uppercase">
                   Verified Properties
                 </span>
               </div>
             </Link>
 
-            <span className="hidden items-center gap-1.5 rounded-full border border-[#E7E6E2] bg-white px-3 py-1 text-[11px] font-medium text-[#1D352B] shadow-2xs md:inline-flex">
-              <ShieldCheckIcon className="h-3.5 w-3.5 text-[#1D352B]" />
+            <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/85 px-3.5 py-1.5 text-xs font-semibold text-[#047857] shadow-2xs md:inline-flex">
+              <ShieldCheckIcon className="h-4 w-4 text-[#047857]" />
               <span>Verified Lalpurja &amp; NPR Listings</span>
             </span>
           </div>
@@ -174,7 +178,7 @@ export async function Footer() {
                 <Link
                   key={city}
                   href={`/properties?location_slug=${encodeURIComponent(city.toLowerCase())}`}
-                  className="rounded-full border border-[#E7E6E2] bg-white px-3 py-1 text-[11px] font-medium text-[#52525B] transition-colors hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
+                  className="rounded-full border border-[#E2E0D8] bg-white/90 px-3.5 py-1 text-xs font-semibold text-[#3F3F46] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
                 >
                   {city}
                 </Link>
@@ -182,7 +186,7 @@ export async function Footer() {
             </div>
 
             {socialEntries.length > 0 ? (
-              <div className="hidden items-center gap-2 sm:flex">
+              <div className="hidden items-center gap-2 border-l border-[#E2E0D8] pl-3 sm:flex">
                 {socialEntries.map(([key, href]) => (
                   <a
                     key={key}
@@ -191,7 +195,7 @@ export async function Footer() {
                     rel="noopener noreferrer"
                     aria-label={SOCIAL_LABELS[key.toLowerCase()] || key}
                     title={SOCIAL_LABELS[key.toLowerCase()] || key}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E7E6E2] bg-white text-[#52525B] shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E0D8] bg-white text-[#52525B] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
                   >
                     <SocialIcon network={key} />
                   </a>
@@ -202,53 +206,64 @@ export async function Footer() {
         </div>
 
         {/* Main 4-Column Grid */}
-        <div className="mt-5 grid grid-cols-2 gap-6 sm:mt-7 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-6 grid grid-cols-2 gap-7 sm:mt-8 lg:grid-cols-12 lg:gap-10">
           {/* About & Direct Advisor Card */}
           <div className="col-span-2 lg:col-span-4">
-            <p className="font-display max-w-sm text-[15px] leading-snug font-semibold tracking-[-0.015em] text-[#18181B]">
+            <p className="font-display max-w-md text-base leading-relaxed font-semibold tracking-[-0.015em] text-[#18181B] sm:text-[17px]">
               {aboutText}
             </p>
 
-            <div className="mt-3.5 max-w-sm rounded-2xl border border-[#1D352B] bg-[#1D352B] p-4 text-white shadow-[0_14px_32px_-16px_rgba(29,53,43,0.45)]">
-              <p className="font-display text-[15px] font-bold tracking-[-0.02em] text-white">
-                Looking for a Flat, Villa, or Land?
-              </p>
-              <p className="mt-0.5 text-xs leading-relaxed text-white/75">
-                Schedule a verified site visit with our local advisors.
-              </p>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <Link
-                  href="/properties"
-                  className="group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#1D352B] shadow-xs transition-all hover:bg-[#F7F6F2]"
-                >
-                  <span>Explore Listings</span>
-                  <ArrowRightIcon className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/20"
-                >
-                  Contact Us
-                </Link>
+            <div className="relative mt-4 max-w-md overflow-hidden rounded-2xl border border-[#244235] bg-gradient-to-br from-[#1D352B] via-[#172B23] to-[#0F1E18] p-5 text-white shadow-[0_18px_40px_-18px_rgba(29,53,43,0.55)]">
+              <div
+                className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-emerald-400/15 blur-2xl"
+                aria-hidden="true"
+              />
+              <div className="relative">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-[0.14em] text-emerald-200 uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                  Advisor Support
+                </span>
+                <p className="font-display mt-2.5 text-[18px] font-bold tracking-[-0.02em] text-white">
+                  Looking for a Flat, Villa, or Land?
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-white/80">
+                  Schedule a verified site visit with our local advisors.
+                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                  <Link
+                    href="/properties"
+                    className="group inline-flex items-center gap-1.5 rounded-full bg-white px-4.5 py-2 text-[13px] font-bold text-[#1D352B] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F7F6F2]"
+                  >
+                    <span>Explore Listings</span>
+                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4.5 py-2 text-[13px] font-semibold text-white backdrop-blur-xs transition-all duration-200 hover:border-white/40 hover:bg-white/20"
+                  >
+                    Contact Us
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Explore Links */}
           <div className="col-span-1 lg:col-span-2">
-            <h3 className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
+            <h3 className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-[0.16em] text-[#1D352B] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" aria-hidden="true" />
               Explore
             </h3>
-            <ul className="mt-3 space-y-2 text-[13px] font-semibold">
+            <ul className="mt-3.5 space-y-2.5 text-[15px] font-semibold">
               {quickLinks.map((link) => (
                 <li key={`${link.label}-${link.url}`}>
                   <Link
                     href={link.url}
                     target={link.openInNewTab ? "_blank" : undefined}
                     rel={link.openInNewTab ? "noopener noreferrer" : undefined}
-                    className="group inline-flex items-center gap-2 text-[#18181B]/80 transition-all hover:translate-x-0.5 hover:text-[#1D352B]"
+                    className="group inline-flex items-center gap-2 text-[#18181B]/80 transition-all duration-200 hover:translate-x-1 hover:text-[#047857]"
                   >
-                    <span className="h-1 w-1 rounded-full bg-[#D4D4D8] transition-all group-hover:w-2 group-hover:bg-[#1D352B]" />
+                    <span className="h-1 w-1 rounded-full bg-[#D4D4D8] transition-all duration-200 group-hover:w-2.5 group-hover:bg-[#047857]" />
                     <span>{link.label}</span>
                   </Link>
                 </li>
@@ -258,17 +273,18 @@ export async function Footer() {
 
           {/* Categories */}
           <div className="col-span-1 lg:col-span-3">
-            <h3 className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
+            <h3 className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-[0.16em] text-[#1D352B] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" aria-hidden="true" />
               Categories
             </h3>
-            <ul className="mt-3 space-y-2 text-[13px] font-semibold">
+            <ul className="mt-3.5 space-y-2.5 text-[15px] font-semibold">
               {categoryLinks.map((cat) => (
                 <li key={cat.href}>
                   <Link
                     href={cat.href}
-                    className="group inline-flex items-center gap-2 text-[#18181B]/80 transition-all hover:translate-x-0.5 hover:text-[#1D352B]"
+                    className="group inline-flex items-center gap-2 text-[#18181B]/80 transition-all duration-200 hover:translate-x-1 hover:text-[#047857]"
                   >
-                    <span className="h-1 w-1 rounded-full bg-[#D4D4D8] transition-all group-hover:w-2 group-hover:bg-[#1D352B]" />
+                    <span className="h-1 w-1 rounded-full bg-[#D4D4D8] transition-all duration-200 group-hover:w-2.5 group-hover:bg-[#047857]" />
                     <span>{cat.name}</span>
                   </Link>
                 </li>
@@ -278,50 +294,56 @@ export async function Footer() {
 
           {/* Contact Card */}
           <div className="col-span-2 lg:col-span-3">
-            <div className="rounded-2xl border border-[#E7E6E2] bg-white p-4 shadow-[0_8px_28px_-16px_rgba(24,24,27,0.08)]">
-              <h3 className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
-                Contact Desk
-              </h3>
-              <ul className="mt-3 space-y-2 text-sm text-[#52525B]">
-                <li className="flex items-start gap-2.5">
-                  <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2]">
-                    <MapPinIcon className="h-3.5 w-3.5" />
+            <div className="rounded-2xl border border-[#E2E0D8] bg-white/95 p-5 shadow-[0_14px_34px_-20px_rgba(24,24,27,0.14)]">
+              <div className="flex items-center justify-between border-b border-[#F0EFEA] pb-3">
+                <h3 className="font-mono text-xs font-bold tracking-[0.16em] text-[#1D352B] uppercase">
+                  Contact Desk
+                </h3>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#047857]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" aria-hidden="true" />
+                  Active
+                </span>
+              </div>
+              <ul className="mt-3.5 space-y-3 text-sm text-[#52525B]">
+                <li className="flex items-start gap-3">
+                  <span className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2]">
+                    <MapPinIcon className="h-4 w-4" />
                   </span>
-                  <span className="pt-0.5 text-xs leading-relaxed font-semibold text-[#18181B]">
+                  <span className="pt-1 text-sm leading-relaxed font-semibold text-[#18181B]">
                     {siteSettings?.address || "Kathmandu, Nepal"}
                   </span>
                 </li>
                 {siteSettings?.phone ? (
-                  <li className="flex items-center gap-2.5">
-                    <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2]">
-                      <PhoneIcon className="h-3.5 w-3.5" />
+                  <li className="group flex items-center gap-3">
+                    <span className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2] transition-colors group-hover:bg-[#1D352B] group-hover:text-white">
+                      <PhoneIcon className="h-4 w-4" />
                     </span>
                     <a
                       href={`tel:${siteSettings.phone.replace(/\s+/g, "")}`}
-                      className="text-xs font-semibold text-[#18181B] transition-colors hover:text-[#1D352B]"
+                      className="text-sm font-semibold text-[#18181B] transition-colors hover:text-[#047857]"
                     >
                       {siteSettings.phone}
                     </a>
                   </li>
                 ) : null}
                 {siteSettings?.whatsapp ? (
-                  <li className="flex items-center gap-2.5">
-                    <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2]">
-                      <PhoneIcon className="h-3.5 w-3.5" />
+                  <li className="flex items-center gap-3">
+                    <span className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#047857] ring-1 ring-emerald-200/70">
+                      <PhoneIcon className="h-4 w-4" />
                     </span>
-                    <span className="text-xs font-medium text-[#52525B]">
+                    <span className="text-sm font-semibold text-[#3F3F46]">
                       WhatsApp: {siteSettings.whatsapp}
                     </span>
                   </li>
                 ) : null}
                 {siteSettings?.contact_email ? (
-                  <li className="flex items-center gap-2.5">
-                    <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2]">
-                      <MailIcon className="h-3.5 w-3.5" />
+                  <li className="group flex items-center gap-3">
+                    <span className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-xl bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2] transition-colors group-hover:bg-[#1D352B] group-hover:text-white">
+                      <MailIcon className="h-4 w-4" />
                     </span>
                     <a
                       href={`mailto:${siteSettings.contact_email}`}
-                      className="truncate text-xs font-medium text-[#52525B] transition-colors hover:text-[#1D352B]"
+                      className="truncate text-sm font-semibold text-[#3F3F46] transition-colors hover:text-[#047857]"
                     >
                       {siteSettings.contact_email}
                     </a>
@@ -340,7 +362,7 @@ export async function Footer() {
                     rel="noopener noreferrer"
                     aria-label={SOCIAL_LABELS[key.toLowerCase()] || key}
                     title={SOCIAL_LABELS[key.toLowerCase()] || key}
-                    className="flex h-9.5 w-9.5 items-center justify-center rounded-full border border-[#E7E6E2] bg-white text-[#52525B] shadow-2xs transition-all hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
+                    className="flex h-9.5 w-9.5 items-center justify-center rounded-full border border-[#E2E0D8] bg-white text-[#52525B] shadow-2xs transition-all hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
                   >
                     <SocialIcon network={key} />
                   </a>
@@ -351,25 +373,25 @@ export async function Footer() {
         </div>
 
         {/* Bottom Copyright & Utility Links */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-[#E7E6E2] pt-4 text-xs text-[#71717A] sm:flex-row">
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[#E2E0D8] pt-5 text-sm text-[#71717A] sm:flex-row">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
             <p className="font-semibold text-[#18181B]">{copyrightText}</p>
             <span className="hidden text-[#D4D4D8] sm:inline">•</span>
-            <span className="hidden font-mono text-[11px] text-[#71717A] sm:inline">
+            <span className="hidden rounded-full border border-[#E2E0D8] bg-white/75 px-3 py-0.5 font-mono text-xs font-medium text-[#52525B] sm:inline-block">
               NPR &amp; Ropani / Aana Marketplace
             </span>
           </div>
           <div className="flex items-center gap-5 font-semibold text-[#18181B]/80">
-            <Link href="/properties" className="transition-colors hover:text-[#1D352B]">
+            <Link href="/properties" className="transition-colors hover:text-[#047857]">
               Properties
             </Link>
-            <Link href="/agents" className="transition-colors hover:text-[#1D352B]">
+            <Link href="/agents" className="transition-colors hover:text-[#047857]">
               Advisors
             </Link>
-            <Link href="/about" className="transition-colors hover:text-[#1D352B]">
+            <Link href="/about" className="transition-colors hover:text-[#047857]">
               About
             </Link>
-            <Link href="/contact" className="transition-colors hover:text-[#1D352B]">
+            <Link href="/contact" className="transition-colors hover:text-[#047857]">
               Contact
             </Link>
           </div>

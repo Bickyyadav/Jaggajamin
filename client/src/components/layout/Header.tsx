@@ -27,19 +27,19 @@ export async function Header() {
 export function HeaderFallback() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#E7E6E2] bg-white">
-      <div className="mx-auto flex h-18 max-w-screen-2xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-screen-2xl items-center justify-between gap-4 px-4 sm:h-[88px] sm:px-6 lg:px-8">
         <Link href="/" className="inline-flex shrink-0 items-center gap-2.5 text-[#18181B]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo.png"
             alt="JaggaJamin Nepal"
-            className="h-9 w-auto object-contain"
+            className="h-10 w-auto object-contain sm:h-11"
           />
           <div className="flex flex-col leading-none">
-            <span className="font-display text-base font-bold tracking-[-0.03em] text-[#18181B] sm:text-lg">
+            <span className="font-display text-lg font-bold tracking-[-0.03em] text-[#18181B] sm:text-xl">
               JaggaJamin Nepal
             </span>
-            <span className="mt-0.5 font-mono text-[9.5px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
+            <span className="mt-1 font-mono text-[10.5px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
               Verified Properties
             </span>
           </div>
@@ -50,7 +50,7 @@ export function HeaderFallback() {
             <Link
               key={item.id}
               href={item.url}
-              className="text-[14px] font-normal whitespace-nowrap text-[#52525B] hover:text-[#18181B]"
+              className="text-sm font-medium whitespace-nowrap text-[#52525B] hover:text-[#18181B]"
             >
               {item.label}
             </Link>

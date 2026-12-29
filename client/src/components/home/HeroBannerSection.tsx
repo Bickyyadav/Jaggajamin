@@ -130,16 +130,16 @@ export function HeroBannerSection({
 
       {/* Bottom Floating Search Console */}
       <div className="relative z-10 mx-auto mt-16 w-full max-w-screen-2xl px-4 sm:mt-24 sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-[1080px] rounded-[6px] border border-[#E7E6E2] bg-white/95 p-3.5 shadow-[0_14px_36px_-10px_rgba(24,24,27,0.18)] backdrop-blur-sm sm:px-6 sm:py-4.5">
+        <div className="mx-auto w-full rounded-[10px] border border-[#E7E6E2] bg-white/95 p-4 shadow-[0_18px_44px_-12px_rgba(24,24,27,0.2)] backdrop-blur-sm sm:px-7 sm:py-6">
             <form
               onSubmit={handleSearchSubmit}
-              className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-12 lg:items-end lg:gap-3"
+              className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12 lg:items-end lg:gap-4"
             >
               {/* Location */}
               <div className="col-span-1 lg:col-span-3">
                 <label
                   htmlFor="hero-location"
-                  className="mb-1 block text-[11px] font-medium text-[#71717A] sm:mb-1.5"
+                  className="mb-1.5 block text-xs font-semibold text-[#52525B] sm:mb-2"
                 >
                   Location
                 </label>
@@ -147,7 +147,7 @@ export function HeroBannerSection({
                   id="hero-location"
                   value={locationSlug}
                   onChange={(e) => setLocationSlug(e.target.value)}
-                  className="h-10 w-full truncate rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[13px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-3 sm:text-xs"
+                  className="h-12 w-full truncate rounded-[6px] border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-sm font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-3.5"
                 >
                   <option value="">Kathmandu (All)</option>
                   {locations.map((loc) => (
@@ -162,7 +162,7 @@ export function HeroBannerSection({
               <div className="col-span-1 lg:col-span-3">
                 <label
                   htmlFor="hero-property-type"
-                  className="mb-1 block text-[11px] font-medium text-[#71717A] sm:mb-1.5"
+                  className="mb-1.5 block text-xs font-semibold text-[#52525B] sm:mb-2"
                 >
                   Property type
                 </label>
@@ -170,7 +170,7 @@ export function HeroBannerSection({
                   id="hero-property-type"
                   value={propertyType}
                   onChange={(e) => setPropertyType(e.target.value)}
-                  className="h-10 w-full truncate rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[13px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-3 sm:text-xs"
+                  className="h-12 w-full truncate rounded-[6px] border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-sm font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-3.5"
                 >
                   <option value="">All Properties</option>
                   {PROPERTY_TYPES.map((type) => (
@@ -185,7 +185,7 @@ export function HeroBannerSection({
               <div className="col-span-1 lg:col-span-2">
                 <label
                   htmlFor="hero-purpose"
-                  className="mb-1 block text-[11px] font-bold text-[#71717A] sm:mb-1.5"
+                  className="mb-1.5 block text-xs font-bold text-[#52525B] sm:mb-2"
                 >
                   Purpose
                 </label>
@@ -193,7 +193,7 @@ export function HeroBannerSection({
                   id="hero-purpose"
                   value={listingType}
                   onChange={(e) => setListingType(e.target.value)}
-                  className="h-10 w-full truncate rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[13px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-3 sm:text-xs"
+                  className="h-12 w-full truncate rounded-[6px] border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-sm font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-3.5"
                 >
                   {LISTING_TYPES.map((item) => (
                     <option key={item.value} value={item.value}>
@@ -205,10 +205,10 @@ export function HeroBannerSection({
 
               {/* Budget (NPR) */}
               <div className="col-span-1 lg:col-span-2">
-                <span className="mb-1 block text-[11px] font-bold text-[#71717A] sm:mb-1.5">
+                <span className="mb-1.5 block text-xs font-bold text-[#52525B] sm:mb-2">
                   Budget (NPR)
                 </span>
-                <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   <input
                     id="hero-min-price"
                     type="number"
@@ -218,7 +218,7 @@ export function HeroBannerSection({
                     onChange={(e) => setMinPrice(e.target.value)}
                     placeholder="Min"
                     aria-label="Minimum budget in NPR"
-                    className="h-10 w-full min-w-0 rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2 text-[13px] font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-2.5 sm:text-xs"
+                    className="h-12 w-full min-w-0 rounded-[6px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-sm font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-3"
                   />
                   <input
                     id="hero-max-price"
@@ -229,7 +229,7 @@ export function HeroBannerSection({
                     onChange={(e) => setMaxPrice(e.target.value)}
                     placeholder="Max"
                     aria-label="Maximum budget in NPR"
-                    className="h-10 w-full min-w-0 rounded-[4px] border border-[#E4E4E7] bg-[#F7F6F2] px-2 text-[13px] font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-2.5 sm:text-xs"
+                    className="h-12 w-full min-w-0 rounded-[6px] border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-sm font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:px-3"
                   />
                 </div>
               </div>
@@ -238,7 +238,7 @@ export function HeroBannerSection({
               <div className="col-span-2 lg:col-span-2">
                 <button
                   type="submit"
-                  className="flex h-10 w-full items-center justify-center rounded-[4px] bg-[#1D352B] px-5 text-xs font-medium text-white transition-colors hover:bg-[#152820]"
+                  className="flex h-12 w-full items-center justify-center rounded-[6px] bg-[#1D352B] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#152820]"
                 >
                   Search
                 </button>

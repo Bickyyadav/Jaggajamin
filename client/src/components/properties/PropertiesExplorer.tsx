@@ -142,21 +142,9 @@ export function PropertiesExplorer({
         <div className="rounded-[10px] border border-[#E7E6E2] bg-white p-6 shadow-[0_14px_36px_-14px_rgba(24,24,27,0.08)] sm:p-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div>
-              <div className="inline-flex items-center gap-2">
-                <span
-                  className="h-1.5 w-1.5 rounded-full bg-[#1D352B]"
-                  aria-hidden="true"
-                />
-                <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#71717A] uppercase">
-                  Verified Listings Marketplace
-                </span>
-              </div>
               <h1 className="font-display mt-2 text-[28px] leading-[1.12] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[34px]">
                 Explore Properties in Nepal
               </h1>
-              <p className="mt-1.5 text-[13.5px] text-[#52525B] sm:text-[14px]">
-                Browse houses, residential land, apartments, and commercial properties.
-              </p>
             </div>
 
             <form

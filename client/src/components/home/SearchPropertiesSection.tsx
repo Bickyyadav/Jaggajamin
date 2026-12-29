@@ -71,10 +71,6 @@ export function SearchPropertiesSection({
         <div className="relative overflow-hidden rounded-[28px] border border-[#E7E6E2] bg-gradient-to-br from-white via-[#FDFCF9] to-[#F6F5F0] p-6 shadow-[0_24px_60px_-34px_rgba(24,24,27,0.22)] sm:p-8 lg:p-10">
           <div className="flex flex-col justify-between gap-5 border-b border-[#ECEAE4] pb-6 lg:flex-row lg:items-end lg:pb-7">
             <div className="max-w-2xl">
-              {/* <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3.5 py-1 text-[11px] font-bold tracking-[0.14em] text-[#047857] uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" aria-hidden="true" />
-                Smart Property Filter
-              </span> */}
               <h2 className="font-display mt-3 text-2xl font-bold tracking-[-0.03em] text-[#18181B] sm:text-3xl lg:text-[34px] lg:leading-[1.12]">
                 {config?.heading || title || "Browse by Type & Budget"}
               </h2>

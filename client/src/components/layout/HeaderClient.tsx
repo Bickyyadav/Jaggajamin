@@ -68,7 +68,7 @@ export function HeaderClient({
   return (
     <header className="sticky top-0 z-40 border-b border-[#E7E6E2] bg-[#F7F6F2]/88 backdrop-blur-md">
       <div className="h-[2px] w-full bg-[#1D352B]" aria-hidden="true" />
-      <div className="mx-auto flex h-16 max-w-screen-2xl items-center justify-between gap-3 px-4 sm:h-18 sm:gap-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-screen-2xl items-center justify-between gap-3 px-4 sm:h-[88px] sm:gap-4 sm:px-6 lg:px-8">
         {/* Brand Lockup */}
         <Link
           href="/"
@@ -79,21 +79,21 @@ export function HeaderClient({
             <img
               src={logoUrl}
               alt={brandName}
-              className="h-9 w-auto max-w-[145px] shrink-0 object-contain"
+              className="h-10 w-auto max-w-[160px] shrink-0 object-contain sm:h-11"
             />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src="/logo.png"
               alt={brandName}
-              className="h-9 w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
+              className="h-10 w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-105 sm:h-11"
             />
           )}
           <div className="flex min-w-0 flex-col leading-none">
-            <span className="font-display truncate text-base font-bold tracking-[-0.03em] text-[#18181B] sm:text-lg">
+            <span className="font-display truncate text-lg font-bold tracking-[-0.03em] text-[#18181B] sm:text-xl">
               {brandName}
             </span>
-            <span className="mt-0.5 truncate font-mono text-[9.5px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
+            <span className="mt-1 truncate font-mono text-[10.5px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
               Verified Properties
             </span>
           </div>
@@ -102,7 +102,7 @@ export function HeaderClient({
         {/* Centered Pill Dock Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-1 rounded-full border border-[#E7E6E2] bg-white p-1 shadow-[0_6px_22px_-10px_rgba(24,24,27,0.1)] lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-[#E7E6E2] bg-white p-1.5 shadow-[0_6px_22px_-10px_rgba(24,24,27,0.1)] lg:flex"
         >
           {desktopLinks.map((item) => {
             const active = isActiveLink(item.url);
@@ -113,7 +113,7 @@ export function HeaderClient({
                 target={item.openInNewTab ? "_blank" : undefined}
                 rel={item.openInNewTab ? "noopener noreferrer" : undefined}
                 className={cn(
-                  "rounded-full px-3.5 py-1.5 text-[13px] whitespace-nowrap transition-all duration-150",
+                  "rounded-full px-4.5 py-2 text-sm whitespace-nowrap transition-all duration-150",
                   active
                     ? "bg-[#1D352B] font-semibold text-white shadow-2xs"
                     : "font-medium text-[#52525B] hover:bg-[#F7F6F2] hover:text-[#18181B]"
@@ -126,12 +126,12 @@ export function HeaderClient({
         </nav>
 
         {/* Right Actions */}
-        <div className="flex shrink-0 items-center gap-2.5">
-          <div className="hidden items-center gap-2.5 sm:flex">
+        <div className="flex shrink-0 items-center gap-3">
+          <div className="hidden items-center gap-3 sm:flex">
             {isAdmin ? (
               <Link
                 href="/admin"
-                className="inline-flex h-9.5 items-center rounded-full border border-[#E4E4E7] bg-white px-3.5 text-[12px] font-semibold text-[#1D352B] shadow-2xs transition-colors hover:border-[#1D352B]"
+                className="inline-flex h-11 items-center rounded-full border border-[#E4E4E7] bg-white px-4.5 text-[13.5px] font-semibold text-[#1D352B] shadow-2xs transition-colors hover:border-[#1D352B]"
               >
                 Admin
               </Link>
@@ -139,10 +139,10 @@ export function HeaderClient({
 
             <Link
               href="/contact"
-              className="group inline-flex h-9.5 items-center justify-center gap-1.5 rounded-full bg-[#1D352B] px-5 text-[12.5px] font-semibold text-white shadow-xs transition-all hover:bg-[#152820]"
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1D352B] px-6 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#152820]"
             >
               <span>List Your Property</span>
-              <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
 
             <Link
@@ -150,19 +150,19 @@ export function HeaderClient({
               aria-label={user ? `Account (${user.full_name})` : "Sign in"}
               title={user ? user.full_name : "Sign in"}
               className={cn(
-                "relative inline-flex h-9.5 w-9.5 items-center justify-center rounded-full border shadow-2xs transition-all",
+                "relative inline-flex h-11 w-11 items-center justify-center rounded-full border shadow-2xs transition-all",
                 user
                   ? "border-[#1D352B] bg-[#1D352B]/10 text-[#1D352B] hover:bg-[#1D352B] hover:text-white"
                   : "border-[#E4E4E7] bg-white text-[#18181B] hover:border-[#1D352B] hover:text-[#1D352B]"
               )}
             >
               {user ? (
-                <span className="text-xs font-bold">{userInitial}</span>
+                <span className="text-sm font-bold">{userInitial}</span>
               ) : (
-                <UserIcon className="h-4 w-4 stroke-[1.75]" />
+                <UserIcon className="h-4.5 w-4.5 stroke-[1.75]" />
               )}
               {user && favoriteIds.size > 0 ? (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#1D352B] px-1 font-mono text-[9px] font-bold text-white ring-2 ring-[#F7F6F2]">
+                <span className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#1D352B] px-1 font-mono text-[10px] font-bold text-white ring-2 ring-[#F7F6F2]">
                   {favoriteIds.size}
                 </span>
               ) : null}
@@ -175,9 +175,9 @@ export function HeaderClient({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-9.5 w-9.5 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#18181B] transition-colors hover:border-[#1D352B] hover:bg-[#F7F6F2] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#18181B] transition-colors hover:border-[#1D352B] hover:bg-[#F7F6F2] lg:hidden"
           >
-            {mobileOpen ? <CloseIcon className="h-4.5 w-4.5" /> : <MenuIcon className="h-4.5 w-4.5" />}
+            {mobileOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
           </button>
         </div>
       </div>
