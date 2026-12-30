@@ -27,6 +27,7 @@ import type {
   CategoryOut,
   HomepageSectionOut,
   LocationOut,
+  PriceSnapshotItem,
   PropertyOut,
   TestimonialItem,
 } from "@/types/api";
@@ -38,6 +39,7 @@ import { StarIcon } from "@/components/icons/Icons";
 
 const SECTION_TYPES = [
   "hero_banner",
+  "featured_categories",
   "search_properties",
   "featured_properties",
   "latest_properties",
@@ -53,6 +55,18 @@ function defaultContentForType(type: BackendSectionType): Record<string, unknown
   switch (type) {
     case "hero_banner":
       return { show_overlay: true, autoplay_seconds: 6, max_slides: 5 };
+    case "featured_categories":
+      return {
+        subtitle:
+          "From modern apartments to investment-ready land, explore properties that match your lifestyle.",
+        price_snapshot: [
+          { name: "Bagmati Province", price: "NPR 14,500 /Sq.Ft.", slug: "bagmati-province" },
+          { name: "Kathmandu", price: "NPR 12,800 /Sq.Ft.", slug: "kathmandu" },
+          { name: "Gandaki Province", price: "NPR 11,400 /Sq.Ft.", slug: "gandaki-province" },
+          { name: "Pokhara", price: "NPR 9,800 /Sq.Ft.", slug: "pokhara" },
+          { name: "Lalitpur", price: "NPR 10,500 /Sq.Ft.", slug: "lalitpur" },
+        ],
+      };
     case "search_properties":
       return {
         heading: "Find Your Ideal Home, Flat, or Land",
@@ -97,6 +111,21 @@ function defaultContentForType(type: BackendSectionType): Record<string, unknown
         ],
       };
   }
+}
+
+function getPriceSnapshotFromContent(
+  content: Record<string, unknown> | undefined
+): PriceSnapshotItem[] {
+  const raw = content?.price_snapshot;
+  if (!Array.isArray(raw)) return [];
+  return raw.map((item) => {
+    const rec = (item || {}) as Record<string, unknown>;
+    return {
+      name: String(rec.name ?? ""),
+      price: String(rec.price ?? ""),
+      slug: rec.slug ? String(rec.slug) : "",
+    };
+  });
 }
 
 function getTestimonialsFromContent(
@@ -561,6 +590,44 @@ function SectionDetailsPreview({
         </div>
       );
 
+    case "featured_categories": {
+      const snapshotItems = getPriceSnapshotFromContent(content);
+      return (
+        <div className="mt-3 space-y-2.5 rounded-xl border border-rose-100 bg-rose-50/35 p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[11px] font-semibold text-rose-800">
+              Nepal Price Snapshot: {snapshotItems.length}{" "}
+              {snapshotItems.length === 1 ? "Location" : "Locations"}
+            </p>
+            <button
+              type="button"
+              onClick={() => onEditSection(section)}
+              className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-emerald-700"
+            >
+              Edit Price Snapshot
+            </button>
+          </div>
+          {snapshotItems.length === 0 ? (
+            <p className="rounded-lg border border-dashed border-slate-300 bg-white p-2.5 text-center text-xs text-slate-500">
+              No price snapshot entries yet. Click &ldquo;Edit Price Snapshot&rdquo; to add locations.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {snapshotItems.map((item, idx) => (
+                <div
+                  key={`${item.name}-${idx}`}
+                  className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs"
+                >
+                  <span className="truncate font-semibold text-slate-800">{item.name}</span>
+                  <span className="shrink-0 font-bold text-emerald-700">{item.price}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    }
+
     case "testimonials": {
       const items = getTestimonialsFromContent(content);
       return (
@@ -785,6 +852,24 @@ export default function AdminHomepagePage() {
     populateEditor(sec, focusItemIdx ?? null, true);
   };
 
+  const handlePriceSnapshotShortcut = () => {
+    const existing = sections.find((s) => s.section_type === "featured_categories");
+    if (existing) {
+      populateEditor(existing);
+      return;
+    }
+    setEditing(null);
+    setSectionKey("featured_highlights");
+    setTitle("Find the right space for your next chapter.");
+    setSectionType("featured_categories");
+    setIsEnabled(true);
+    setSortOrder("2");
+    setContentJson(defaultContentForType("featured_categories"));
+    setError(null);
+    setSuccessMsg(null);
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
   const handleAddTrustedByShortcut = (existingSec?: HomepageSectionOut) => {
     setError(null);
     setSuccessMsg(null);
@@ -901,6 +986,29 @@ export default function AdminHomepagePage() {
 
     try {
       let normalizedContent = { ...contentJson };
+      if (sectionType === "featured_categories") {
+        const snapshotItems = getPriceSnapshotFromContent(contentJson);
+        for (const [idx, item] of snapshotItems.entries()) {
+          if (!item.name.trim() || !item.price.trim()) {
+            setError(
+              `Price Snapshot #${idx + 1} requires both Location Name and Asking Price.`
+            );
+            setSaving(false);
+            return;
+          }
+        }
+        normalizedContent = {
+          subtitle:
+            typeof contentJson.subtitle === "string"
+              ? contentJson.subtitle.trim() || null
+              : null,
+          price_snapshot: snapshotItems.map((item) => ({
+            name: item.name.trim(),
+            price: item.price.trim(),
+            slug: item.slug?.trim() || "",
+          })),
+        };
+      }
       if (sectionType === "testimonials") {
         const items = getTestimonialsFromContent(contentJson);
         for (const [idx, item] of items.entries()) {
@@ -1005,6 +1113,7 @@ export default function AdminHomepagePage() {
   };
 
   const testimonialsItems = getTestimonialsFromContent(contentJson);
+  const priceSnapshotItems = getPriceSnapshotFromContent(contentJson);
 
   return (
     <div className="space-y-6">
@@ -1016,6 +1125,13 @@ export default function AdminHomepagePage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={handlePriceSnapshotShortcut}
+            className="rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-rose-700"
+          >
+            + Price Snapshot
+          </button>
           <button
             type="button"
             onClick={() => handleAddTrustedByShortcut()}
@@ -1339,6 +1455,129 @@ export default function AdminHomepagePage() {
             </div>
           ) : null}
 
+          {sectionType === "featured_categories" ? (
+            <div className="space-y-3 rounded-xl border border-rose-200 bg-rose-50/40 p-3">
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
+                  Section Subtitle
+                </label>
+                <input
+                  type="text"
+                  value={String(contentJson.subtitle ?? "")}
+                  onChange={(e) => setField("subtitle", e.target.value)}
+                  className="h-9.5 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs"
+                />
+              </div>
+
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-xs font-bold text-slate-700">
+                  Nepal Price Snapshot ({priceSnapshotItems.length})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setField("price_snapshot", [
+                      ...priceSnapshotItems,
+                      { name: "", price: "NPR ", slug: "" },
+                    ]);
+                  }}
+                  className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800"
+                >
+                  + Add Location Price
+                </button>
+              </div>
+
+              {priceSnapshotItems.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="space-y-2 rounded-xl border border-slate-200 bg-white p-3"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-bold text-slate-500 uppercase">
+                      Location #{idx + 1}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setField(
+                          "price_snapshot",
+                          priceSnapshotItems.filter((_, i) => i !== idx)
+                        );
+                      }}
+                      className="rounded border border-rose-200 px-2 py-0.5 text-[11px] font-semibold text-rose-700 hover:bg-rose-50"
+                    >
+                      Remove
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                        Location Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={item.name}
+                        onChange={(e) => {
+                          const next = [...priceSnapshotItems];
+                          next[idx] = { ...item, name: e.target.value };
+                          setField("price_snapshot", next);
+                        }}
+                        placeholder="e.g. Kathmandu"
+                        className="h-8.5 w-full rounded-lg border border-slate-200 px-2.5 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                        Asking Price *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={item.price}
+                        onChange={(e) => {
+                          const next = [...priceSnapshotItems];
+                          next[idx] = { ...item, price: e.target.value };
+                          setField("price_snapshot", next);
+                        }}
+                        placeholder="e.g. NPR 14,500 /Sq.Ft."
+                        className="h-8.5 w-full rounded-lg border border-slate-200 px-2.5 text-xs"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                      Link Location Slug (Optional)
+                    </label>
+                    <select
+                      value={item.slug || ""}
+                      onChange={(e) => {
+                        const selected = locations.find((l) => l.slug === e.target.value);
+                        const next = [...priceSnapshotItems];
+                        next[idx] = {
+                          ...item,
+                          slug: e.target.value,
+                          name: item.name || selected?.name || "",
+                        };
+                        setField("price_snapshot", next);
+                      }}
+                      className="h-8.5 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs"
+                    >
+                      <option value="">All Properties (/properties)</option>
+                      {locations.map((loc) => (
+                        <option key={loc.id} value={loc.slug}>
+                          {loc.name} ({loc.slug})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : null}
+
           {sectionType === "testimonials" ? (
             <div className="space-y-3 rounded-xl bg-slate-50 p-3.5">
               <div>
@@ -1378,8 +1617,8 @@ export default function AdminHomepagePage() {
                 <div
                   key={idx}
                   className={`space-y-2.5 rounded-xl border bg-white p-3 ${highlightedTestimonialIdx === idx
-                      ? "border-emerald-500 ring-2 ring-emerald-200"
-                      : "border-slate-200"
+                    ? "border-emerald-500 ring-2 ring-emerald-200"
+                    : "border-slate-200"
                     }`}
                 >
                   <div className="flex items-center justify-between">
@@ -1537,8 +1776,8 @@ export default function AdminHomepagePage() {
               <div
                 key={sec.id}
                 className={`rounded-2xl border bg-white p-4 shadow-2xs transition-colors ${editing?.id === sec.id
-                    ? "border-emerald-500 ring-1 ring-emerald-200"
-                    : "border-slate-200"
+                  ? "border-emerald-500 ring-1 ring-emerald-200"
+                  : "border-slate-200"
                   }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-4">
@@ -1576,8 +1815,8 @@ export default function AdminHomepagePage() {
                       type="button"
                       onClick={() => handleToggleEnabled(sec)}
                       className={`rounded-lg px-2.5 py-1 text-xs font-bold ${sec.is_enabled
-                          ? "bg-emerald-50 text-emerald-800"
-                          : "bg-slate-100 text-slate-500"
+                        ? "bg-emerald-50 text-emerald-800"
+                        : "bg-slate-100 text-slate-500"
                         }`}
                     >
                       {sec.is_enabled ? "Visible" : "Hidden"}
@@ -1588,8 +1827,8 @@ export default function AdminHomepagePage() {
                         editing?.id === sec.id ? startCreate() : startEdit(sec)
                       }
                       className={`rounded-lg px-3 py-1 text-xs font-bold ${editing?.id === sec.id
-                          ? "bg-emerald-700 text-white hover:bg-emerald-800"
-                          : "bg-slate-900 text-white hover:bg-emerald-700"
+                        ? "bg-emerald-700 text-white hover:bg-emerald-800"
+                        : "bg-slate-900 text-white hover:bg-emerald-700"
                         }`}
                     >
                       {editing?.id === sec.id ? "Editing" : "Edit"}

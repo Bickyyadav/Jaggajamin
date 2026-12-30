@@ -1,5 +1,6 @@
 import type {
   FeaturedAgentsContent,
+  FeaturedCategoriesContent,
   HeroBannerContent,
   LocationOut,
   PopularLocationsContent,
@@ -154,17 +155,20 @@ export function DynamicHomepageRenderer({
               />
             );
 
-          case "featured_categories":
+          case "featured_categories": {
+            const catContent = content as FeaturedCategoriesContent;
             return (
               <FeaturedCategoriesSection
                 key={section.id}
                 title={section.title}
-                subtitle={(content as { subtitle?: string }).subtitle}
+                subtitle={catContent.subtitle}
                 categories={data.categories}
                 properties={handpickedPool}
                 locations={searchLocations}
+                priceSnapshot={catContent.price_snapshot}
               />
             );
+          }
 
           case "featured_properties":
             if (hasPopularLocationsInSections) {

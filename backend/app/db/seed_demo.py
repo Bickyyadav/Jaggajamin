@@ -876,6 +876,42 @@ async def seed_demo() -> None:
                 "sort_order": 1,
             },
             {
+                "section_key": "featured_highlights",
+                "title": "Find the right space for your next chapter.",
+                "section_type": HomepageSectionType.FEATURED_CATEGORIES.value,
+                "content_json": {
+                    "subtitle": "From modern apartments to investment-ready land, explore properties that match your lifestyle.",
+                    "price_snapshot": [
+                        {
+                            "name": "Bagmati Province",
+                            "price": "NPR 14,500 /Sq.Ft.",
+                            "slug": "bagmati-province",
+                        },
+                        {
+                            "name": "Kathmandu",
+                            "price": "NPR 12,800 /Sq.Ft.",
+                            "slug": "kathmandu",
+                        },
+                        {
+                            "name": "Gandaki Province",
+                            "price": "NPR 11,400 /Sq.Ft.",
+                            "slug": "gandaki-province",
+                        },
+                        {
+                            "name": "Pokhara",
+                            "price": "NPR 9,800 /Sq.Ft.",
+                            "slug": "pokhara",
+                        },
+                        {
+                            "name": "Lalitpur",
+                            "price": "NPR 10,500 /Sq.Ft.",
+                            "slug": "lalitpur",
+                        },
+                    ],
+                },
+                "sort_order": 2,
+            },
+            {
                 "section_key": "advanced_search",
                 "title": "Search Verified Properties",
                 "section_type": HomepageSectionType.SEARCH_PROPERTIES.value,

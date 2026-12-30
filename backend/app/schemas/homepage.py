@@ -58,6 +58,17 @@ class TestimonialItem(BaseModel):
     rating: int = Field(default=5, ge=1, le=5)
 
 
+class PriceSnapshotItem(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    price: str = Field(min_length=1, max_length=80)
+    slug: str = Field(default="", max_length=120)
+
+
+class FeaturedCategoriesContent(BaseModel):
+    subtitle: str | None = None
+    price_snapshot: list[PriceSnapshotItem] = Field(default_factory=list)
+
+
 class TestimonialsContent(BaseModel):
     subtitle: str | None = None
     items: list[TestimonialItem] = Field(default_factory=list)
@@ -65,6 +76,7 @@ class TestimonialsContent(BaseModel):
 
 SECTION_CONTENT_SCHEMAS: dict[str, type[BaseModel]] = {
     HomepageSectionType.HERO_BANNER.value: HeroBannerContent,
+    HomepageSectionType.FEATURED_CATEGORIES.value: FeaturedCategoriesContent,
     HomepageSectionType.SEARCH_PROPERTIES.value: SearchPropertiesContent,
     HomepageSectionType.FEATURED_PROPERTIES.value: PropertyGridSectionContent,
     HomepageSectionType.LATEST_PROPERTIES.value: PropertyGridSectionContent,

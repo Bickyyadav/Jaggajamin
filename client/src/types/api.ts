@@ -279,6 +279,17 @@ export interface PromotionalSectionContent {
   background_color?: string | null;
 }
 
+export interface PriceSnapshotItem {
+  name: string;
+  price: string;
+  slug?: string;
+}
+
+export interface FeaturedCategoriesContent {
+  subtitle?: string | null;
+  price_snapshot?: PriceSnapshotItem[];
+}
+
 export interface TestimonialItem {
   name: string;
   role?: string | null;
@@ -337,11 +348,11 @@ export interface InquiryCreatePublic {
   phone: string;
   message: string;
   inquiry_type:
-    | "General"
-    | "Property Inquiry"
-    | "Schedule Visit"
-    | "Callback"
-    | "Agent Contact";
+  | "General"
+  | "Property Inquiry"
+  | "Schedule Visit"
+  | "Callback"
+  | "Agent Contact";
 }
 
 export interface InquiryOut {

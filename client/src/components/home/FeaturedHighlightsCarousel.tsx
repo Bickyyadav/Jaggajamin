@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import type { LocationOut, PropertyOut } from "@/types/api";
+import type { LocationOut, PriceSnapshotItem, PropertyOut } from "@/types/api";
 import {
   cn,
   formatNprPrice,
@@ -23,15 +23,8 @@ import {
 interface FeaturedHighlightsCarouselProps {
   properties?: PropertyOut[];
   locations?: LocationOut[];
+  priceSnapshot?: PriceSnapshotItem[];
 }
-
-const FALLBACK_SNAPSHOT = [
-  { name: "Central Kathmandu", price: "NPR 14,500 /Sq.Ft.", slug: "" },
-  { name: "Lalitpur", price: "NPR 12,800 /Sq.Ft.", slug: "" },
-  { name: "Budhanilkantha", price: "NPR 11,400 /Sq.Ft.", slug: "" },
-  { name: "Bhaktapur", price: "NPR 9,800 /Sq.Ft.", slug: "" },
-  { name: "Pokhara", price: "NPR 10,500 /Sq.Ft.", slug: "" },
-];
 
 const FILTERS = [
   { key: "all", label: "All" },
@@ -104,6 +97,7 @@ const CALCULATORS: {
 export function FeaturedHighlightsCarousel({
   properties = [],
   locations = [],
+  priceSnapshot,
 }: FeaturedHighlightsCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activityFilter, setActivityFilter] = useState<"all" | "rent" | "buy">("all");
@@ -161,13 +155,13 @@ export function FeaturedHighlightsCarousel({
   const trendingList = properties.slice(0, 4);
 
   const snapshotRows =
-    locations.length > 0
-      ? locations.slice(0, 5).map((loc, idx) => ({
-        name: loc.name,
-        price: FALLBACK_SNAPSHOT[idx % FALLBACK_SNAPSHOT.length].price,
-        slug: loc.slug,
-      }))
-      : FALLBACK_SNAPSHOT;
+    priceSnapshot && priceSnapshot.length > 0
+      ? priceSnapshot.map((item) => ({
+          name: item.name,
+          price: item.price,
+          slug: item.slug || "",
+        }))
+      : [];
 
   return (
     <div className="relative overflow-hidden rounded-[24px] border border-[#E7E6E2] bg-gradient-to-br from-white via-[#FDFCF9] to-[#F6F5F0] p-4 shadow-[0_28px_70px_-42px_rgba(24,24,27,0.35)] sm:rounded-[30px] sm:p-6 lg:p-8">
@@ -490,34 +484,40 @@ export function FeaturedHighlightsCarousel({
                 />
 
                 <div className="mt-3 space-y-1.5">
-                  {snapshotRows.map((row) => (
-                    <Link
-                      key={row.name}
-                      href={
-                        row.slug
-                          ? `/properties?location_slug=${encodeURIComponent(row.slug)}`
-                          : "/properties"
-                      }
-                      className="group flex items-center justify-between gap-3 rounded-2xl border border-[#ECEAE4] bg-white px-3.5 py-2 transition-all duration-200 hover:border-rose-200 hover:bg-[#FFFBFB] hover:shadow-[0_12px_24px_-20px_rgba(24,24,27,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
-                    >
-                      <span className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-rose-500 transition-colors group-hover:bg-rose-100">
-                          <MapPinIcon className="h-3.5 w-3.5" />
+                  {snapshotRows.length === 0 ? (
+                    <div className="rounded-2xl border border-dashed border-[#ECEAE4] bg-white px-4 py-6 text-center text-xs text-[#71717A]">
+                      No price snapshot entries configured yet. Add them from Admin &rarr; Homepage.
+                    </div>
+                  ) : (
+                    snapshotRows.map((row) => (
+                      <Link
+                        key={row.name}
+                        href={
+                          row.slug
+                            ? `/properties?location_slug=${encodeURIComponent(row.slug)}`
+                            : "/properties"
+                        }
+                        className="group flex items-center justify-between gap-3 rounded-2xl border border-[#ECEAE4] bg-white px-3.5 py-2 transition-all duration-200 hover:border-rose-200 hover:bg-[#FFFBFB] hover:shadow-[0_12px_24px_-20px_rgba(24,24,27,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
+                      >
+                        <span className="flex min-w-0 items-center gap-2.5">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-rose-500 transition-colors group-hover:bg-rose-100">
+                            <MapPinIcon className="h-3.5 w-3.5" />
+                          </span>
+                          <span className="truncate text-[13.5px] font-semibold text-[#18181B]">
+                            {row.name}
+                          </span>
                         </span>
-                        <span className="truncate text-[13.5px] font-semibold text-[#18181B]">
-                          {row.name}
+                        <span className="shrink-0 text-right">
+                          <span className="block text-[9.5px] font-semibold tracking-[0.08em] text-[#A1A1AA] uppercase">
+                            Asking Price
+                          </span>
+                          <span className="block text-[12.5px] font-bold text-[#18181B]">
+                            {row.price}
+                          </span>
                         </span>
-                      </span>
-                      <span className="shrink-0 text-right">
-                        <span className="block text-[9.5px] font-semibold tracking-[0.08em] text-[#A1A1AA] uppercase">
-                          Asking Price
-                        </span>
-                        <span className="block text-[12.5px] font-bold text-[#18181B]">
-                          {row.price}
-                        </span>
-                      </span>
-                    </Link>
-                  ))}
+                      </Link>
+                    ))
+                  )}
                 </div>
 
                 <div className="mt-auto pt-3">

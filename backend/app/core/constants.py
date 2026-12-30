@@ -105,6 +105,7 @@ class InquiryStatus(StrEnum):
 
 class HomepageSectionType(StrEnum):
     HERO_BANNER = "hero_banner"
+    FEATURED_CATEGORIES = "featured_categories"
     SEARCH_PROPERTIES = "search_properties"
     FEATURED_PROPERTIES = "featured_properties"
     LATEST_PROPERTIES = "latest_properties"

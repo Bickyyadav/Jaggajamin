@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { CategoryOut, LocationOut, PropertyOut } from "@/types/api";
+import type { CategoryOut, LocationOut, PriceSnapshotItem, PropertyOut } from "@/types/api";
 import { ArrowRightIcon, BuildingIcon } from "@/components/icons/Icons";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { FeaturedHighlightsCarousel } from "@/components/home/FeaturedHighlightsCarousel";
@@ -10,6 +10,7 @@ interface FeaturedCategoriesSectionProps {
   categories: CategoryOut[];
   properties?: PropertyOut[];
   locations?: LocationOut[];
+  priceSnapshot?: PriceSnapshotItem[];
 }
 
 const EDITORIAL_LAYOUT = [
@@ -45,6 +46,7 @@ export function FeaturedCategoriesSection({
   categories,
   properties,
   locations,
+  priceSnapshot,
 }: FeaturedCategoriesSectionProps) {
   if (categories.length === 0) return null;
 
@@ -57,7 +59,11 @@ export function FeaturedCategoriesSection({
   return (
     <section className="bg-[#F7F6F2] pt-8 pb-4 sm:pt-12 sm:pb-6 lg:pt-14 lg:pb-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <FeaturedHighlightsCarousel properties={properties} locations={locations} />
+        <FeaturedHighlightsCarousel
+          properties={properties}
+          locations={locations}
+          priceSnapshot={priceSnapshot}
+        />
       </div>
     </section>
   );
