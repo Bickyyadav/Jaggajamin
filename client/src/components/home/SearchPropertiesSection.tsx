@@ -66,18 +66,18 @@ export function SearchPropertiesSection({
   };
 
   return (
-    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-12">
+    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-8 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[#E7E6E2] bg-gradient-to-br from-white via-[#FDFCF9] to-[#F6F5F0] p-6 shadow-[0_24px_60px_-34px_rgba(24,24,27,0.22)] sm:p-7">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#ECEAE4] pb-5 lg:flex-row lg:items-center">
+        <div className="relative overflow-hidden rounded-2xl border border-[#E7E6E2] bg-gradient-to-br from-white via-[#FDFCF9] to-[#F6F5F0] p-4 shadow-[0_24px_60px_-34px_rgba(24,24,27,0.22)] sm:rounded-3xl sm:p-7">
+          <div className="flex flex-col justify-between gap-3 border-b border-[#ECEAE4] pb-4 sm:gap-4 sm:pb-5 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <h2 className="font-display mt-2 text-xl font-bold tracking-[-0.03em] text-[#18181B] sm:text-2xl">
+              <h2 className="font-display text-[19px] leading-snug font-bold tracking-[-0.03em] text-[#18181B] sm:mt-2 sm:text-2xl">
                 {config?.heading || title || "Browse by Type & Budget"}
               </h2>
             </div>
 
             {/* Quick Budget Chips */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="-mx-1 flex flex-nowrap items-center gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-0 sm:pb-0">
               {PRICE_RANGE_PRESETS.slice(1).map((preset) => {
                 const params = new URLSearchParams();
                 if (preset.min) params.set("min_price", preset.min);
@@ -86,7 +86,7 @@ export function SearchPropertiesSection({
                   <Link
                     key={preset.label}
                     href={`/properties?${params.toString()}`}
-                    className="group inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#3F3F46] shadow-2xs transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
+                    className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#3F3F46] shadow-2xs transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white sm:px-3.5 sm:text-xs"
                   >
                     <span>{preset.label}</span>
                     <ArrowRightIcon className="h-3 w-3 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -98,34 +98,34 @@ export function SearchPropertiesSection({
 
           <form
             onSubmit={handleSubmit}
-            className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:gap-3"
+            className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-12 lg:gap-3"
           >
             {/* Keyword */}
-            <div className="sm:col-span-2 lg:col-span-6">
-              <label className="mb-2 block text-[11px] font-bold tracking-[0.08em] text-[#71717A] uppercase">
+            <div className="col-span-2 lg:col-span-6">
+              <label className="mb-1.5 block text-[10px] font-bold tracking-[0.08em] text-[#71717A] uppercase sm:mb-2 sm:text-[11px]">
                 Keyword / Area
               </label>
               <div className="relative">
-                <SearchIcon className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#71717A]" />
+                <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#71717A] sm:left-4" />
                 <input
                   type="text"
                   value={keyword}
                   onChange={(e) => setKeyword(e.target.value)}
                   placeholder={config?.placeholder || "Search by location, title, or address..."}
-                  className="h-11 w-full rounded-2xl border border-[#E4E2DC] bg-[#F7F6F2]/80 pr-4 pl-11 text-sm text-[#18181B] placeholder:text-[#A1A1AA] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 pr-3 pl-10 text-[13px] text-[#18181B] placeholder:text-[#A1A1AA] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:pr-4 sm:pl-11 sm:text-sm"
                 />
               </div>
             </div>
 
             {showLocation ? (
-              <div className="lg:col-span-3">
-                <label className="mb-2 block text-[11px] font-bold tracking-[0.08em] text-[#71717A] uppercase">
+              <div className="col-span-1 lg:col-span-3">
+                <label className="mb-1.5 block text-[10px] font-bold tracking-[0.08em] text-[#71717A] uppercase sm:mb-2 sm:text-[11px]">
                   Location
                 </label>
                 <select
                   value={locationSlug}
                   onChange={(e) => setLocationSlug(e.target.value)}
-                  className="h-11 w-full rounded-2xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-4 text-sm font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
                 >
                   <option value="">Any Location</option>
                   {locations.map((loc) => (
@@ -138,14 +138,14 @@ export function SearchPropertiesSection({
             ) : null}
 
             {showPropertyType ? (
-              <div className="lg:col-span-3">
-                <label className="mb-2 block text-[11px] font-bold tracking-[0.08em] text-[#71717A] uppercase">
+              <div className="col-span-1 lg:col-span-3">
+                <label className="mb-1.5 block text-[10px] font-bold tracking-[0.08em] text-[#71717A] uppercase sm:mb-2 sm:text-[11px]">
                   Property Type
                 </label>
                 <select
                   value={propertyType}
                   onChange={(e) => setPropertyType(e.target.value)}
-                  className="h-11 w-full rounded-2xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-4 text-sm font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
                 >
                   <option value="">Any Type</option>
                   {PROPERTY_TYPES.map((type) => (
@@ -158,14 +158,14 @@ export function SearchPropertiesSection({
             ) : null}
 
             {showListingType ? (
-              <div className="lg:col-span-3">
-                <label className="mb-2 block text-[11px] font-bold tracking-[0.08em] text-[#71717A] uppercase">
+              <div className="col-span-1 lg:col-span-3">
+                <label className="mb-1.5 block text-[10px] font-bold tracking-[0.08em] text-[#71717A] uppercase sm:mb-2 sm:text-[11px]">
                   Listing Type
                 </label>
                 <select
                   value={listingType}
                   onChange={(e) => setListingType(e.target.value)}
-                  className="h-11 w-full rounded-2xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-4 text-sm font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
                 >
                   <option value="">Buy, Rent or Lease</option>
                   {LISTING_TYPES.map((item) => (
@@ -178,14 +178,14 @@ export function SearchPropertiesSection({
             ) : null}
 
             {showPriceRange ? (
-              <div className="lg:col-span-3">
-                <label className="mb-2 block text-[11px] font-bold tracking-[0.08em] text-[#71717A] uppercase">
+              <div className="col-span-1 lg:col-span-3">
+                <label className="mb-1.5 block text-[10px] font-bold tracking-[0.08em] text-[#71717A] uppercase sm:mb-2 sm:text-[11px]">
                   Budget Range
                 </label>
                 <select
                   value={pricePresetIndex}
                   onChange={(e) => setPricePresetIndex(e.target.value)}
-                  className="h-11 w-full rounded-2xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-4 text-sm font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
                 >
                   {PRICE_RANGE_PRESETS.map((preset, idx) => (
                     <option key={preset.label} value={String(idx)}>
@@ -196,14 +196,14 @@ export function SearchPropertiesSection({
               </div>
             ) : null}
 
-            <div className="lg:col-span-3">
-              <label className="mb-2 block text-[11px] font-bold tracking-[0.08em] text-[#71717A] uppercase">
+            <div className="col-span-2 sm:col-span-1 lg:col-span-3">
+              <label className="mb-1.5 block text-[10px] font-bold tracking-[0.08em] text-[#71717A] uppercase sm:mb-2 sm:text-[11px]">
                 Bedrooms
               </label>
               <select
                 value={bedrooms}
                 onChange={(e) => setBedrooms(e.target.value)}
-                className="h-11 w-full rounded-2xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-4 text-sm font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none"
+                className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
               >
                 <option value="">Any Bedrooms</option>
                 <option value="1">1+ Bedroom</option>
@@ -214,19 +214,19 @@ export function SearchPropertiesSection({
               </select>
             </div>
 
-            <div className="flex items-end gap-2.5 sm:col-span-2 lg:col-span-3">
+            <div className="col-span-2 mt-1 flex items-end gap-2.5 sm:col-span-2 sm:mt-0 lg:col-span-3">
               {hasActiveFilters ? (
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="flex h-11 shrink-0 items-center justify-center rounded-2xl border border-[#E4E2DC] bg-white px-4 text-xs font-semibold text-[#52525B] transition-colors hover:border-[#18181B]/30 hover:text-[#18181B]"
+                  className="flex h-11 shrink-0 items-center justify-center rounded-xl border border-[#E4E2DC] bg-white px-4 text-xs font-semibold text-[#52525B] transition-colors hover:border-[#18181B]/30 hover:text-[#18181B] sm:rounded-2xl"
                 >
                   Reset
                 </button>
               ) : null}
               <button
                 type="submit"
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1D352B] to-[#14271F] px-6 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(29,53,43,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_28px_-10px_rgba(29,53,43,0.65)] focus-visible:ring-2 focus-visible:ring-[#047857]/40 focus-visible:outline-none"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1D352B] to-[#14271F] px-5 text-[13px] font-bold text-white shadow-[0_12px_24px_-10px_rgba(29,53,43,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_28px_-10px_rgba(29,53,43,0.65)] focus-visible:ring-2 focus-visible:ring-[#047857]/40 focus-visible:outline-none sm:rounded-2xl sm:px-6 sm:text-sm"
               >
                 <SearchIcon className="h-4 w-4" />
                 <span>Search Properties</span>

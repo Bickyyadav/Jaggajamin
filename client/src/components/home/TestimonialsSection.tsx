@@ -19,26 +19,26 @@ export function TestimonialsSection({
     "Hear from families, homeowners, and investors who found their ideal property with us.";
 
   return (
-    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-16 sm:py-20 lg:py-24">
+    <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-10 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Minimalist Centered Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display mt-2.5 text-[30px] leading-[1.12] font-semibold tracking-[-0.03em] text-[#18181B] sm:text-[36px] lg:text-[42px]">
+          <h2 className="font-display text-[24px] leading-[1.15] font-semibold tracking-[-0.03em] text-[#18181B] sm:mt-2.5 sm:text-[36px] sm:leading-[1.12] lg:text-[42px]">
             {title}
           </h2>
         </div>
 
         {/* Minimalist Editorial Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-10">
+        <div className="no-scrollbar -mx-4 mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 pb-2 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-1 sm:gap-8 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-10">
           {items.map((item, idx) => (
             <article
               key={`${item.name}-${idx}`}
-              className="group relative flex flex-col justify-between border-t border-[#DEDCD6] pt-6 transition-colors duration-300"
+              className="group relative flex w-[84%] min-w-[265px] max-w-[330px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-[#E7E6E2] bg-white p-5 shadow-[0_14px_32px_-20px_rgba(24,24,27,0.2)] transition-colors duration-300 sm:w-auto sm:min-w-0 sm:max-w-none sm:rounded-none sm:border-0 sm:border-t sm:border-[#DEDCD6] sm:bg-transparent sm:p-0 sm:pt-6 sm:shadow-none"
             >
               {/* Animated top accent line */}
               <span
                 aria-hidden="true"
-                className="absolute -top-px left-0 h-[1.5px] w-10 bg-[#1D352B] transition-all duration-500 ease-out group-hover:w-full"
+                className="absolute -top-px left-0 hidden h-[1.5px] w-10 bg-[#1D352B] transition-all duration-500 ease-out group-hover:w-full sm:block"
               />
 
               <div>
@@ -60,12 +60,12 @@ export function TestimonialsSection({
                   </span>
                 </div>
 
-                <blockquote className="mt-4 text-[14.5px] leading-[1.7] text-[#27272A]">
+                <blockquote className="mt-3 text-[13.5px] leading-[1.65] text-[#27272A] sm:mt-4 sm:text-[14.5px] sm:leading-[1.7]">
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>
               </div>
 
-              <div className="mt-7 flex items-center gap-3">
+              <div className="mt-5 flex items-center gap-3 sm:mt-7">
                 <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#E7E5DF] ring-1 ring-[#18181B]/10">
                   <SafeImage
                     src={item.avatar}

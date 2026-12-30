@@ -131,121 +131,121 @@ export function HeroBannerSection({
       {/* Bottom Floating Search Console */}
       <div className="relative z-10 mx-auto mt-10 w-full max-w-7xl px-4 sm:mt-24 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1080px] rounded-2xl border border-[#E7E6E2] bg-white/95 p-4 shadow-[0_18px_40px_-12px_rgba(24,24,27,0.28)] backdrop-blur-md sm:rounded-[6px] sm:px-6 sm:py-4.5 sm:shadow-[0_14px_36px_-10px_rgba(24,24,27,0.18)] sm:backdrop-blur-sm">
-            <form
-              onSubmit={handleSearchSubmit}
-              className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-12 lg:items-end lg:gap-3"
-            >
-              {/* Location */}
-              <div className="col-span-1 lg:col-span-3">
-                <label
-                  htmlFor="hero-location"
-                  className="mb-1 block text-[11px] font-medium text-[#71717A] sm:mb-1.5"
-                >
-                  Location
-                </label>
-                <select
-                  id="hero-location"
-                  value={locationSlug}
-                  onChange={(e) => setLocationSlug(e.target.value)}
-                  className="h-10 w-full truncate rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[12.5px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-3 sm:text-xs"
-                >
-                  <option value="">Kathmandu (All)</option>
-                  {locations.map((loc) => (
-                    <option key={loc.id} value={loc.slug}>
-                      {loc.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+          <form
+            onSubmit={handleSearchSubmit}
+            className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-12 lg:items-end lg:gap-3"
+          >
+            {/* Location */}
+            <div className="col-span-1 lg:col-span-3">
+              <label
+                htmlFor="hero-location"
+                className="mb-1 block text-[11px] font-medium text-[#71717A] sm:mb-1.5"
+              >
+                Location
+              </label>
+              <select
+                id="hero-location"
+                value={locationSlug}
+                onChange={(e) => setLocationSlug(e.target.value)}
+                className="h-10 w-full truncate rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[12.5px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-3 sm:text-xs"
+              >
+                <option value="">Kathmandu (All)</option>
+                {locations.map((loc) => (
+                  <option key={loc.id} value={loc.slug}>
+                    {loc.name}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-              {/* Property Type */}
-              <div className="col-span-1 lg:col-span-3">
-                <label
-                  htmlFor="hero-property-type"
-                  className="mb-1 block text-[11px] font-medium text-[#71717A] sm:mb-1.5"
-                >
-                  Property type
-                </label>
-                <select
-                  id="hero-property-type"
-                  value={propertyType}
-                  onChange={(e) => setPropertyType(e.target.value)}
-                  className="h-10 w-full truncate rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[12.5px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-3 sm:text-xs"
-                >
-                  <option value="">All Properties</option>
-                  {PROPERTY_TYPES.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            {/* Property Type */}
+            <div className="col-span-1 lg:col-span-3">
+              <label
+                htmlFor="hero-property-type"
+                className="mb-1 block text-[11px] font-medium text-[#71717A] sm:mb-1.5"
+              >
+                Property type
+              </label>
+              <select
+                id="hero-property-type"
+                value={propertyType}
+                onChange={(e) => setPropertyType(e.target.value)}
+                className="h-10 w-full truncate rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[12.5px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-3 sm:text-xs"
+              >
+                <option value="">All Properties</option>
+                {PROPERTY_TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-              {/* Purpose */}
-              <div className="col-span-1 lg:col-span-2">
-                <label
-                  htmlFor="hero-purpose"
-                  className="mb-1 block text-[11px] font-bold text-[#71717A] sm:mb-1.5"
-                >
-                  Purpose
-                </label>
-                <select
-                  id="hero-purpose"
-                  value={listingType}
-                  onChange={(e) => setListingType(e.target.value)}
-                  className="h-10 w-full truncate rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[12.5px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-3 sm:text-xs"
-                >
-                  {LISTING_TYPES.map((item) => (
-                    <option key={item.value} value={item.value}>
-                      {item.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            {/* Purpose */}
+            <div className="col-span-1 lg:col-span-2">
+              <label
+                htmlFor="hero-purpose"
+                className="mb-1 block text-[11px] font-bold text-[#71717A] sm:mb-1.5"
+              >
+                Purpose
+              </label>
+              <select
+                id="hero-purpose"
+                value={listingType}
+                onChange={(e) => setListingType(e.target.value)}
+                className="h-10 w-full truncate rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[12.5px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-3 sm:text-xs"
+              >
+                {LISTING_TYPES.map((item) => (
+                  <option key={item.value} value={item.value}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-              {/* Budget (NPR) */}
-              <div className="col-span-1 lg:col-span-2">
-                <span className="mb-1 block text-[11px] font-bold text-[#71717A] sm:mb-1.5">
-                  Budget (NPR)
-                </span>
-                <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
-                  <input
-                    id="hero-min-price"
-                    type="number"
-                    min="0"
-                    inputMode="numeric"
-                    value={minPrice}
-                    onChange={(e) => setMinPrice(e.target.value)}
-                    placeholder="Min"
-                    aria-label="Minimum budget in NPR"
-                    className="h-10 w-full min-w-0 rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2 text-[12.5px] font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-2.5 sm:text-xs"
-                  />
-                  <input
-                    id="hero-max-price"
-                    type="number"
-                    min="0"
-                    inputMode="numeric"
-                    value={maxPrice}
-                    onChange={(e) => setMaxPrice(e.target.value)}
-                    placeholder="Max"
-                    aria-label="Maximum budget in NPR"
-                    className="h-10 w-full min-w-0 rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2 text-[12.5px] font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-2.5 sm:text-xs"
-                  />
-                </div>
+            {/* Budget (NPR) */}
+            <div className="col-span-1 lg:col-span-2">
+              <span className="mb-1 block text-[11px] font-bold text-[#71717A] sm:mb-1.5">
+                Budget (NPR)
+              </span>
+              <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+                <input
+                  id="hero-min-price"
+                  type="number"
+                  min="0"
+                  inputMode="numeric"
+                  value={minPrice}
+                  onChange={(e) => setMinPrice(e.target.value)}
+                  placeholder="Min"
+                  aria-label="Minimum budget in NPR"
+                  className="h-10 w-full min-w-0 rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2 text-[12.5px] font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-2.5 sm:text-xs"
+                />
+                <input
+                  id="hero-max-price"
+                  type="number"
+                  min="0"
+                  inputMode="numeric"
+                  value={maxPrice}
+                  onChange={(e) => setMaxPrice(e.target.value)}
+                  placeholder="Max"
+                  aria-label="Maximum budget in NPR"
+                  className="h-10 w-full min-w-0 rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2 text-[12.5px] font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-2.5 sm:text-xs"
+                />
               </div>
+            </div>
 
-              {/* Search Button */}
-              <div className="col-span-2 lg:col-span-2">
-                <button
-                  type="submit"
-                  className="flex h-11 w-full items-center justify-center rounded-xl bg-[#1D352B] px-5 text-[13px] font-semibold tracking-wide text-white shadow-sm transition-colors hover:bg-[#152820] sm:h-10 sm:rounded-[4px] sm:text-xs sm:font-medium sm:tracking-normal sm:shadow-none"
-                >
-                  Search
-                </button>
-              </div>
-            </form>
-          </div>
+        {/* Search Button */}
+        <div className="col-span-2 lg:col-span-2">
+          <button
+            type="submit"
+            className="flex h-11 w-full items-center justify-center rounded-xl bg-[#1D352B] px-5 text-[13px] font-semibold tracking-wide text-white shadow-sm transition-colors hover:bg-[#152820] sm:h-10 sm:rounded-[4px] sm:text-xs sm:font-medium sm:tracking-normal sm:shadow-none"
+          >
+            Search
+          </button>
         </div>
-    </section>
+      </form>
+    </div>
+      </div >
+    </section >
   );
 }

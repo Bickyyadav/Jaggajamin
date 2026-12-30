@@ -184,9 +184,15 @@ export function HeaderClient({
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen ? (
-        <div className="border-t border-[#E7E6E2] bg-white lg:hidden">
-          <div className="mx-auto max-w-7xl space-y-2 px-4 py-4 sm:px-6">
-            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+        <>
+          <div
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+            className="fixed inset-0 top-[66px] z-30 bg-black/30 backdrop-blur-[1px] sm:top-[74px] lg:hidden"
+          />
+          <div className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-4.5rem)] overflow-y-auto rounded-b-3xl border-t border-[#E7E6E2] bg-[#FDFCF9]/98 shadow-[0_24px_50px_-14px_rgba(24,24,27,0.28)] backdrop-blur-xl lg:hidden">
+          <div className="mx-auto max-w-7xl space-y-3.5 px-4 py-4.5 sm:px-6">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {mobileLinks.map((item) => {
                 const active = isActiveLink(item.url);
                 return (
@@ -197,10 +203,10 @@ export function HeaderClient({
                     rel={item.openInNewTab ? "noopener noreferrer" : undefined}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "rounded-full px-3.5 py-2 text-center text-xs transition-colors",
+                      "rounded-xl border px-3.5 py-2.5 text-center text-[13px] transition-all",
                       active
-                        ? "bg-[#F7F6F2] font-semibold text-[#1D352B] ring-1 ring-[#E7E6E2]"
-                        : "font-medium text-[#52525B] hover:bg-[#F7F6F2]/75 hover:text-[#18181B]"
+                        ? "border-[#1D352B]/25 bg-[#1D352B]/8 font-semibold text-[#1D352B]"
+                        : "border-[#ECEAE4] bg-white font-medium text-[#3F3F46] shadow-2xs hover:border-[#1D352B]/30 hover:bg-[#F7F6F2] hover:text-[#18181B]"
                     )}
                   >
                     {item.label}
@@ -209,57 +215,68 @@ export function HeaderClient({
               })}
             </div>
 
-            <div className="mt-3 space-y-2 border-t border-[#E7E6E2] pt-3">
+            <div className="space-y-2.5 border-t border-[#E7E6E2] pt-3.5">
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="flex h-10 items-center justify-center rounded-full bg-[#1D352B] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#152820]"
+                className="flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1D352B] to-[#14271F] px-4 text-[13px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(29,53,43,0.6)] transition-all hover:opacity-95"
               >
-                List Your Property
+                <span>List Your Property</span>
+                <ArrowRightIcon className="h-3.5 w-3.5" />
               </Link>
 
               {user ? (
                 <div className="space-y-2">
-                  {isAdmin ? (
-                    <Link
-                      href="/admin"
-                      onClick={() => setMobileOpen(false)}
-                      className="flex h-10 items-center justify-center rounded-[4px] bg-[#1D352B] px-4 text-xs font-medium text-white hover:bg-[#152820]"
-                    >
-                      Open Admin Panel
-                    </Link>
-                  ) : null}
                   <Link
                     href="/account"
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between rounded-[4px] bg-[#F7F6F2] px-4 py-2.5 text-sm font-medium text-[#18181B]"
+                    className="flex items-center justify-between rounded-xl border border-[#E7E6E2] bg-[#F7F6F2] px-3.5 py-2.5 transition-colors hover:border-[#1D352B]/30"
                   >
-                    <span>My Account ({user.full_name})</span>
-                    <span className="text-xs text-[#52525B]">
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1D352B] text-xs font-bold text-white">
+                        {userInitial}
+                      </span>
+                      <span className="truncate text-[13px] font-semibold text-[#18181B]">
+                        {user.full_name}
+                      </span>
+                    </span>
+                    <span className="shrink-0 rounded-full border border-[#E4E4E7] bg-white px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#52525B]">
                       {favoriteIds.size} Saved
                     </span>
                   </Link>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="w-full rounded-[4px] border border-rose-200 bg-rose-50/60 px-4 py-2 text-center text-xs font-medium text-rose-700 hover:bg-rose-100"
-                  >
-                    Logout
-                  </button>
+
+                  <div className={cn("grid gap-2", isAdmin ? "grid-cols-2" : "grid-cols-1")}>
+                    {isAdmin ? (
+                      <Link
+                        href="/admin"
+                        onClick={() => setMobileOpen(false)}
+                        className="flex h-10 items-center justify-center rounded-xl border border-[#1D352B]/20 bg-[#1D352B]/8 px-3 text-xs font-semibold text-[#1D352B] transition-colors hover:bg-[#1D352B] hover:text-white"
+                      >
+                        Admin Panel
+                      </Link>
+                    ) : null}
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="flex h-10 w-full items-center justify-center rounded-xl border border-rose-200 bg-rose-50/70 px-3 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100"
+                    >
+                      Logout
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-2">
                   <Link
                     href="/login"
                     onClick={() => setMobileOpen(false)}
-                    className="flex h-10 items-center justify-center rounded-[4px] border border-[#E4E4E7] bg-white px-4 text-xs font-medium text-[#18181B] hover:bg-neutral-50"
+                    className="flex h-10.5 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white px-4 text-xs font-semibold text-[#18181B] transition-colors hover:bg-[#F7F6F2]"
                   >
                     Sign In
                   </Link>
                   <Link
                     href="/register"
                     onClick={() => setMobileOpen(false)}
-                    className="flex h-10 items-center justify-center rounded-[4px] bg-[#1D352B] px-4 text-xs font-medium text-white hover:bg-[#152820]"
+                    className="flex h-10.5 items-center justify-center rounded-xl bg-[#1D352B] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#152820]"
                   >
                     Create Account
                   </Link>
@@ -268,6 +285,7 @@ export function HeaderClient({
             </div>
           </div>
         </div>
+        </>
       ) : null}
     </header>
   );

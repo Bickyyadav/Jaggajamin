@@ -24,11 +24,7 @@ export function PromotionalSection({ title, config }: PromotionalSectionProps) {
           <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-emerald-500/15 blur-3xl" />
           <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className={config.image_url ? "lg:col-span-7" : "lg:col-span-9"}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-500/15 px-3.5 py-1 text-[11px] font-bold tracking-[0.14em] text-emerald-300 uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span>Featured Highlight</span>
-              </span>
-              <h2 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
+              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
                 {heading}
               </h2>
               {config.description ? (

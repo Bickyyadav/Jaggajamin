@@ -190,8 +190,8 @@ export function PropertiesExplorer({
           {/* Results Column */}
           <div className="lg:col-span-9">
             {/* Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 shadow-xs sm:px-5">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-col gap-2.5 rounded-2xl border border-slate-200 bg-white p-3 shadow-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-2.5">
+              <div className="flex items-center justify-between gap-2 sm:justify-start sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen(true)}
@@ -206,7 +206,7 @@ export function PropertiesExplorer({
                   ) : null}
                 </button>
 
-                <p className="text-sm font-medium text-slate-600">
+                <p className="text-xs font-medium text-slate-600 sm:text-sm">
                   Showing{" "}
                   <span className="font-bold text-slate-900">{initialData.items.length}</span>{" "}
                   of{" "}
@@ -215,7 +215,7 @@ export function PropertiesExplorer({
                 </p>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex w-full items-center gap-2.5 sm:w-auto">
                 {/* Sort Dropdown */}
                 <label htmlFor="sort-properties" className="sr-only">
                   Sort properties
@@ -226,7 +226,7 @@ export function PropertiesExplorer({
                   onChange={(e) =>
                     handleFilterChange({ sort_by: e.target.value as PropertySortBy })
                   }
-                  className="h-9.5 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-sm"
+                  className="h-9.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none sm:w-auto sm:text-sm"
                 >
                   {SORT_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -357,41 +357,68 @@ export function PropertiesExplorer({
         </div>
       </div>
 
-      {/* Responsive Mobile Filter Drawer */}
+      {/* Responsive Mobile Filter Popup */}
       {mobileFiltersOpen ? (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-slate-950/55 backdrop-blur-xs"
             onClick={() => setMobileFiltersOpen(false)}
           />
-          <div className="relative ml-auto flex h-full w-full max-w-sm flex-col overflow-y-auto bg-white p-6 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between">
-              <span className="text-sm font-bold text-slate-900">Refine Search</span>
+          <div className="relative z-10 flex max-h-[85dvh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-[#FDFCF9] shadow-2xl ring-1 ring-black/10">
+            <div className="flex shrink-0 items-center justify-between border-b border-[#E7E6E2] bg-white px-4 py-3.5">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#1D352B]/10 text-[#1D352B]">
+                  <SlidersIcon className="h-4 w-4" />
+                </span>
+                <span className="font-display text-base font-bold tracking-[-0.02em] text-[#18181B]">
+                  Refine Search
+                </span>
+                {activeFilterChips.length > 0 ? (
+                  <span className="rounded-full bg-[#1D352B] px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                    {activeFilterChips.length}
+                  </span>
+                ) : null}
+              </div>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
                 aria-label="Close filters"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-700"
+                className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#52525B] transition-colors hover:border-[#1D352B] hover:text-[#18181B]"
               >
-                <CloseIcon className="h-5 w-5" />
+                <CloseIcon className="h-4 w-4" />
               </button>
             </div>
-            <PropertyFilterSidebar
-              filters={initialFilters}
-              categories={categories}
-              locations={locations}
-              onChangeFilter={(patch) => {
-                handleFilterChange(patch);
-              }}
-              onResetFilters={handleResetFilters}
-            />
-            <button
-              type="button"
-              onClick={() => setMobileFiltersOpen(false)}
-              className="mt-6 w-full rounded-xl bg-slate-900 py-3 text-sm font-bold text-white"
-            >
-              Show Results ({initialData.meta.total})
-            </button>
+
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3.5">
+              <PropertyFilterSidebar
+                filters={initialFilters}
+                categories={categories}
+                locations={locations}
+                onChangeFilter={(patch) => {
+                  handleFilterChange(patch);
+                }}
+                onResetFilters={handleResetFilters}
+              />
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2.5 border-t border-[#E7E6E2] bg-white px-4 py-3">
+              {activeFilterChips.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="flex h-11 shrink-0 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white px-4 text-xs font-semibold text-[#52525B] transition-colors hover:bg-[#F7F6F2] hover:text-[#18181B]"
+                >
+                  Reset
+                </button>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen(false)}
+                className="flex h-11 w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#1D352B] to-[#14271F] px-5 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(29,53,43,0.55)] transition-all hover:opacity-95"
+              >
+                Show Results ({initialData.meta.total})
+              </button>
+            </div>
           </div>
         </div>
       ) : null}

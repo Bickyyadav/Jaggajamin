@@ -221,17 +221,17 @@ export function RealEstateOptionsShowcase({
   });
 
   return (
-    <div className="rounded-[24px] border border-[#E7E6E2] bg-white p-4 shadow-[0_28px_70px_-42px_rgba(24,24,27,0.35)] sm:rounded-[30px] sm:p-6 lg:p-8">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-7 sm:gap-4">
+    <div className="rounded-[22px] border border-[#E7E6E2] bg-white p-3.5 shadow-[0_28px_70px_-42px_rgba(24,24,27,0.35)] sm:rounded-[30px] sm:p-6 lg:p-8">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-2.5 sm:mb-7 sm:gap-4">
         <div className="min-w-0">
-          <h3 className="font-display text-[24px] leading-[1.15] font-bold tracking-[-0.03em] text-[#18181B] sm:text-[30px] lg:text-[36px]">
+          <h3 className="font-display text-[21px] leading-[1.18] font-bold tracking-[-0.03em] text-[#18181B] sm:text-[30px] sm:leading-[1.15] lg:text-[36px]">
             Discover More Real Estate Options in Nepal
           </h3>
         </div>
 
         <Link
           href="/properties"
-          className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4.5 py-2.5 text-[13px] font-medium text-[#18181B] shadow-2xs transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+          className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-2 text-[12px] font-medium text-[#18181B] shadow-2xs transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 sm:px-4.5 sm:py-2.5 sm:text-[13px]"
         >
           <span>Browse all properties</span>
           <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -240,7 +240,7 @@ export function RealEstateOptionsShowcase({
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch lg:gap-5">
         {/* Left Accordion Panel */}
-        <div className="flex flex-col gap-2.5 rounded-[20px] border border-[#ECEAE4] bg-[#F8F7F3] p-3 lg:col-span-4">
+        <div className="flex flex-col gap-1.5 rounded-2xl border border-[#ECEAE4] bg-[#F8F7F3] p-2 sm:gap-2.5 sm:rounded-[20px] sm:p-3 lg:col-span-4">
           {OPTIONS.map((option, index) => {
             const isOpen = option.id === activeId;
             return (
@@ -258,7 +258,7 @@ export function RealEstateOptionsShowcase({
                   onClick={() => setActiveId(option.id)}
                   aria-expanded={isOpen}
                   aria-controls={`option-panel-${option.id}`}
-                  className="flex w-full items-center justify-between gap-3 rounded-[14px] px-4 py-3.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+                  className="flex w-full items-center justify-between gap-3 rounded-[14px] px-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 sm:px-4 sm:py-3.5"
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     <span
@@ -307,13 +307,13 @@ export function RealEstateOptionsShowcase({
                 </button>
 
                 {isOpen ? (
-                  <div id={`option-panel-${option.id}`} className="px-4 pb-4">
-                    <p className="text-[13.5px] leading-relaxed text-[#52525B]">
+                  <div id={`option-panel-${option.id}`} className="px-3 pb-3 sm:px-4 sm:pb-4">
+                    <p className="text-[12.5px] leading-relaxed text-[#52525B] sm:text-[13.5px]">
                       {option.description}
                     </p>
                     <Link
                       href={option.viewAllHref}
-                      className="group/cta mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#1D352B] px-4.5 py-2 text-[12.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#152820] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+                      className="group/cta mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#1D352B] px-4 py-1.5 text-[12px] font-semibold text-white transition-colors duration-200 hover:bg-[#152820] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 sm:mt-3.5 sm:px-4.5 sm:py-2 sm:text-[12.5px]"
                     >
                       <span>View All</span>
                       <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
@@ -324,7 +324,7 @@ export function RealEstateOptionsShowcase({
             );
           })}
 
-          <div className="mt-auto flex items-center gap-2 px-2 pt-2 text-xs font-medium text-[#71717A]">
+          <div className="mt-auto flex items-center gap-2 px-2 pt-1.5 text-[11px] font-medium text-[#71717A] sm:pt-2 sm:text-xs">
             <ShieldCheckIcon className="h-4 w-4 shrink-0 text-[#047857]" />
             <span>Verified listings across Nepal</span>
           </div>
@@ -335,14 +335,14 @@ export function RealEstateOptionsShowcase({
           <div
             ref={scrollRef}
             onScroll={updateScrollState}
-            className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-smooth px-4 pb-2 sm:mx-0 sm:gap-4 sm:px-0"
+            className="no-scrollbar -mx-3.5 flex snap-x snap-mandatory gap-2.5 overflow-x-auto scroll-smooth px-3.5 pb-2 sm:mx-0 sm:gap-4 sm:px-0"
           >
             {showcaseCards.map((card) => (
               <Link
                 key={`${activeOption.id}-${card.label}`}
                 data-option-card
                 href={card.href}
-                className="group relative h-[330px] w-[260px] shrink-0 snap-start overflow-hidden rounded-[18px] bg-[#1D352B] ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-[0_26px_50px_-26px_rgba(24,24,27,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/50 sm:h-[380px] sm:w-[300px] lg:h-[400px] xl:w-[318px]"
+                className="group relative h-[250px] w-[78%] min-w-[225px] max-w-[280px] shrink-0 snap-start overflow-hidden rounded-2xl bg-[#1D352B] ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-[0_26px_50px_-26px_rgba(24,24,27,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/50 sm:h-[380px] sm:w-[300px] sm:min-w-0 sm:max-w-none sm:rounded-[18px] lg:h-[400px] xl:w-[318px]"
               >
                 {card.img ? (
                   <SafeImage
@@ -358,24 +358,24 @@ export function RealEstateOptionsShowcase({
 
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1712]/90 via-[#0B1712]/35 to-transparent" />
 
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
                   <div className="min-w-0">
-                    <p className="flex items-center gap-1.5 font-mono text-[10.5px] font-medium tracking-[0.12em] text-white/80 uppercase">
+                    <p className="flex items-center gap-1.5 font-mono text-[10px] font-medium tracking-[0.12em] text-white/80 uppercase sm:text-[10.5px]">
                       <span
                         className="h-1.5 w-1.5 rounded-full bg-emerald-300"
                         aria-hidden="true"
                       />
                       {card.stat}
                     </p>
-                    <h4 className="font-display mt-1.5 text-[21px] leading-tight font-semibold tracking-[-0.02em] text-white sm:text-[23px]">
+                    <h4 className="font-display mt-1 text-[19px] leading-tight font-semibold tracking-[-0.02em] text-white sm:mt-1.5 sm:text-[23px]">
                       {card.label}
                     </h4>
-                    <p className="mt-1.5 text-[13px] leading-snug text-white/80">
+                    <p className="mt-1 text-[12px] leading-snug text-white/80 sm:mt-1.5 sm:text-[13px]">
                       {card.sublabel}
                     </p>
                   </div>
-                  <span className="mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-md transition-all duration-300 group-hover:bg-white group-hover:text-[#1D352B]">
-                    <ArrowRightIcon className="h-4 w-4" />
+                  <span className="mb-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-md transition-all duration-300 group-hover:bg-white group-hover:text-[#1D352B] sm:h-9 sm:w-9">
+                    <ArrowRightIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </span>
                 </div>
               </Link>

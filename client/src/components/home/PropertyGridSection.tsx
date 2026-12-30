@@ -26,7 +26,7 @@ export function PropertyGridSection({
   const viewAllLink = config?.view_all_link || defaultViewAllHref;
 
   return (
-    <section className={`py-10 sm:py-20 ${backgroundClassName}`}>
+    <section className={`py-8 sm:py-20 ${backgroundClassName}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={eyebrow}
@@ -37,7 +37,7 @@ export function PropertyGridSection({
         />
 
         {items.length > 0 ? (
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="no-scrollbar -mx-4 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 pb-2 [&>article]:w-[82%] [&>article]:min-w-[260px] [&>article]:max-w-[320px] [&>article]:shrink-0 [&>article]:snap-start sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 sm:[&>article]:w-auto sm:[&>article]:min-w-0 sm:[&>article]:max-w-none lg:grid-cols-3 xl:grid-cols-4">
             {items.map((property) => (
               <PropertyCard key={property.id} property={property} />
             ))}
