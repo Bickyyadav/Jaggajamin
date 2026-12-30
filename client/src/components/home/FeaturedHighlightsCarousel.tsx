@@ -24,6 +24,8 @@ interface FeaturedHighlightsCarouselProps {
   properties?: PropertyOut[];
   locations?: LocationOut[];
   priceSnapshot?: PriceSnapshotItem[];
+  recommendedPropertyIds?: string[];
+  trendingPropertyIds?: string[];
 }
 
 const FILTERS = [
@@ -98,6 +100,8 @@ export function FeaturedHighlightsCarousel({
   properties = [],
   locations = [],
   priceSnapshot,
+  recommendedPropertyIds,
+  trendingPropertyIds,
 }: FeaturedHighlightsCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activityFilter, setActivityFilter] = useState<"all" | "rent" | "buy">("all");
@@ -141,7 +145,16 @@ export function FeaturedHighlightsCarousel({
     setLikedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const matchingRecommendations = properties.filter((p) => {
+  const propertyById = new Map(properties.map((p) => [p.id, p]));
+
+  const configuredRecommendations =
+    recommendedPropertyIds && recommendedPropertyIds.length > 0
+      ? recommendedPropertyIds
+          .map((id) => propertyById.get(id))
+          .filter((p): p is PropertyOut => Boolean(p))
+      : properties;
+
+  const matchingRecommendations = configuredRecommendations.filter((p) => {
     if (activityFilter === "rent") {
       return p.listing_type.toLowerCase().includes("rent");
     }
@@ -152,7 +165,15 @@ export function FeaturedHighlightsCarousel({
   });
 
   const recommendationList = matchingRecommendations.slice(0, 3);
-  const trendingList = properties.slice(0, 4);
+  const trendingList =
+    trendingPropertyIds && trendingPropertyIds.length > 0
+      ? trendingPropertyIds
+          .map((id) => propertyById.get(id))
+          .filter((p): p is PropertyOut => Boolean(p))
+          .slice(0, 4)
+      : properties.length > 4
+        ? properties.slice(3, 7)
+        : properties.slice(0, 4);
 
   const snapshotRows =
     priceSnapshot && priceSnapshot.length > 0

@@ -11,6 +11,8 @@ interface FeaturedCategoriesSectionProps {
   properties?: PropertyOut[];
   locations?: LocationOut[];
   priceSnapshot?: PriceSnapshotItem[];
+  recommendedPropertyIds?: string[];
+  trendingPropertyIds?: string[];
 }
 
 const EDITORIAL_LAYOUT = [
@@ -47,6 +49,8 @@ export function FeaturedCategoriesSection({
   properties,
   locations,
   priceSnapshot,
+  recommendedPropertyIds,
+  trendingPropertyIds,
 }: FeaturedCategoriesSectionProps) {
   if (categories.length === 0) return null;
 
@@ -63,6 +67,8 @@ export function FeaturedCategoriesSection({
           properties={properties}
           locations={locations}
           priceSnapshot={priceSnapshot}
+          recommendedPropertyIds={recommendedPropertyIds}
+          trendingPropertyIds={trendingPropertyIds}
         />
       </div>
     </section>

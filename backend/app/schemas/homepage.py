@@ -67,6 +67,8 @@ class PriceSnapshotItem(BaseModel):
 class FeaturedCategoriesContent(BaseModel):
     subtitle: str | None = None
     price_snapshot: list[PriceSnapshotItem] = Field(default_factory=list)
+    recommended_property_ids: list[str] = Field(default_factory=list)
+    trending_property_ids: list[str] = Field(default_factory=list)
 
 
 class TestimonialsContent(BaseModel):

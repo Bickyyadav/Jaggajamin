@@ -288,6 +288,8 @@ export interface PriceSnapshotItem {
 export interface FeaturedCategoriesContent {
   subtitle?: string | null;
   price_snapshot?: PriceSnapshotItem[];
+  recommended_property_ids?: string[];
+  trending_property_ids?: string[];
 }
 
 export interface TestimonialItem {

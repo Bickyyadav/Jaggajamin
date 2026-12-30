@@ -57,6 +57,12 @@ export function DynamicHomepageRenderer({
       ? data.featured_properties
       : data.latest_properties;
 
+  const highlightsPool = Array.from(
+    new Map(
+      [...data.featured_properties, ...data.latest_properties].map((p) => [p.id, p])
+    ).values()
+  );
+
   if (enabledSections.length === 0) {
     return (
       <>
@@ -163,9 +169,11 @@ export function DynamicHomepageRenderer({
                 title={section.title}
                 subtitle={catContent.subtitle}
                 categories={data.categories}
-                properties={handpickedPool}
+                properties={highlightsPool}
                 locations={searchLocations}
                 priceSnapshot={catContent.price_snapshot}
+                recommendedPropertyIds={catContent.recommended_property_ids}
+                trendingPropertyIds={catContent.trending_property_ids}
               />
             );
           }

@@ -867,6 +867,12 @@ async def seed_demo() -> None:
             db.add(footer_menu)
 
         # Homepage Sections
+        seeded_prop_ids = [
+            str(pid)
+            for pid in (
+                await db.execute(select(Property.id).order_by(Property.created_at.asc()))
+            ).scalars().all()
+        ]
         section_specs = [
             {
                 "section_key": "hero",
@@ -908,6 +914,8 @@ async def seed_demo() -> None:
                             "slug": "lalitpur",
                         },
                     ],
+                    "recommended_property_ids": seeded_prop_ids[:3],
+                    "trending_property_ids": seeded_prop_ids[3:7] or seeded_prop_ids[-4:],
                 },
                 "sort_order": 2,
             },

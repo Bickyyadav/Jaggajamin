@@ -66,6 +66,8 @@ function defaultContentForType(type: BackendSectionType): Record<string, unknown
           { name: "Pokhara", price: "NPR 9,800 /Sq.Ft.", slug: "pokhara" },
           { name: "Lalitpur", price: "NPR 10,500 /Sq.Ft.", slug: "lalitpur" },
         ],
+        recommended_property_ids: [],
+        trending_property_ids: [],
       };
     case "search_properties":
       return {
@@ -111,6 +113,15 @@ function defaultContentForType(type: BackendSectionType): Record<string, unknown
         ],
       };
   }
+}
+
+function getStringArrayFromContent(
+  content: Record<string, unknown> | undefined,
+  key: string
+): string[] {
+  const raw = content?.[key];
+  if (!Array.isArray(raw)) return [];
+  return raw.map((item) => String(item ?? "").trim()).filter(Boolean);
 }
 
 function getPriceSnapshotFromContent(
@@ -592,19 +603,27 @@ function SectionDetailsPreview({
 
     case "featured_categories": {
       const snapshotItems = getPriceSnapshotFromContent(content);
+      const recIds = getStringArrayFromContent(content, "recommended_property_ids");
+      const trendIds = getStringArrayFromContent(content, "trending_property_ids");
       return (
         <div className="mt-3 space-y-2.5 rounded-xl border border-rose-100 bg-rose-50/35 p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[11px] font-semibold text-rose-800">
-              Nepal Price Snapshot: {snapshotItems.length}{" "}
-              {snapshotItems.length === 1 ? "Location" : "Locations"}
-            </p>
+            <div className="space-y-0.5">
+              <p className="text-[11px] font-semibold text-rose-800">
+                Nepal Price Snapshot: {snapshotItems.length}{" "}
+                {snapshotItems.length === 1 ? "Location" : "Locations"}
+              </p>
+              <p className="text-[11px] font-medium text-slate-600">
+                Recommended: {recIds.length > 0 ? `${recIds.length} selected` : "Auto"} · Trending:{" "}
+                {trendIds.length > 0 ? `${trendIds.length} selected` : "Auto"}
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => onEditSection(section)}
               className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-emerald-700"
             >
-              Edit Price Snapshot
+              Edit Highlights &amp; Prices
             </button>
           </div>
           {snapshotItems.length === 0 ? (
@@ -1007,6 +1026,14 @@ export default function AdminHomepagePage() {
             price: item.price.trim(),
             slug: item.slug?.trim() || "",
           })),
+          recommended_property_ids: getStringArrayFromContent(
+            contentJson,
+            "recommended_property_ids"
+          ),
+          trending_property_ids: getStringArrayFromContent(
+            contentJson,
+            "trending_property_ids"
+          ),
         };
       }
       if (sectionType === "testimonials") {
@@ -1114,6 +1141,30 @@ export default function AdminHomepagePage() {
 
   const testimonialsItems = getTestimonialsFromContent(contentJson);
   const priceSnapshotItems = getPriceSnapshotFromContent(contentJson);
+  const recommendedPropertyIds = getStringArrayFromContent(
+    contentJson,
+    "recommended_property_ids"
+  );
+  const trendingPropertyIds = getStringArrayFromContent(
+    contentJson,
+    "trending_property_ids"
+  );
+  const highlightPickerProperties = Array.from(
+    new Map(
+      [...featuredProperties, ...latestProperties].map((p) => [p.id, p])
+    ).values()
+  );
+
+  const toggleHighlightProperty = (
+    key: "recommended_property_ids" | "trending_property_ids",
+    propertyId: string
+  ) => {
+    const current = getStringArrayFromContent(contentJson, key);
+    const next = current.includes(propertyId)
+      ? current.filter((id) => id !== propertyId)
+      : [...current, propertyId];
+    setField(key, next);
+  };
 
   return (
     <div className="space-y-6">
@@ -1575,6 +1626,100 @@ export default function AdminHomepagePage() {
                   </div>
                 </div>
               ))}
+
+              {/* Recommended Properties Picker */}
+              <div className="space-y-2 border-t border-rose-200 pt-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-xs font-bold text-slate-800">
+                      Property Recommendations ({recommendedPropertyIds.length} selected)
+                    </span>
+                    <p className="text-[11px] text-slate-500">
+                      Click properties to show in the Recommendations card (leave empty for auto).
+                    </p>
+                  </div>
+                  {recommendedPropertyIds.length > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => setField("recommended_property_ids", [])}
+                      className="text-[11px] font-semibold text-rose-700 hover:underline"
+                    >
+                      Clear
+                    </button>
+                  ) : null}
+                </div>
+                <div className="max-h-44 space-y-1.5 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2">
+                  {highlightPickerProperties.map((prop) => {
+                    const selected = recommendedPropertyIds.includes(prop.id);
+                    return (
+                      <button
+                        key={`rec-${prop.id}`}
+                        type="button"
+                        onClick={() =>
+                          toggleHighlightProperty("recommended_property_ids", prop.id)
+                        }
+                        className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors ${
+                          selected
+                            ? "border-emerald-600 bg-emerald-50 text-emerald-950"
+                            : "border-slate-100 bg-slate-50/60 text-slate-700 hover:bg-slate-100"
+                        }`}
+                      >
+                        <span className="min-w-0 truncate font-semibold">{prop.title}</span>
+                        <span className="shrink-0 font-mono text-[10px] uppercase">
+                          {selected ? "Selected" : prop.listing_type}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Trending Right Now Picker */}
+              <div className="space-y-2 border-t border-rose-200 pt-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-xs font-bold text-slate-800">
+                      Trending Right Now ({trendingPropertyIds.length} selected)
+                    </span>
+                    <p className="text-[11px] text-slate-500">
+                      Click up to 4 properties to show in Trending Right Now (leave empty for auto).
+                    </p>
+                  </div>
+                  {trendingPropertyIds.length > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => setField("trending_property_ids", [])}
+                      className="text-[11px] font-semibold text-rose-700 hover:underline"
+                    >
+                      Clear
+                    </button>
+                  ) : null}
+                </div>
+                <div className="max-h-44 space-y-1.5 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2">
+                  {highlightPickerProperties.map((prop) => {
+                    const selected = trendingPropertyIds.includes(prop.id);
+                    return (
+                      <button
+                        key={`trend-${prop.id}`}
+                        type="button"
+                        onClick={() =>
+                          toggleHighlightProperty("trending_property_ids", prop.id)
+                        }
+                        className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors ${
+                          selected
+                            ? "border-emerald-600 bg-emerald-50 text-emerald-950"
+                            : "border-slate-100 bg-slate-50/60 text-slate-700 hover:bg-slate-100"
+                        }`}
+                      >
+                        <span className="min-w-0 truncate font-semibold">{prop.title}</span>
+                        <span className="shrink-0 font-mono text-[10px] uppercase">
+                          {selected ? "Selected" : prop.listing_type}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           ) : null}
 
