@@ -33,15 +33,9 @@ export function PopularLocationsSection({
     <section className="border-t border-[#E7E6E2] bg-[#F7F6F2] py-10 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Editorial Header */}
-        <div className="flex flex-col gap-5 border-b border-[#E7E6E2] pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="inline-flex items-center gap-2">
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-[#1D352B]"
-                aria-hidden="true"
-              />
-            </div>
-            <h2 className="font-display mt-2.5 whitespace-pre-line text-[26px] leading-[1.15] font-bold tracking-[-0.03em] text-[#18181B] sm:text-[36px] sm:leading-[1.12] lg:text-[42px]">
+            <h2 className="font-display whitespace-pre-line text-[26px] leading-[1.15] font-bold tracking-[-0.03em] text-[#18181B] sm:text-[36px] sm:leading-[1.12] lg:text-[42px]">
               {headingText}
             </h2>
           </div>
@@ -81,11 +75,7 @@ export function PopularLocationsSection({
             />
 
             {/* Top Badges */}
-            <div className="relative z-10 flex items-center justify-between gap-2 p-5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#18181B]/65 px-3 py-1 font-mono text-[10px] font-medium tracking-[0.12em] text-white uppercase backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" />
-                Spotlight
-              </span>
+            <div className="relative z-10 flex items-center justify-end gap-2 p-5">
               <span className="rounded-full bg-white/90 px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.08em] text-[#18181B] uppercase backdrop-blur-sm">
                 {featuredLocation.location_type}
               </span>

@@ -224,16 +224,7 @@ export function RealEstateOptionsShowcase({
     <div className="rounded-[24px] border border-[#E7E6E2] bg-white p-4 shadow-[0_28px_70px_-42px_rgba(24,24,27,0.35)] sm:rounded-[30px] sm:p-6 lg:p-8">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-7 sm:gap-4">
         <div className="min-w-0">
-          <div className="inline-flex items-center gap-2">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-[#1D352B]"
-              aria-hidden="true"
-            />
-            <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#71717A] uppercase">
-              Browse by category
-            </p>
-          </div>
-          <h3 className="font-display mt-2 text-[24px] leading-[1.15] font-bold tracking-[-0.03em] text-[#18181B] sm:text-[30px] lg:text-[36px]">
+          <h3 className="font-display text-[24px] leading-[1.15] font-bold tracking-[-0.03em] text-[#18181B] sm:text-[30px] lg:text-[36px]">
             Discover More Real Estate Options in Nepal
           </h3>
         </div>

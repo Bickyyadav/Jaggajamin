@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { SiteSettingsOut } from "@/types/api";
-import { ArrowRightIcon, CheckCircleIcon, ShieldCheckIcon } from "@/components/icons/Icons";
+import { ArrowRightIcon, CheckCircleIcon } from "@/components/icons/Icons";
 
 interface AboutAndCtaSectionProps {
   siteSettings?: SiteSettingsOut | null;
@@ -16,7 +16,6 @@ const TRUST_POINTS = [
 ];
 
 export function AboutSection({ siteSettings }: { siteSettings?: SiteSettingsOut | null }) {
-  const brandName = siteSettings?.website_name || "JaggaJamin Nepal";
   const aboutSummary =
     (typeof siteSettings?.footer_content?.about_text === "string" &&
       siteSettings.footer_content.about_text) ||
@@ -27,11 +26,7 @@ export function AboutSection({ siteSettings }: { siteSettings?: SiteSettingsOut 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 uppercase">
-              <ShieldCheckIcon className="h-3.5 w-3.5" />
-              About {brandName}
-            </span>
-            <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Your Trusted Partner for Property Decisions in Nepal
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">{aboutSummary}</p>

@@ -7,7 +7,6 @@ import {
   MailIcon,
   MapPinIcon,
   PhoneIcon,
-  ShieldCheckIcon,
 } from "@/components/icons/Icons";
 
 const DEFAULT_FOOTER_LINKS = [
@@ -165,11 +164,6 @@ export async function Footer() {
                 </span>
               </div>
             </Link>
-
-            <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/85 px-3 py-1 text-[11px] font-semibold text-[#047857] shadow-2xs md:inline-flex">
-              <ShieldCheckIcon className="h-3.5 w-3.5 text-[#047857]" />
-              <span>Verified Lalpurja &amp; NPR Listings</span>
-            </span>
           </div>
 
           <div className="hidden flex-wrap items-center gap-3 sm:flex">
@@ -376,10 +370,6 @@ export async function Footer() {
         <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-[#E2E0D8] pt-4 text-xs text-[#71717A] sm:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
             <p className="font-semibold text-[#18181B]">{copyrightText}</p>
-            <span className="hidden text-[#D4D4D8] sm:inline">•</span>
-            <span className="hidden rounded-full border border-[#E2E0D8] bg-white/75 px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#52525B] sm:inline-block">
-              NPR &amp; Ropani / Aana Marketplace
-            </span>
           </div>
           <div className="flex items-center gap-5 font-semibold text-[#18181B]/80">
             <Link href="/properties" className="transition-colors hover:text-[#047857]">
