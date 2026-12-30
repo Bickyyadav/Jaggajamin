@@ -415,7 +415,7 @@ export function FeaturedHighlightsCarousel({
                 </div>
 
                 <div className="mt-auto pt-3">
-                  <CardFooterLink href="/properties" label="Compare Properties" />
+                  <CardFooterLink href="/compare" label="Compare Properties" />
                 </div>
               </div>
             </article>

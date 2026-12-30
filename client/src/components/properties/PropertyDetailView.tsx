@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
+import { useCompare } from "@/context/CompareContext";
 import {
   cn,
   formatExactPrice,
@@ -35,6 +36,8 @@ interface PropertyDetailViewProps {
 
 export function PropertyDetailView({ property }: PropertyDetailViewProps) {
   const { favoriteIds, toggleFavorite } = useAuth();
+  const { isCompared, toggleCompare } = useCompare();
+  const compared = isCompared(property.id);
   const sortedImages = [...property.images].sort((a, b) => {
     if (a.is_primary !== b.is_primary) return a.is_primary ? -1 : 1;
     return a.sort_order - b.sort_order;
@@ -176,6 +179,19 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
               className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-4 py-2 text-xs font-semibold text-[#18181B] shadow-2xs transition-all hover:border-[#1D352B] hover:text-[#1D352B] sm:flex-none"
             >
               <span>{copiedLink ? "Link Copied!" : "Share"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => toggleCompare(property)}
+              className={cn(
+                "inline-flex flex-1 items-center justify-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold shadow-2xs transition-all sm:flex-none",
+                compared
+                  ? "border-[#1D352B] bg-[#1D352B] text-white"
+                  : "border-[#E4E4E7] bg-white text-[#18181B] hover:border-[#1D352B] hover:bg-[#F7F6F2]"
+              )}
+            >
+              <span className="font-mono text-[10.5px] font-bold">A|B</span>
+              <span>{compared ? "In Compare" : "Compare"}</span>
             </button>
             <button
               type="button"

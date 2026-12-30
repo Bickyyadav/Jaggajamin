@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
+import { useCompare } from "@/context/CompareContext";
 import {
   cn,
   formatNprPrice,
@@ -29,9 +30,11 @@ interface PropertyCardProps {
 
 export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) {
   const { favoriteIds, toggleFavorite } = useAuth();
+  const { isCompared, toggleCompare } = useCompare();
   const [toggling, setToggling] = useState(false);
 
   const isSaved = favoriteIds.has(property.id);
+  const compared = isCompared(property.id);
   const coverImage = getPrimaryPropertyImage(property);
   const areaLabel = formatPropertyArea(property);
   const locationLabel = formatPropertyLocation(property);
@@ -125,6 +128,26 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
           )}
         >
           <HeartIcon filled={isSaved} className="h-4 w-4" />
+        </button>
+
+        {/* Compare Toggle Button */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleCompare(property);
+          }}
+          aria-label={compared ? "Remove from compare" : "Add to compare"}
+          title={compared ? "Remove from compare" : "Compare property"}
+          className={cn(
+            "absolute top-12 right-2.5 flex h-7 w-8 items-center justify-center rounded-full border font-mono text-[9.5px] font-bold backdrop-blur-md transition-all duration-200 hover:scale-105",
+            compared
+              ? "border-[#1D352B] bg-[#1D352B] text-white shadow-sm"
+              : "border-white/50 bg-white/92 text-[#18181B] shadow-xs hover:bg-white hover:text-[#1D352B]"
+          )}
+        >
+          A|B
         </button>
 
         {/* Property Type Tag on image bottom-left */}
