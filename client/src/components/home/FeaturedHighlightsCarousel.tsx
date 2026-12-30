@@ -52,7 +52,7 @@ const CALCULATORS: {
   {
     title: "Check Affordability",
     desc: "Know your buying budget",
-    href: "/properties?listing_type=For+Sale",
+    href: "/calculators?tab=affordability",
     tone: "bg-gradient-to-br from-emerald-100 to-emerald-50 text-emerald-700 ring-emerald-200/70",
     icon: (
       <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -68,7 +68,7 @@ const CALCULATORS: {
   {
     title: "Buy vs Rent",
     desc: "Compare owning vs renting",
-    href: "/properties",
+    href: "/calculators?tab=buy-vs-rent",
     tone: "bg-gradient-to-br from-amber-100 to-amber-50 text-amber-700 ring-amber-200/70",
     icon: (
       <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -83,7 +83,7 @@ const CALCULATORS: {
   {
     title: "Cost of Living",
     desc: "Monthly expense estimate",
-    href: "/about",
+    href: "/calculators?tab=cost-of-living",
     tone: "bg-gradient-to-br from-sky-100 to-sky-50 text-sky-700 ring-sky-200/70",
     icon: (
       <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
