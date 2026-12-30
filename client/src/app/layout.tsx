@@ -29,6 +29,10 @@ export const metadata: Metadata = {
   },
   description:
     "Discover verified houses, land, apartments, and commercial spaces across Nepal.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({
