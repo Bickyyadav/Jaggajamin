@@ -142,7 +142,7 @@ export function ImageUploadField({
               className={`shrink-0 cursor-pointer rounded-lg px-3 py-1 text-xs font-bold transition-colors ${
                 uploading
                   ? "bg-slate-200 text-slate-500"
-                  : "bg-slate-900 text-white hover:bg-emerald-700"
+                  : "bg-slate-900 text-white hover:bg-[#072872]"
               }`}
             >
               {uploading ? "Uploading..." : "Replace"}
@@ -154,8 +154,8 @@ export function ImageUploadField({
           htmlFor={inputId}
           className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-4 py-5 text-center transition-colors ${
             uploading
-              ? "border-emerald-400 bg-emerald-50/50 text-emerald-800"
-              : "border-slate-300 bg-slate-50 text-slate-600 hover:border-emerald-500 hover:bg-emerald-50/30"
+              ? "border-[#60A5FA] bg-[#EEF2FB]/50 text-[#06215E]"
+              : "border-slate-300 bg-slate-50 text-slate-600 hover:border-[#1D4ED8] hover:bg-[#EEF2FB]/30"
           }`}
         >
           <span className="text-xs font-bold text-slate-800">

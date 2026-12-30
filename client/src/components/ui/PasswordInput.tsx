@@ -15,7 +15,7 @@ export function PasswordInput({ className, ...props }: PasswordInputProps) {
         {...props}
         type={visible ? "text" : "password"}
         className={cn(
-          "h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pr-11 pl-3.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none",
+          "h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pr-11 pl-3.5 text-sm text-slate-900 focus:border-[#0A3594] focus:bg-white focus:outline-none",
           className
         )}
       />

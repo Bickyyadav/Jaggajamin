@@ -30,7 +30,7 @@ async function AgentProfileContent({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/agents"
-          className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-emerald-700"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-[#072872]"
         >
           <ChevronLeftIcon className="h-4 w-4" />
           <span>Back to All Agents</span>
@@ -49,30 +49,30 @@ async function AgentProfileContent({
                   />
                 </div>
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FB] px-3 py-1 text-xs font-semibold text-[#06215E]">
                     <BuildingIcon className="h-3.5 w-3.5" />
                     <span>{listings.meta.total} Active Listings</span>
                   </span>
                   <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
                     {agent.name}
                   </h1>
-                  <p className="text-sm font-semibold text-emerald-700">
+                  <p className="text-sm font-semibold text-[#072872]">
                     {agent.designation || "Property Advisor"}
                   </p>
 
                   <div className="mt-4 flex flex-wrap gap-4 text-sm text-slate-600">
                     <a
                       href={`tel:${agent.phone.replace(/\s+/g, "")}`}
-                      className="inline-flex items-center gap-1.5 hover:text-emerald-700"
+                      className="inline-flex items-center gap-1.5 hover:text-[#072872]"
                     >
-                      <PhoneIcon className="h-4 w-4 text-emerald-600" />
+                      <PhoneIcon className="h-4 w-4 text-[#0A3594]" />
                       <span>{agent.phone}</span>
                     </a>
                     <a
                       href={`mailto:${agent.email}`}
-                      className="inline-flex items-center gap-1.5 hover:text-emerald-700"
+                      className="inline-flex items-center gap-1.5 hover:text-[#072872]"
                     >
-                      <MailIcon className="h-4 w-4 text-emerald-600" />
+                      <MailIcon className="h-4 w-4 text-[#0A3594]" />
                       <span>{agent.email}</span>
                     </a>
                   </div>

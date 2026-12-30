@@ -39,7 +39,7 @@ export function CompareFloatingBar() {
                 <p className="truncate text-[11.5px] font-semibold text-[#18181B]">
                   {item.title}
                 </p>
-                <p className="truncate text-[10px] font-medium text-[#047857]">
+                <p className="truncate text-[10px] font-medium text-[#072872]">
                   {item.priceLabel}
                 </p>
               </div>
@@ -71,7 +71,7 @@ export function CompareFloatingBar() {
           </button>
           <Link
             href={compareHref}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#1D352B] px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#152820]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#072872] px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#051D54]"
           >
             <span>Compare ({items.length}/2)</span>
             <ArrowRightIcon className="h-3.5 w-3.5" />

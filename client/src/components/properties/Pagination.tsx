@@ -30,7 +30,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
         type="button"
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
-        className="inline-flex h-10 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition-colors hover:border-emerald-300 hover:text-emerald-800 disabled:cursor-not-allowed disabled:opacity-45"
+        className="inline-flex h-10 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition-colors hover:border-[#93C5FD] hover:text-[#06215E] disabled:cursor-not-allowed disabled:opacity-45"
       >
         <ChevronLeftIcon className="h-4 w-4" />
         <span className="hidden sm:inline">Prev</span>
@@ -50,8 +50,8 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
             className={cn(
               "flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold transition-colors",
               entry === page
-                ? "bg-emerald-700 text-white shadow-sm"
-                : "border border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800"
+                ? "bg-[#072872] text-white shadow-sm"
+                : "border border-slate-200 bg-white text-slate-700 hover:border-[#93C5FD] hover:bg-[#EEF2FB] hover:text-[#06215E]"
             )}
           >
             {entry}
@@ -63,7 +63,7 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
         type="button"
         disabled={page >= totalPages}
         onClick={() => onPageChange(page + 1)}
-        className="inline-flex h-10 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition-colors hover:border-emerald-300 hover:text-emerald-800 disabled:cursor-not-allowed disabled:opacity-45"
+        className="inline-flex h-10 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition-colors hover:border-[#93C5FD] hover:text-[#06215E] disabled:cursor-not-allowed disabled:opacity-45"
       >
         <span className="hidden sm:inline">Next</span>
         <ChevronRightIcon className="h-4 w-4" />

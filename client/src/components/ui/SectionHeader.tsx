@@ -38,7 +38,7 @@ export function SectionHeader({
       {actionLabel && actionHref ? (
         <Link
           href={actionHref}
-          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-xs transition-all hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 hover:shadow-sm sm:self-auto"
+          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-xs transition-all hover:border-[#93C5FD] hover:bg-[#EEF2FB] hover:text-[#06215E] hover:shadow-sm sm:self-auto"
         >
           <span>{actionLabel}</span>
           <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

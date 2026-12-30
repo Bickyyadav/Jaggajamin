@@ -123,7 +123,7 @@ export function AdminDialogProvider({ children }: { children: ReactNode }) {
                   className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold ${
                     activeConfirm.tone === "danger"
                       ? "bg-rose-100 text-rose-700"
-                      : "bg-emerald-100 text-emerald-800"
+                      : "bg-[#DCE5F7] text-[#06215E]"
                   }`}
                 >
                   !
@@ -165,7 +165,7 @@ export function AdminDialogProvider({ children }: { children: ReactNode }) {
                 className={`rounded-xl px-4 py-2 text-xs font-bold text-white shadow-xs ${
                   activeConfirm.tone === "danger"
                     ? "bg-rose-600 hover:bg-rose-700"
-                    : "bg-emerald-700 hover:bg-emerald-800"
+                    : "bg-[#072872] hover:bg-[#06215E]"
                 }`}
               >
                 {activeConfirm.confirmLabel}
@@ -183,7 +183,7 @@ export function AdminDialogProvider({ children }: { children: ReactNode }) {
             className={`pointer-events-auto flex items-center gap-3 rounded-xl border px-4 py-3 text-xs font-bold shadow-xl ${
               toast.tone === "error"
                 ? "border-rose-200 bg-rose-50 text-rose-800"
-                : "border-emerald-200 bg-emerald-900 text-white"
+                : "border-[#C7D5F2] bg-[#051D54] text-white"
             }`}
           >
             <span>{toast.message}</span>

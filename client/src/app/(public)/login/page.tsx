@@ -75,7 +75,7 @@ function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-[#0A3594] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -94,7 +94,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="flex h-11 w-full items-center justify-center rounded-xl bg-emerald-700 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-800 disabled:opacity-60"
+          className="flex h-11 w-full items-center justify-center rounded-xl bg-[#072872] text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#06215E] disabled:opacity-60"
         >
           {submitting ? "Signing In..." : "Sign In"}
         </button>
@@ -108,7 +108,7 @@ function LoginForm() {
               ? `/register?next=${encodeURIComponent(explicitNext)}`
               : "/register"
           }
-          className="font-bold text-emerald-700 hover:underline"
+          className="font-bold text-[#072872] hover:underline"
         >
           Register here
         </Link>

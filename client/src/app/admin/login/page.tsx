@@ -49,7 +49,7 @@ function AdminLoginForm() {
           alt="JaggaJamin Nepal"
           className="mx-auto h-14 w-auto object-contain"
         />
-        <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
+        <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FB] px-3 py-1 text-xs font-bold text-[#06215E]">
           <ShieldCheckIcon className="h-4 w-4" />
           <span>Admin Dashboard Access</span>
         </div>
@@ -78,7 +78,7 @@ function AdminLoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="admin@jaggajaminnepal.com"
-            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-[#0A3594] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -97,14 +97,14 @@ function AdminLoginForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="flex h-11 w-full items-center justify-center rounded-xl bg-slate-900 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:opacity-60"
+          className="flex h-11 w-full items-center justify-center rounded-xl bg-slate-900 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#072872] disabled:opacity-60"
         >
           {submitting ? "Signing In..." : "Sign In to Admin Panel"}
         </button>
       </form>
 
       <div className="mt-6 border-t border-slate-100 pt-4 text-center">
-        <Link href="/" className="text-xs font-semibold text-slate-500 hover:text-emerald-700">
+        <Link href="/" className="text-xs font-semibold text-slate-500 hover:text-[#072872]">
           ← Back to Public Website
         </Link>
       </div>

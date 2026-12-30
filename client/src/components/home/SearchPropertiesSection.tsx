@@ -86,7 +86,7 @@ export function SearchPropertiesSection({
                   <Link
                     key={preset.label}
                     href={`/properties?${params.toString()}`}
-                    className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#3F3F46] shadow-2xs transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white sm:px-3.5 sm:text-xs"
+                    className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#3F3F46] shadow-2xs transition-all duration-200 hover:border-[#072872] hover:bg-[#072872] hover:text-white sm:px-3.5 sm:text-xs"
                   >
                     <span>{preset.label}</span>
                     <ArrowRightIcon className="h-3 w-3 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -112,7 +112,7 @@ export function SearchPropertiesSection({
                   value={keyword}
                   onChange={(e) => setKeyword(e.target.value)}
                   placeholder={config?.placeholder || "Search by location, title, or address..."}
-                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 pr-3 pl-10 text-[13px] text-[#18181B] placeholder:text-[#A1A1AA] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:pr-4 sm:pl-11 sm:text-sm"
+                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 pr-3 pl-10 text-[13px] text-[#18181B] placeholder:text-[#A1A1AA] transition-all duration-200 hover:border-[#072872]/40 focus:border-[#072872] focus:bg-white focus:ring-4 focus:ring-[#072872]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:pr-4 sm:pl-11 sm:text-sm"
                 />
               </div>
             </div>
@@ -125,7 +125,7 @@ export function SearchPropertiesSection({
                 <select
                   value={locationSlug}
                   onChange={(e) => setLocationSlug(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
+                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#072872]/40 focus:border-[#072872] focus:bg-white focus:ring-4 focus:ring-[#072872]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
                 >
                   <option value="">Any Location</option>
                   {locations.map((loc) => (
@@ -145,7 +145,7 @@ export function SearchPropertiesSection({
                 <select
                   value={propertyType}
                   onChange={(e) => setPropertyType(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
+                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#072872]/40 focus:border-[#072872] focus:bg-white focus:ring-4 focus:ring-[#072872]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
                 >
                   <option value="">Any Type</option>
                   {PROPERTY_TYPES.map((type) => (
@@ -165,7 +165,7 @@ export function SearchPropertiesSection({
                 <select
                   value={listingType}
                   onChange={(e) => setListingType(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
+                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#072872]/40 focus:border-[#072872] focus:bg-white focus:ring-4 focus:ring-[#072872]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
                 >
                   <option value="">Buy, Rent or Lease</option>
                   {LISTING_TYPES.map((item) => (
@@ -185,7 +185,7 @@ export function SearchPropertiesSection({
                 <select
                   value={pricePresetIndex}
                   onChange={(e) => setPricePresetIndex(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
+                  className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#072872]/40 focus:border-[#072872] focus:bg-white focus:ring-4 focus:ring-[#072872]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
                 >
                   {PRICE_RANGE_PRESETS.map((preset, idx) => (
                     <option key={preset.label} value={String(idx)}>
@@ -203,7 +203,7 @@ export function SearchPropertiesSection({
               <select
                 value={bedrooms}
                 onChange={(e) => setBedrooms(e.target.value)}
-                className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/40 focus:border-[#1D352B] focus:bg-white focus:ring-4 focus:ring-[#1D352B]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
+                className="h-10 w-full rounded-xl border border-[#E4E2DC] bg-[#F7F6F2]/80 px-3 text-[13px] font-medium text-[#18181B] transition-all duration-200 hover:border-[#072872]/40 focus:border-[#072872] focus:bg-white focus:ring-4 focus:ring-[#072872]/10 focus:outline-none sm:h-11 sm:rounded-2xl sm:px-4 sm:text-sm"
               >
                 <option value="">Any Bedrooms</option>
                 <option value="1">1+ Bedroom</option>
@@ -226,7 +226,7 @@ export function SearchPropertiesSection({
               ) : null}
               <button
                 type="submit"
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1D352B] to-[#14271F] px-5 text-[13px] font-bold text-white shadow-[0_12px_24px_-10px_rgba(29,53,43,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_28px_-10px_rgba(29,53,43,0.65)] focus-visible:ring-2 focus-visible:ring-[#047857]/40 focus-visible:outline-none sm:rounded-2xl sm:px-6 sm:text-sm"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#072872] to-[#051B4D] px-5 text-[13px] font-bold text-white shadow-[0_12px_24px_-10px_rgba(29,53,43,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_28px_-10px_rgba(29,53,43,0.65)] focus-visible:ring-2 focus-visible:ring-[#072872]/40 focus-visible:outline-none sm:rounded-2xl sm:px-6 sm:text-sm"
               >
                 <SearchIcon className="h-4 w-4" />
                 <span>Search Properties</span>

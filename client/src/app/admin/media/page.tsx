@@ -106,7 +106,7 @@ export default function AdminMediaPage() {
             className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm"
           />
         </div>
-        <label className="inline-flex h-10 cursor-pointer items-center rounded-xl bg-emerald-700 px-5 text-sm font-bold text-white hover:bg-emerald-800">
+        <label className="inline-flex h-10 cursor-pointer items-center rounded-xl bg-[#072872] px-5 text-sm font-bold text-white hover:bg-[#06215E]">
           <span>{uploading ? "Uploading..." : "+ Upload Image"}</span>
           <input
             type="file"

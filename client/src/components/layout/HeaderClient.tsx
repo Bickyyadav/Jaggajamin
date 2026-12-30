@@ -67,7 +67,7 @@ export function HeaderClient({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E7E6E2] bg-[#F7F6F2]/88 backdrop-blur-md">
-      <div className="h-[2px] w-full bg-[#1D352B]" aria-hidden="true" />
+      <div className="h-[2px] w-full bg-gradient-to-r from-[#072872] via-[#9C5834] to-[#DB1C30]" aria-hidden="true" />
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-18 sm:gap-4 sm:px-6 lg:px-8">
         {/* Brand Lockup */}
         <Link
@@ -93,7 +93,7 @@ export function HeaderClient({
             <span className="font-display truncate text-base font-bold tracking-[-0.03em] text-[#18181B] sm:text-lg">
               {brandName}
             </span>
-            <span className="mt-0.5 truncate font-mono text-[9.5px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
+            <span className="mt-0.5 truncate font-mono text-[9.5px] font-bold tracking-[0.16em] text-[#9C5834] uppercase">
               Verified Properties
             </span>
           </div>
@@ -115,7 +115,7 @@ export function HeaderClient({
                 className={cn(
                   "rounded-full px-3.5 py-1.5 text-[13px] whitespace-nowrap transition-all duration-150",
                   active
-                    ? "bg-[#1D352B] font-semibold text-white shadow-2xs"
+                    ? "bg-[#072872] font-semibold text-white shadow-2xs"
                     : "font-medium text-[#52525B] hover:bg-[#F7F6F2] hover:text-[#18181B]"
                 )}
               >
@@ -131,7 +131,7 @@ export function HeaderClient({
             {isAdmin ? (
               <Link
                 href="/admin"
-                className="inline-flex h-9.5 items-center rounded-full border border-[#E4E4E7] bg-white px-3.5 text-[12px] font-semibold text-[#1D352B] shadow-2xs transition-colors hover:border-[#1D352B]"
+                className="inline-flex h-9.5 items-center rounded-full border border-[#E4E4E7] bg-white px-3.5 text-[12px] font-semibold text-[#072872] shadow-2xs transition-colors hover:border-[#072872]"
               >
                 Admin
               </Link>
@@ -139,7 +139,7 @@ export function HeaderClient({
 
             <Link
               href="/contact"
-              className="group inline-flex h-9.5 items-center justify-center gap-1.5 rounded-full bg-[#1D352B] px-5 text-[12.5px] font-semibold text-white shadow-xs transition-all hover:bg-[#152820]"
+              className="group inline-flex h-9.5 items-center justify-center gap-1.5 rounded-full bg-[#DB1C30] px-5 text-[12.5px] font-semibold text-white shadow-xs transition-all hover:bg-[#B81426]"
             >
               <span>List Your Property</span>
               <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -152,8 +152,8 @@ export function HeaderClient({
               className={cn(
                 "relative inline-flex h-9.5 w-9.5 items-center justify-center rounded-full border shadow-2xs transition-all",
                 user
-                  ? "border-[#1D352B] bg-[#1D352B]/10 text-[#1D352B] hover:bg-[#1D352B] hover:text-white"
-                  : "border-[#E4E4E7] bg-white text-[#18181B] hover:border-[#1D352B] hover:text-[#1D352B]"
+                  ? "border-[#072872] bg-[#072872]/10 text-[#072872] hover:bg-[#072872] hover:text-white"
+                  : "border-[#E4E4E7] bg-white text-[#18181B] hover:border-[#072872] hover:text-[#072872]"
               )}
             >
               {user ? (
@@ -162,7 +162,7 @@ export function HeaderClient({
                 <UserIcon className="h-4 w-4 stroke-[1.75]" />
               )}
               {user && favoriteIds.size > 0 ? (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#1D352B] px-1 font-mono text-[9px] font-bold text-white ring-2 ring-[#F7F6F2]">
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#DB1C30] px-1 font-mono text-[9px] font-bold text-white ring-2 ring-[#F7F6F2]">
                   {favoriteIds.size}
                 </span>
               ) : null}
@@ -175,7 +175,7 @@ export function HeaderClient({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-9.5 w-9.5 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#18181B] transition-colors hover:border-[#1D352B] hover:bg-[#F7F6F2] lg:hidden"
+            className="inline-flex h-9.5 w-9.5 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#18181B] transition-colors hover:border-[#072872] hover:bg-[#F7F6F2] lg:hidden"
           >
             {mobileOpen ? <CloseIcon className="h-4.5 w-4.5" /> : <MenuIcon className="h-4.5 w-4.5" />}
           </button>
@@ -205,8 +205,8 @@ export function HeaderClient({
                     className={cn(
                       "rounded-xl border px-3.5 py-2.5 text-center text-[13px] transition-all",
                       active
-                        ? "border-[#1D352B]/25 bg-[#1D352B]/8 font-semibold text-[#1D352B]"
-                        : "border-[#ECEAE4] bg-white font-medium text-[#3F3F46] shadow-2xs hover:border-[#1D352B]/30 hover:bg-[#F7F6F2] hover:text-[#18181B]"
+                        ? "border-[#072872]/25 bg-[#072872]/8 font-semibold text-[#072872]"
+                        : "border-[#ECEAE4] bg-white font-medium text-[#3F3F46] shadow-2xs hover:border-[#072872]/30 hover:bg-[#F7F6F2] hover:text-[#18181B]"
                     )}
                   >
                     {item.label}
@@ -219,7 +219,7 @@ export function HeaderClient({
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1D352B] to-[#14271F] px-4 text-[13px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(29,53,43,0.6)] transition-all hover:opacity-95"
+                className="flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#DB1C30] to-[#B81426] px-4 text-[13px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(219,28,48,0.45)] transition-all hover:opacity-95"
               >
                 <span>List Your Property</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -230,10 +230,10 @@ export function HeaderClient({
                   <Link
                     href="/account"
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between rounded-xl border border-[#E7E6E2] bg-[#F7F6F2] px-3.5 py-2.5 transition-colors hover:border-[#1D352B]/30"
+                    className="flex items-center justify-between rounded-xl border border-[#E7E6E2] bg-[#F7F6F2] px-3.5 py-2.5 transition-colors hover:border-[#072872]/30"
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1D352B] text-xs font-bold text-white">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#072872] text-xs font-bold text-white">
                         {userInitial}
                       </span>
                       <span className="truncate text-[13px] font-semibold text-[#18181B]">
@@ -250,7 +250,7 @@ export function HeaderClient({
                       <Link
                         href="/admin"
                         onClick={() => setMobileOpen(false)}
-                        className="flex h-10 items-center justify-center rounded-xl border border-[#1D352B]/20 bg-[#1D352B]/8 px-3 text-xs font-semibold text-[#1D352B] transition-colors hover:bg-[#1D352B] hover:text-white"
+                        className="flex h-10 items-center justify-center rounded-xl border border-[#072872]/20 bg-[#072872]/8 px-3 text-xs font-semibold text-[#072872] transition-colors hover:bg-[#072872] hover:text-white"
                       >
                         Admin Panel
                       </Link>
@@ -276,7 +276,7 @@ export function HeaderClient({
                   <Link
                     href="/register"
                     onClick={() => setMobileOpen(false)}
-                    className="flex h-10.5 items-center justify-center rounded-xl bg-[#1D352B] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#152820]"
+                    className="flex h-10.5 items-center justify-center rounded-xl bg-[#072872] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#051D54]"
                   >
                     Create Account
                   </Link>

@@ -366,7 +366,7 @@ export function PropertyEditorModal({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Modern 2.5 Storey House in Budhanilkantha"
-                className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -379,7 +379,7 @@ export function PropertyEditorModal({
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
                 placeholder="modern-house-budhanilkantha"
-                className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -391,7 +391,7 @@ export function PropertyEditorModal({
                 <select
                   value={propertyType}
                   onChange={(e) => setPropertyType(e.target.value)}
-                  className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 >
                   {PROPERTY_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -407,7 +407,7 @@ export function PropertyEditorModal({
                 <select
                   value={listingType}
                   onChange={(e) => setListingType(e.target.value)}
-                  className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 >
                   {LISTING_TYPES.map((item) => (
                     <option key={item.value} value={item.value}>
@@ -431,7 +431,7 @@ export function PropertyEditorModal({
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
                   placeholder="185000000"
-                  className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -442,7 +442,7 @@ export function PropertyEditorModal({
                   type="text"
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value)}
-                  className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm uppercase focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm uppercase focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -455,7 +455,7 @@ export function PropertyEditorModal({
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
-                  className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 >
                   {PROPERTY_STATUSES.map((st) => (
                     <option key={st} value={st}>
@@ -493,7 +493,7 @@ export function PropertyEditorModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Detailed property description..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -513,7 +513,7 @@ export function PropertyEditorModal({
                   required
                   value={province}
                   onChange={(e) => setProvince(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -525,7 +525,7 @@ export function PropertyEditorModal({
                   required
                   value={district}
                   onChange={(e) => setDistrict(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -537,7 +537,7 @@ export function PropertyEditorModal({
                   required
                   value={municipality}
                   onChange={(e) => setMunicipality(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -549,7 +549,7 @@ export function PropertyEditorModal({
                   value={areaName}
                   onChange={(e) => setAreaName(e.target.value)}
                   placeholder="Thamel, Lakeside..."
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -562,7 +562,7 @@ export function PropertyEditorModal({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="JP Road, Thamel, Kathmandu"
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -573,7 +573,7 @@ export function PropertyEditorModal({
                 <select
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 >
                   <option value="">None</option>
                   {categories.map((cat) => (
@@ -590,7 +590,7 @@ export function PropertyEditorModal({
                 <select
                   value={locationId}
                   onChange={(e) => setLocationId(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 >
                   <option value="">None</option>
                   {locations.map((loc) => (
@@ -607,7 +607,7 @@ export function PropertyEditorModal({
                 <select
                   value={agentId}
                   onChange={(e) => setAgentId(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 >
                   <option value="">Unassigned</option>
                   {agents.map((ag) => (
@@ -635,7 +635,7 @@ export function PropertyEditorModal({
                   min={0}
                   value={bedrooms}
                   onChange={(e) => setBedrooms(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -647,7 +647,7 @@ export function PropertyEditorModal({
                   min={0}
                   value={bathrooms}
                   onChange={(e) => setBathrooms(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -659,7 +659,7 @@ export function PropertyEditorModal({
                   min={0}
                   value={kitchens}
                   onChange={(e) => setKitchens(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -671,7 +671,7 @@ export function PropertyEditorModal({
                   min={0}
                   value={parkingSpaces}
                   onChange={(e) => setParkingSpaces(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -685,7 +685,7 @@ export function PropertyEditorModal({
                   step="0.01"
                   value={landArea}
                   onChange={(e) => setLandArea(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -695,7 +695,7 @@ export function PropertyEditorModal({
                 <select
                   value={landAreaUnit}
                   onChange={(e) => setLandAreaUnit(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 >
                   {AREA_UNITS.map((u) => (
                     <option key={u} value={u}>
@@ -714,7 +714,7 @@ export function PropertyEditorModal({
                   step="0.01"
                   value={builtArea}
                   onChange={(e) => setBuiltArea(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
@@ -724,7 +724,7 @@ export function PropertyEditorModal({
                 <select
                   value={builtAreaUnit}
                   onChange={(e) => setBuiltAreaUnit(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 >
                   {AREA_UNITS.map((u) => (
                     <option key={u} value={u}>
@@ -741,7 +741,7 @@ export function PropertyEditorModal({
                 <select
                   value={propertyCondition}
                   onChange={(e) => setPropertyCondition(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 >
                   <option value="">Select</option>
                   {CONDITIONS.map((c) => (
@@ -758,7 +758,7 @@ export function PropertyEditorModal({
                 <select
                   value={furnishingStatus}
                   onChange={(e) => setFurnishingStatus(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 >
                   <option value="">Select</option>
                   {FURNISHING.map((f) => (
@@ -775,7 +775,7 @@ export function PropertyEditorModal({
                 <select
                   value={facingDirection}
                   onChange={(e) => setFacingDirection(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 >
                   <option value="">Select</option>
                   {FACING.map((d) => (
@@ -792,7 +792,7 @@ export function PropertyEditorModal({
                 <select
                   value={ownershipType}
                   onChange={(e) => setOwnershipType(e.target.value)}
-                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 >
                   <option value="">Select</option>
                   {OWNERSHIP.map((o) => (
@@ -818,7 +818,7 @@ export function PropertyEditorModal({
                 className={`inline-flex h-10 cursor-pointer items-center justify-center rounded-xl px-4 text-xs font-bold text-white transition-colors ${
                   uploadingImages
                     ? "bg-slate-400"
-                    : "bg-slate-900 hover:bg-emerald-700"
+                    : "bg-slate-900 hover:bg-[#072872]"
                 }`}
               >
                 <span>
@@ -865,7 +865,7 @@ export function PropertyEditorModal({
                             }
                             className={`rounded-lg px-2 py-1 text-[11px] font-bold ${
                               img.is_primary
-                                ? "bg-emerald-700 text-white"
+                                ? "bg-[#072872] text-white"
                                 : "border border-slate-200 bg-white text-slate-700"
                             }`}
                           >
@@ -929,7 +929,7 @@ export function PropertyEditorModal({
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-emerald-700 px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-800 disabled:opacity-60"
+              className="rounded-xl bg-[#072872] px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#06215E] disabled:opacity-60"
             >
               {saving
                 ? "Saving..."

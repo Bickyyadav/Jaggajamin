@@ -2,14 +2,17 @@
 
 :root {
   --background: #ffffff;
-  --surface: #f8faf9;
+  --surface: #f7f8fc;
   --surface-elevated: #ffffff;
   --foreground: #0f172a;
   --foreground-muted: #475569;
-  --accent: #047857;
-  --accent-hover: #065f46;
-  --accent-soft: #ecfdf5;
-  --gold-accent: #b45309;
+  --accent: #072872;
+  --accent-hover: #051d54;
+  --accent-soft: #eef2fb;
+  --gold-accent: #9c5834;
+  --crimson-accent: #db1c30;
+  --crimson-hover: #b81426;
+  --crimson-soft: #fef2f2;
   --border: #e2e8f0;
 }
 
@@ -19,6 +22,8 @@
   --color-brand: var(--accent);
   --color-brand-dark: var(--accent-hover);
   --color-brand-soft: var(--accent-soft);
+  --color-brand-earth: var(--gold-accent);
+  --color-brand-crimson: var(--crimson-accent);
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -38,8 +43,8 @@ body {
 }
 
 ::selection {
-  background: #d1fae5;
-  color: #064e3b;
+  background: #dbe5f8;
+  color: #051d54;
 }
 
 /* Custom subtle scrollbars */

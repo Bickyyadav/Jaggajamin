@@ -38,12 +38,12 @@ export function TestimonialsSection({
               {/* Animated top accent line */}
               <span
                 aria-hidden="true"
-                className="absolute -top-px left-0 hidden h-[1.5px] w-10 bg-[#1D352B] transition-all duration-500 ease-out group-hover:w-full sm:block"
+                className="absolute -top-px left-0 hidden h-[1.5px] w-10 bg-[#072872] transition-all duration-500 ease-out group-hover:w-full sm:block"
               />
 
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1 text-[#1D352B]">
+                  <div className="flex items-center gap-1 text-[#072872]">
                     {Array.from({ length: 5 }).map((_, starIdx) => (
                       <StarIcon
                         key={starIdx}
@@ -53,7 +53,7 @@ export function TestimonialsSection({
                     ))}
                   </div>
                   <span
-                    className="font-serif text-3xl leading-none text-[#1D352B]/20 select-none transition-colors duration-300 group-hover:text-[#1D352B]/40"
+                    className="font-serif text-3xl leading-none text-[#072872]/20 select-none transition-colors duration-300 group-hover:text-[#072872]/40"
                     aria-hidden="true"
                   >
                     &rdquo;

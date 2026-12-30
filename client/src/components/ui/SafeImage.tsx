@@ -29,13 +29,13 @@ export function SafeImage({
     return (
       <div
         className={cn(
-          "flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 via-emerald-50/60 to-slate-200 text-slate-400",
+          "flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 via-[#EEF2FB]/60 to-slate-200 text-slate-400",
           className
         )}
         role="img"
         aria-label={alt}
       >
-        <BuildingIcon className="h-10 w-10 text-emerald-700/40" />
+        <BuildingIcon className="h-10 w-10 text-[#072872]/40" />
         {fallbackLabel ? (
           <span className="mt-2 px-3 text-center text-xs font-medium text-slate-500">
             {fallbackLabel}

@@ -198,7 +198,7 @@ function PropertyPreviewCards({
                   </span>
                 ) : null}
                 {prop.is_verified ? (
-                  <span className="rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                  <span className="rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-[#06215E]">
                     Verified
                   </span>
                 ) : null}
@@ -211,7 +211,7 @@ function PropertyPreviewCards({
             <div className="flex flex-1 flex-col justify-between p-3">
               <div>
                 <div className="flex items-baseline justify-between gap-2">
-                  <p className="text-sm font-extrabold text-emerald-800 tabular-nums">
+                  <p className="text-sm font-extrabold text-[#06215E] tabular-nums">
                     {formatNprPrice(prop.price, prop.currency, prop.listing_type)}
                   </p>
                   {prop.category?.name ? (
@@ -250,7 +250,7 @@ function PropertyPreviewCards({
                   <button
                     type="button"
                     onClick={() => onEditProperty(prop)}
-                    className="rounded bg-slate-900 px-2.5 py-0.5 text-[11px] font-bold text-white hover:bg-emerald-700"
+                    className="rounded bg-slate-900 px-2.5 py-0.5 text-[11px] font-bold text-white hover:bg-[#072872]"
                   >
                     Edit
                   </button>
@@ -313,7 +313,7 @@ function SectionDetailsPreview({
             </div>
             <Link
               href="/admin/banners"
-              className="rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-white hover:bg-emerald-700"
+              className="rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-white hover:bg-[#072872]"
             >
               Manage Banners ({banners.length}) →
             </Link>
@@ -397,7 +397,7 @@ function SectionDetailsPreview({
               {content.subtitle ? (
                 <p className="font-medium text-slate-700">{String(content.subtitle)}</p>
               ) : null}
-              <p className="mt-0.5 text-[11px] font-semibold text-emerald-800">
+              <p className="mt-0.5 text-[11px] font-semibold text-[#06215E]">
                 Showing {items.length} Featured Listings (Limit: {limit})
               </p>
             </div>
@@ -405,7 +405,7 @@ function SectionDetailsPreview({
               <button
                 type="button"
                 onClick={onAddProperty}
-                className="rounded-lg bg-emerald-700 px-3 py-1 text-[11px] font-bold text-white hover:bg-emerald-800"
+                className="rounded-lg bg-[#072872] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#06215E]"
               >
                 + Add Property
               </button>
@@ -437,7 +437,7 @@ function SectionDetailsPreview({
               {content.subtitle ? (
                 <p className="font-medium text-slate-700">{String(content.subtitle)}</p>
               ) : null}
-              <p className="mt-0.5 text-[11px] font-semibold text-emerald-800">
+              <p className="mt-0.5 text-[11px] font-semibold text-[#06215E]">
                 Showing {items.length} Latest Published Listings (Limit: {limit})
               </p>
             </div>
@@ -445,7 +445,7 @@ function SectionDetailsPreview({
               <button
                 type="button"
                 onClick={onAddProperty}
-                className="rounded-lg bg-emerald-700 px-3 py-1 text-[11px] font-bold text-white hover:bg-emerald-800"
+                className="rounded-lg bg-[#072872] px-3 py-1 text-[11px] font-bold text-white hover:bg-[#06215E]"
               >
                 + Add Property
               </button>
@@ -476,13 +476,13 @@ function SectionDetailsPreview({
               {content.subtitle ? (
                 <p className="font-medium text-slate-700">{String(content.subtitle)}</p>
               ) : null}
-              <p className="mt-0.5 text-[11px] font-semibold text-emerald-800">
+              <p className="mt-0.5 text-[11px] font-semibold text-[#06215E]">
                 {items.length} Popular Locations (Limit: {limit})
               </p>
             </div>
             <Link
               href="/admin/locations"
-              className="rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-white hover:bg-emerald-700"
+              className="rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-white hover:bg-[#072872]"
             >
               Manage Locations →
             </Link>
@@ -528,13 +528,13 @@ function SectionDetailsPreview({
               {content.subtitle ? (
                 <p className="font-medium text-slate-700">{String(content.subtitle)}</p>
               ) : null}
-              <p className="mt-0.5 text-[11px] font-semibold text-emerald-800">
+              <p className="mt-0.5 text-[11px] font-semibold text-[#06215E]">
                 {items.length} Featured Advisors (Limit: {limit})
               </p>
             </div>
             <Link
               href="/admin/agents"
-              className="rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-white hover:bg-emerald-700"
+              className="rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-white hover:bg-[#072872]"
             >
               Manage Agents →
             </Link>
@@ -556,7 +556,7 @@ function SectionDetailsPreview({
                   </div>
                   <div className="min-w-0">
                     <p className="truncate text-xs font-bold text-slate-900">{agent.name}</p>
-                    <p className="truncate text-[11px] text-emerald-700">
+                    <p className="truncate text-[11px] text-[#072872]">
                       {agent.designation || "Advisor"}
                     </p>
                     <p className="truncate text-[10px] text-slate-500">{agent.phone}</p>
@@ -593,7 +593,7 @@ function SectionDetailsPreview({
               <p className="line-clamp-2">{String(content.description)}</p>
             ) : null}
             {content.cta_text ? (
-              <p className="font-semibold text-emerald-700">
+              <p className="font-semibold text-[#072872]">
                 Button: {String(content.cta_text)} ({String(content.cta_link || "/properties")})
               </p>
             ) : null}
@@ -621,7 +621,7 @@ function SectionDetailsPreview({
             <button
               type="button"
               onClick={() => onEditSection(section)}
-              className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-emerald-700"
+              className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#072872]"
             >
               Edit Highlights &amp; Prices
             </button>
@@ -638,7 +638,7 @@ function SectionDetailsPreview({
                   className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs"
                 >
                   <span className="truncate font-semibold text-slate-800">{item.name}</span>
-                  <span className="shrink-0 font-bold text-emerald-700">{item.price}</span>
+                  <span className="shrink-0 font-bold text-[#072872]">{item.price}</span>
                 </div>
               ))}
             </div>
@@ -650,20 +650,20 @@ function SectionDetailsPreview({
     case "testimonials": {
       const items = getTestimonialsFromContent(content);
       return (
-        <div className="mt-3 space-y-3 rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5">
+        <div className="mt-3 space-y-3 rounded-xl border border-[#DCE5F7] bg-[#EEF2FB]/40 p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs text-slate-600">
               {content.subtitle ? (
                 <p className="font-medium text-slate-700">{String(content.subtitle)}</p>
               ) : null}
-              <p className="mt-0.5 text-[11px] font-semibold text-emerald-800">
+              <p className="mt-0.5 text-[11px] font-semibold text-[#06215E]">
                 {items.length} Saved {items.length === 1 ? "Entry" : "Entries"} (Shown on Public Homepage)
               </p>
             </div>
             <button
               type="button"
               onClick={() => onAddTrustedBy(section)}
-              className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800"
+              className="rounded-lg bg-[#072872] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#06215E]"
             >
               + Add Trusted By
             </button>
@@ -695,7 +695,7 @@ function SectionDetailsPreview({
                         <button
                           type="button"
                           onClick={() => onEditSection(section, idx)}
-                          className="rounded bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-white hover:bg-emerald-700"
+                          className="rounded bg-slate-900 px-2 py-0.5 text-[11px] font-bold text-white hover:bg-[#072872]"
                         >
                           Edit
                         </button>
@@ -713,7 +713,7 @@ function SectionDetailsPreview({
                     </p>
                   </div>
                   <div className="mt-2.5 flex items-center gap-2 border-t border-slate-100 pt-2">
-                    <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-emerald-50">
+                    <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-[#EEF2FB]">
                       <SafeImage
                         src={item.avatar}
                         alt={item.name}
@@ -1186,7 +1186,7 @@ export default function AdminHomepagePage() {
           <button
             type="button"
             onClick={() => handleAddTrustedByShortcut()}
-            className="rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-800"
+            className="rounded-xl bg-[#072872] px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#06215E]"
           >
             + Add Trusted By
           </button>
@@ -1206,7 +1206,7 @@ export default function AdminHomepagePage() {
         </div>
       ) : null}
       {successMsg ? (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
+        <div className="rounded-xl border border-[#C7D5F2] bg-[#EEF2FB] px-4 py-3 text-xs font-semibold text-[#06215E]">
           {successMsg}
         </div>
       ) : null}
@@ -1226,7 +1226,7 @@ export default function AdminHomepagePage() {
               <button
                 type="button"
                 onClick={startCreate}
-                className="text-xs font-semibold text-emerald-700 hover:underline"
+                className="text-xs font-semibold text-[#072872] hover:underline"
               >
                 + New Section
               </button>
@@ -1532,7 +1532,7 @@ export default function AdminHomepagePage() {
                       { name: "", price: "NPR ", slug: "" },
                     ]);
                   }}
-                  className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800"
+                  className="rounded-lg bg-[#072872] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#06215E]"
                 >
                   + Add Location Price
                 </button>
@@ -1660,7 +1660,7 @@ export default function AdminHomepagePage() {
                         }
                         className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors ${
                           selected
-                            ? "border-emerald-600 bg-emerald-50 text-emerald-950"
+                            ? "border-[#0A3594] bg-[#EEF2FB] text-[#04143B]"
                             : "border-slate-100 bg-slate-50/60 text-slate-700 hover:bg-slate-100"
                         }`}
                       >
@@ -1707,7 +1707,7 @@ export default function AdminHomepagePage() {
                         }
                         className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors ${
                           selected
-                            ? "border-emerald-600 bg-emerald-50 text-emerald-950"
+                            ? "border-[#0A3594] bg-[#EEF2FB] text-[#04143B]"
                             : "border-slate-100 bg-slate-50/60 text-slate-700 hover:bg-slate-100"
                         }`}
                       >
@@ -1752,7 +1752,7 @@ export default function AdminHomepagePage() {
                     setField("items", next);
                     setHighlightedTestimonialIdx(next.length - 1);
                   }}
-                  className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800"
+                  className="rounded-lg bg-[#072872] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#06215E]"
                 >
                   + Add Trusted By
                 </button>
@@ -1762,7 +1762,7 @@ export default function AdminHomepagePage() {
                 <div
                   key={idx}
                   className={`space-y-2.5 rounded-xl border bg-white p-3 ${highlightedTestimonialIdx === idx
-                    ? "border-emerald-500 ring-2 ring-emerald-200"
+                    ? "border-[#1D4ED8] ring-2 ring-[#C7D5F2]"
                     : "border-slate-200"
                     }`}
                 >
@@ -1902,7 +1902,7 @@ export default function AdminHomepagePage() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full rounded-xl bg-emerald-700 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
+            className="w-full rounded-xl bg-[#072872] py-2.5 text-sm font-bold text-white hover:bg-[#06215E] disabled:opacity-60"
           >
             {saving ? "Saving..." : editing ? "Update Section" : "Create Section"}
           </button>
@@ -1921,7 +1921,7 @@ export default function AdminHomepagePage() {
               <div
                 key={sec.id}
                 className={`rounded-2xl border bg-white p-4 shadow-2xs transition-colors ${editing?.id === sec.id
-                  ? "border-emerald-500 ring-1 ring-emerald-200"
+                  ? "border-[#1D4ED8] ring-1 ring-[#C7D5F2]"
                   : "border-slate-200"
                   }`}
               >
@@ -1932,7 +1932,7 @@ export default function AdminHomepagePage() {
                         #{sec.sort_order}
                       </span>
                       <h3 className="font-bold text-slate-900">{sec.title}</h3>
-                      <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-800">
+                      <span className="rounded-full bg-[#EEF2FB] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#06215E]">
                         {sec.section_type}
                       </span>
                     </div>
@@ -1960,7 +1960,7 @@ export default function AdminHomepagePage() {
                       type="button"
                       onClick={() => handleToggleEnabled(sec)}
                       className={`rounded-lg px-2.5 py-1 text-xs font-bold ${sec.is_enabled
-                        ? "bg-emerald-50 text-emerald-800"
+                        ? "bg-[#EEF2FB] text-[#06215E]"
                         : "bg-slate-100 text-slate-500"
                         }`}
                     >
@@ -1972,8 +1972,8 @@ export default function AdminHomepagePage() {
                         editing?.id === sec.id ? startCreate() : startEdit(sec)
                       }
                       className={`rounded-lg px-3 py-1 text-xs font-bold ${editing?.id === sec.id
-                        ? "bg-emerald-700 text-white hover:bg-emerald-800"
-                        : "bg-slate-900 text-white hover:bg-emerald-700"
+                        ? "bg-[#072872] text-white hover:bg-[#06215E]"
+                        : "bg-slate-900 text-white hover:bg-[#072872]"
                         }`}
                     >
                       {editing?.id === sec.id ? "Editing" : "Edit"}

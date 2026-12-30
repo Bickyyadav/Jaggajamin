@@ -95,7 +95,7 @@ export function HandpickedPropertiesSection({
         {/* <div className="flex flex-col gap-5 border-b border-[#E7E6E2] pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="inline-flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#1D352B]" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#072872]" aria-hidden="true" />
               <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#71717A] uppercase">
                 {eyebrow}
               </p>
@@ -110,7 +110,7 @@ export function HandpickedPropertiesSection({
 
           <Link
             href={viewAllHref}
-            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#E4E4E7] bg-white px-4.5 py-2 text-[12px] font-medium text-[#18181B] shadow-2xs transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white lg:self-end"
+            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#E4E4E7] bg-white px-4.5 py-2 text-[12px] font-medium text-[#18181B] shadow-2xs transition-all duration-200 hover:border-[#072872] hover:bg-[#072872] hover:text-white lg:self-end"
           >
             <span>{viewAllLabel}</span>
             <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -130,8 +130,8 @@ export function HandpickedPropertiesSection({
                   className={cn(
                     "shrink-0 rounded-full border px-4 py-1.5 text-[12px] transition-all duration-200",
                     isActive
-                      ? "border-[#1D352B] bg-[#1D352B] font-medium text-white shadow-xs"
-                      : "border-[#E4E4E7] bg-white font-normal text-[#52525B] hover:border-[#1D352B]/40 hover:text-[#18181B]"
+                      ? "border-[#072872] bg-[#072872] font-medium text-white shadow-xs"
+                      : "border-[#E4E4E7] bg-white font-normal text-[#52525B] hover:border-[#072872]/40 hover:text-[#18181B]"
                   )}
                 >
                   {tab.label}

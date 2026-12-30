@@ -45,10 +45,10 @@ export function FeaturedAgentsSection({
             return (
               <article
                 key={agent.id}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#1D352B] bg-white shadow-[0_6px_24px_-8px_rgba(24,24,27,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-14px_rgba(29,53,43,0.22)]"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#072872] bg-white shadow-[0_6px_24px_-8px_rgba(24,24,27,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-14px_rgba(29,53,43,0.22)]"
               >
                 {/* Top accent bar */}
-                <div className="h-1 w-full bg-[#1D352B]" aria-hidden="true" />
+                <div className="h-1 w-full bg-[#072872]" aria-hidden="true" />
 
                 <div className="flex flex-1 flex-col justify-between p-4.5 sm:p-6">
                   <div>
@@ -56,7 +56,7 @@ export function FeaturedAgentsSection({
                     <div className="flex items-start gap-3.5 sm:gap-4">
                       <Link
                         href={`/agents/${agent.slug}`}
-                        className="relative h-14 w-14 shrink-0 rounded-2xl ring-2 ring-[#1D352B]/15 ring-offset-2 transition-transform duration-300 group-hover:scale-[1.03] sm:h-18 sm:w-18"
+                        className="relative h-14 w-14 shrink-0 rounded-2xl ring-2 ring-[#072872]/15 ring-offset-2 transition-transform duration-300 group-hover:scale-[1.03] sm:h-18 sm:w-18"
                       >
                         <SafeImage
                           src={agent.profile_image}
@@ -65,7 +65,7 @@ export function FeaturedAgentsSection({
                           className="h-full w-full rounded-2xl object-cover"
                         />
                         <span
-                          className="absolute -right-0.5 -bottom-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#1D352B]"
+                          className="absolute -right-0.5 -bottom-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#072872]"
                           aria-hidden="true"
                         />
                       </Link>
@@ -73,14 +73,14 @@ export function FeaturedAgentsSection({
                       <div className="min-w-0 flex-1">
                         <Link
                           href={`/agents/${agent.slug}`}
-                          className="font-display block truncate text-[19px] leading-snug font-semibold tracking-[-0.02em] text-[#18181B] transition-colors group-hover:text-[#1D352B]"
+                          className="font-display block truncate text-[19px] leading-snug font-semibold tracking-[-0.02em] text-[#18181B] transition-colors group-hover:text-[#072872]"
                         >
                           {agent.name}
                         </Link>
                         <p className="mt-0.5 truncate text-[12.5px] font-medium text-[#52525B]">
                           {agent.designation || "Property Advisor"}
                         </p>
-                        <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#1D352B]/15 bg-[#F7F6F2] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#1D352B]">
+                        <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#072872]/15 bg-[#F7F6F2] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#072872]">
                           <BuildingIcon className="h-3 w-3 shrink-0" />
                           <span>
                             {listingsCount} Active{" "}
@@ -102,7 +102,7 @@ export function FeaturedAgentsSection({
                         href={`tel:${agent.phone.replace(/\s+/g, "")}`}
                         className="group/contact -mx-2 flex items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-[#F7F6F2] hover:text-[#18181B]"
                       >
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#F7F6F2] text-[#1D352B] transition-colors group-hover/contact:bg-[#1D352B] group-hover/contact:text-white">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#F7F6F2] text-[#072872] transition-colors group-hover/contact:bg-[#072872] group-hover/contact:text-white">
                           <PhoneIcon className="h-3.5 w-3.5" />
                         </span>
                         <span className="font-medium tabular-nums">
@@ -113,7 +113,7 @@ export function FeaturedAgentsSection({
                         href={`mailto:${agent.email}`}
                         className="group/contact -mx-2 flex items-center gap-2.5 truncate rounded-lg px-2 py-1.5 transition-colors hover:bg-[#F7F6F2] hover:text-[#18181B]"
                       >
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#F7F6F2] text-[#1D352B] transition-colors group-hover/contact:bg-[#1D352B] group-hover/contact:text-white">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#F7F6F2] text-[#072872] transition-colors group-hover/contact:bg-[#072872] group-hover/contact:text-white">
                           <MailIcon className="h-3.5 w-3.5" />
                         </span>
                         <span className="truncate font-medium">
@@ -127,13 +127,13 @@ export function FeaturedAgentsSection({
                   <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#E7E6E2] pt-4">
                     <Link
                       href={`/properties?agent_id=${agent.id}`}
-                      className="text-[12px] font-medium text-[#71717A] underline-offset-4 transition-colors hover:text-[#1D352B] hover:underline"
+                      className="text-[12px] font-medium text-[#71717A] underline-offset-4 transition-colors hover:text-[#072872] hover:underline"
                     >
                       Browse listings
                     </Link>
                     <Link
                       href={`/agents/${agent.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#1D352B] px-4.5 py-2 text-[12px] font-semibold text-white shadow-xs transition-all hover:bg-[#152820]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#072872] px-4.5 py-2 text-[12px] font-semibold text-white shadow-xs transition-all hover:bg-[#051D54]"
                     >
                       <span>View Profile</span>
                       <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />

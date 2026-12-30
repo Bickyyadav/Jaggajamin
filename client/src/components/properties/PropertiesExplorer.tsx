@@ -159,12 +159,12 @@ export function PropertiesExplorer({
                   type="text"
                   defaultValue={initialFilters.keyword || ""}
                   placeholder="Search by title, area, municipality, or district..."
-                  className="h-10 w-full rounded-[6px] border border-[#E7E6E2] bg-[#F7F6F2] pr-3 pl-10 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-[6px] border border-[#E7E6E2] bg-[#F7F6F2] pr-3 pl-10 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#072872] focus:bg-white focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex h-10 shrink-0 items-center justify-center rounded-[6px] bg-[#1D352B] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#152820]"
+                className="inline-flex h-10 shrink-0 items-center justify-center rounded-[6px] bg-[#072872] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#051D54]"
               >
                 Search
               </button>
@@ -195,12 +195,12 @@ export function PropertiesExplorer({
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 hover:border-emerald-300 hover:bg-emerald-50 lg:hidden"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-800 hover:border-[#93C5FD] hover:bg-[#EEF2FB] lg:hidden"
                 >
-                  <SlidersIcon className="h-4 w-4 text-emerald-700" />
+                  <SlidersIcon className="h-4 w-4 text-[#072872]" />
                   <span>Filters</span>
                   {activeFilterChips.length > 0 ? (
-                    <span className="rounded-full bg-emerald-700 px-1.5 py-0.5 text-[10px] text-white">
+                    <span className="rounded-full bg-[#072872] px-1.5 py-0.5 text-[10px] text-white">
                       {activeFilterChips.length}
                     </span>
                   ) : null}
@@ -226,7 +226,7 @@ export function PropertiesExplorer({
                   onChange={(e) =>
                     handleFilterChange({ sort_by: e.target.value as PropertySortBy })
                   }
-                  className="h-9.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none sm:w-auto sm:text-sm"
+                  className="h-9.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-800 focus:border-[#0A3594] focus:bg-white focus:outline-none sm:w-auto sm:text-sm"
                 >
                   {SORT_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -244,7 +244,7 @@ export function PropertiesExplorer({
                     className={cn(
                       "flex h-7.5 w-8 items-center justify-center rounded-lg transition-colors",
                       viewMode === "grid"
-                        ? "bg-white text-emerald-700 shadow-2xs"
+                        ? "bg-white text-[#072872] shadow-2xs"
                         : "text-slate-500 hover:text-slate-800"
                     )}
                   >
@@ -257,7 +257,7 @@ export function PropertiesExplorer({
                     className={cn(
                       "flex h-7.5 w-8 items-center justify-center rounded-lg transition-colors",
                       viewMode === "list"
-                        ? "bg-white text-emerald-700 shadow-2xs"
+                        ? "bg-white text-[#072872] shadow-2xs"
                         : "text-slate-500 hover:text-slate-800"
                     )}
                   >
@@ -275,7 +275,7 @@ export function PropertiesExplorer({
                     key={chip.key}
                     type="button"
                     onClick={() => handleFilterChange({ [chip.key]: undefined })}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#C7D5F2] bg-[#EEF2FB] px-3 py-1 text-xs font-semibold text-[#06215E] transition-colors hover:bg-[#DCE5F7]"
                   >
                     <span>{chip.label}</span>
                     <CloseIcon className="h-3.5 w-3.5" />
@@ -334,7 +334,7 @@ export function PropertiesExplorer({
               </>
             ) : (
               <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center shadow-2xs">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EEF2FB] text-[#072872]">
                   <BuildingIcon className="h-7 w-7" />
                 </div>
                 <h2 className="mt-4 text-lg font-bold text-slate-900">
@@ -347,7 +347,7 @@ export function PropertiesExplorer({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="mt-6 inline-flex items-center rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-emerald-800"
+                  className="mt-6 inline-flex items-center rounded-xl bg-[#072872] px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#06215E]"
                 >
                   Reset All Filters
                 </button>
@@ -367,14 +367,14 @@ export function PropertiesExplorer({
           <div className="relative z-10 flex max-h-[85dvh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-[#FDFCF9] shadow-2xl ring-1 ring-black/10">
             <div className="flex shrink-0 items-center justify-between border-b border-[#E7E6E2] bg-white px-4 py-3.5">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#1D352B]/10 text-[#1D352B]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#072872]/10 text-[#072872]">
                   <SlidersIcon className="h-4 w-4" />
                 </span>
                 <span className="font-display text-base font-bold tracking-[-0.02em] text-[#18181B]">
                   Refine Search
                 </span>
                 {activeFilterChips.length > 0 ? (
-                  <span className="rounded-full bg-[#1D352B] px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                  <span className="rounded-full bg-[#072872] px-2 py-0.5 font-mono text-[10px] font-bold text-white">
                     {activeFilterChips.length}
                   </span>
                 ) : null}
@@ -383,7 +383,7 @@ export function PropertiesExplorer({
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
                 aria-label="Close filters"
-                className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#52525B] transition-colors hover:border-[#1D352B] hover:text-[#18181B]"
+                className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#52525B] transition-colors hover:border-[#072872] hover:text-[#18181B]"
               >
                 <CloseIcon className="h-4 w-4" />
               </button>
@@ -414,7 +414,7 @@ export function PropertiesExplorer({
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
-                className="flex h-11 w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#1D352B] to-[#14271F] px-5 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(29,53,43,0.55)] transition-all hover:opacity-95"
+                className="flex h-11 w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#072872] to-[#051B4D] px-5 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(29,53,43,0.55)] transition-all hover:opacity-95"
               >
                 Show Results ({initialData.meta.total})
               </button>

@@ -160,7 +160,7 @@ export default function AdminInquiriesPage() {
                     <h2 className="text-base font-bold text-slate-900">
                       {inq.customer_name}
                     </h2>
-                    <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+                    <span className="rounded-full bg-[#EEF2FB] px-2.5 py-0.5 text-xs font-bold text-[#06215E]">
                       {inq.inquiry_type}
                     </span>
                     <span className="text-xs text-slate-400">
@@ -174,7 +174,7 @@ export default function AdminInquiriesPage() {
                     <Link
                       href={`/properties/${inq.property.slug}`}
                       target="_blank"
-                      className="mt-1 inline-block text-xs font-bold text-emerald-700 hover:underline"
+                      className="mt-1 inline-block text-xs font-bold text-[#072872] hover:underline"
                     >
                       Property: {inq.property.title}
                     </Link>
@@ -219,12 +219,12 @@ export default function AdminInquiriesPage() {
                     setNotesDraft((prev) => ({ ...prev, [inq.id]: e.target.value }))
                   }
                   placeholder="Add internal admin notes..."
-                  className="h-9.5 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs focus:border-emerald-600 focus:bg-white focus:outline-none"
+                  className="h-9.5 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs focus:border-[#0A3594] focus:bg-white focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => handleSaveNotes(inq)}
-                  className="h-9.5 rounded-xl bg-slate-900 px-4 text-xs font-bold text-white hover:bg-emerald-700"
+                  className="h-9.5 rounded-xl bg-slate-900 px-4 text-xs font-bold text-white hover:bg-[#072872]"
                 >
                   Save Notes
                 </button>

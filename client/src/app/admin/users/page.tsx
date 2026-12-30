@@ -112,18 +112,18 @@ export default function AdminUsersPage() {
       ) : null}
 
       {/* Admin Permissions Card */}
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5">
-        <h2 className="text-sm font-bold text-emerald-900">
+      <div className="rounded-2xl border border-[#C7D5F2] bg-[#EEF2FB]/60 p-5">
+        <h2 className="text-sm font-bold text-[#051D54]">
           Active Admin Role Permissions ({currentUser?.permissions.length || 0})
         </h2>
-        <p className="mt-0.5 text-xs text-emerald-800">
+        <p className="mt-0.5 text-xs text-[#06215E]">
           Your administrator account holds full permissions to create, update, publish, and delete all resources.
         </p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {currentUser?.permissions.map((perm) => (
             <span
               key={perm}
-              className="rounded-lg border border-emerald-200 bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-800"
+              className="rounded-lg border border-[#C7D5F2] bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-[#06215E]"
             >
               {perm}
             </span>
@@ -173,7 +173,7 @@ export default function AdminUsersPage() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full rounded-xl bg-emerald-700 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
+            className="w-full rounded-xl bg-[#072872] py-2.5 text-sm font-bold text-white hover:bg-[#06215E] disabled:opacity-60"
           >
             {saving ? "Creating..." : "Create Customer"}
           </button>
@@ -221,7 +221,7 @@ export default function AdminUsersPage() {
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                             u.is_active
-                              ? "bg-emerald-50 text-emerald-700"
+                              ? "bg-[#EEF2FB] text-[#072872]"
                               : "bg-rose-50 text-rose-700"
                           }`}
                         >

@@ -22,7 +22,7 @@ async function AgentsContent() {
     <div className="bg-slate-50/70 py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 uppercase">
+          <span className="inline-flex items-center rounded-full bg-[#EEF2FB] px-3 py-1 text-xs font-semibold text-[#06215E] uppercase">
             Advisory Team
           </span>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
@@ -40,7 +40,7 @@ async function AgentsContent() {
               return (
                 <article
                   key={agent.id}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-lg"
+                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#C7D5F2] hover:shadow-lg"
                 >
                   <div>
                     <div className="flex items-start gap-4">
@@ -58,14 +58,14 @@ async function AgentsContent() {
                       <div className="min-w-0">
                         <Link
                           href={`/agents/${agent.slug}`}
-                          className="block truncate text-lg font-bold text-slate-900 hover:text-emerald-700"
+                          className="block truncate text-lg font-bold text-slate-900 hover:text-[#072872]"
                         >
                           {agent.name}
                         </Link>
-                        <p className="text-xs font-semibold text-emerald-700">
+                        <p className="text-xs font-semibold text-[#072872]">
                           {agent.designation || "Property Advisor"}
                         </p>
-                        <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
+                        <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FB] px-2.5 py-1 text-xs font-semibold text-[#06215E]">
                           <BuildingIcon className="h-3.5 w-3.5" />
                           <span>
                             {count} Active {count === 1 ? "Listing" : "Listings"}
@@ -83,14 +83,14 @@ async function AgentsContent() {
                     <div className="mt-5 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-600">
                       <a
                         href={`tel:${agent.phone.replace(/\s+/g, "")}`}
-                        className="flex items-center gap-2 hover:text-emerald-700"
+                        className="flex items-center gap-2 hover:text-[#072872]"
                       >
                         <PhoneIcon className="h-4 w-4 text-slate-400" />
                         <span>{agent.phone}</span>
                       </a>
                       <a
                         href={`mailto:${agent.email}`}
-                        className="flex items-center gap-2 truncate hover:text-emerald-700"
+                        className="flex items-center gap-2 truncate hover:text-[#072872]"
                       >
                         <MailIcon className="h-4 w-4 shrink-0 text-slate-400" />
                         <span className="truncate">{agent.email}</span>
@@ -101,13 +101,13 @@ async function AgentsContent() {
                   <div className="mt-6 flex items-center justify-between gap-3">
                     <Link
                       href={`/properties?agent_id=${agent.id}`}
-                      className="text-xs font-semibold text-slate-500 hover:text-emerald-700"
+                      className="text-xs font-semibold text-slate-500 hover:text-[#072872]"
                     >
                       View Listings
                     </Link>
                     <Link
                       href={`/agents/${agent.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-700"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#072872]"
                     >
                       <span>Profile</span>
                       <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -125,7 +125,7 @@ async function AgentsContent() {
             </p>
             <Link
               href="/contact"
-              className="mt-4 inline-flex rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+              className="mt-4 inline-flex rounded-xl bg-[#072872] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#06215E]"
             >
               Contact Us
             </Link>

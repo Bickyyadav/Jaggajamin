@@ -243,7 +243,7 @@ export default function AdminAgentsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 rounded-xl bg-emerald-700 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
+              className="flex-1 rounded-xl bg-[#072872] py-2.5 text-sm font-bold text-white hover:bg-[#06215E] disabled:opacity-60"
             >
               {saving ? "Saving..." : editing ? "Update Agent" : "Create Agent"}
             </button>
@@ -303,7 +303,7 @@ export default function AdminAgentsPage() {
                         <span
                           className={`inline-block w-fit rounded-full px-2 py-0.5 text-[11px] font-bold ${
                             agent.is_active
-                              ? "bg-emerald-50 text-emerald-700"
+                              ? "bg-[#EEF2FB] text-[#072872]"
                               : "bg-slate-100 text-slate-500"
                           }`}
                         >

@@ -30,7 +30,7 @@ export function PropertyFilterSidebar({
         <button
           type="button"
           onClick={onResetFilters}
-          className="text-[11px] font-semibold text-[#1D352B] hover:text-[#152820]"
+          className="text-[11px] font-semibold text-[#072872] hover:text-[#051D54]"
         >
           Reset All
         </button>
@@ -47,8 +47,8 @@ export function PropertyFilterSidebar({
             onClick={() => onChangeFilter({ listing_type: undefined })}
             className={`rounded-lg border px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors ${
               !filters.listing_type
-                ? "border-[#1D352B] bg-[#1D352B] text-white"
-                : "border-slate-200 bg-white text-slate-700 hover:border-[#1D352B]"
+                ? "border-[#072872] bg-[#072872] text-white"
+                : "border-slate-200 bg-white text-slate-700 hover:border-[#072872]"
             }`}
           >
             All
@@ -66,8 +66,8 @@ export function PropertyFilterSidebar({
                 }
                 className={`rounded-lg border px-2.5 py-1.5 text-[11.5px] font-semibold transition-colors ${
                   active
-                    ? "border-[#1D352B] bg-[#1D352B] text-white"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-[#1D352B]"
+                    ? "border-[#072872] bg-[#072872] text-white"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-[#072872]"
                 }`}
               >
                 {item.value}
@@ -91,7 +91,7 @@ export function PropertyFilterSidebar({
           onChange={(e) =>
             onChangeFilter({ property_type: e.target.value || undefined })
           }
-          className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+          className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-[#0A3594] focus:bg-white focus:outline-none"
         >
           <option value="">All Property Types</option>
           {PROPERTY_TYPES.map((type) => (
@@ -117,7 +117,7 @@ export function PropertyFilterSidebar({
             onChange={(e) =>
               onChangeFilter({ category_slug: e.target.value || undefined })
             }
-            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-[#0A3594] focus:bg-white focus:outline-none"
           >
             <option value="">All Categories</option>
             {categories.map((cat) => (
@@ -143,7 +143,7 @@ export function PropertyFilterSidebar({
           onChange={(e) =>
             onChangeFilter({ location_slug: e.target.value || undefined })
           }
-          className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+          className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-[#0A3594] focus:bg-white focus:outline-none"
         >
           <option value="">All Locations</option>
           {locations.map((loc) => (
@@ -158,7 +158,7 @@ export function PropertyFilterSidebar({
           value={filters.district || ""}
           onChange={(e) => onChangeFilter({ district: e.target.value || undefined })}
           placeholder="Or type district (e.g. Kathmandu)"
-          className="mt-1.5 h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none"
+          className="mt-1.5 h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#0A3594] focus:bg-white focus:outline-none"
         />
       </div>
 
@@ -179,7 +179,7 @@ export function PropertyFilterSidebar({
               });
             }
           }}
-          className="mb-1.5 h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+          className="mb-1.5 h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-[#0A3594] focus:bg-white focus:outline-none"
         >
           <option value="">Custom / Select Range</option>
           {PRICE_RANGE_PRESETS.map((preset, idx) => (
@@ -197,7 +197,7 @@ export function PropertyFilterSidebar({
               onChangeFilter({ min_price: e.target.value || undefined })
             }
             placeholder="Min NPR"
-            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-[#0A3594] focus:bg-white focus:outline-none"
           />
           <input
             type="number"
@@ -207,7 +207,7 @@ export function PropertyFilterSidebar({
               onChangeFilter({ max_price: e.target.value || undefined })
             }
             placeholder="Max NPR"
-            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-[#0A3594] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
@@ -227,7 +227,7 @@ export function PropertyFilterSidebar({
             onChange={(e) =>
               onChangeFilter({ bedrooms: e.target.value || undefined })
             }
-            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-medium text-slate-800 focus:border-[#0A3594] focus:bg-white focus:outline-none"
           >
             <option value="">Any</option>
             <option value="1">1+ Beds</option>
@@ -251,7 +251,7 @@ export function PropertyFilterSidebar({
             onChange={(e) =>
               onChangeFilter({ bathrooms: e.target.value || undefined })
             }
-            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-medium text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-medium text-slate-800 focus:border-[#0A3594] focus:bg-white focus:outline-none"
           >
             <option value="">Any</option>
             <option value="1">1+ Baths</option>
@@ -277,7 +277,7 @@ export function PropertyFilterSidebar({
               onChangeFilter({ min_area: e.target.value || undefined })
             }
             placeholder="Min Area"
-            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-[#0A3594] focus:bg-white focus:outline-none"
           />
           <input
             type="number"
@@ -288,7 +288,7 @@ export function PropertyFilterSidebar({
               onChangeFilter({ max_area: e.target.value || undefined })
             }
             placeholder="Max Area"
-            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-8.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs text-slate-800 focus:border-[#0A3594] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
@@ -302,7 +302,7 @@ export function PropertyFilterSidebar({
           onChange={(e) =>
             onChangeFilter({ is_featured: e.target.checked ? "true" : undefined })
           }
-          className="h-4 w-4 rounded border-slate-300 accent-[#1D352B] focus:ring-[#1D352B]"
+          className="h-4 w-4 rounded border-slate-300 accent-[#072872] focus:ring-[#072872]"
         />
       </label>
     </div>

@@ -20,7 +20,7 @@ async function ContactContent() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#1D352B]/20 bg-[#1D352B] px-3.5 py-1 font-mono text-[11px] font-medium tracking-[0.14em] text-white uppercase shadow-xs">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#072872]/20 bg-[#072872] px-3.5 py-1 font-mono text-[11px] font-medium tracking-[0.14em] text-white uppercase shadow-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" aria-hidden="true" />
               Contact Us
             </span>
@@ -32,8 +32,8 @@ async function ContactContent() {
             </p>
 
             <div className="mt-7 space-y-3.5">
-              <div className="flex items-start gap-3.5 rounded-[10px] border border-[#E7E6E2] bg-white p-4.5 transition-colors hover:border-[#1D352B]/35 sm:p-5">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2]">
+              <div className="flex items-start gap-3.5 rounded-[10px] border border-[#E7E6E2] bg-white p-4.5 transition-colors hover:border-[#072872]/35 sm:p-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#F7F6F2] text-[#072872] ring-1 ring-[#E7E6E2]">
                   <MapPinIcon className="h-4.5 w-4.5" />
                 </span>
                 <div className="min-w-0">
@@ -48,16 +48,16 @@ async function ContactContent() {
 
               <a
                 href={`tel:${phone.replace(/\s+/g, "")}`}
-                className="group flex items-start gap-3.5 rounded-[10px] border border-[#E7E6E2] bg-white p-4.5 transition-colors hover:border-[#1D352B]/35 sm:p-5"
+                className="group flex items-start gap-3.5 rounded-[10px] border border-[#E7E6E2] bg-white p-4.5 transition-colors hover:border-[#072872]/35 sm:p-5"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2] transition-colors group-hover:bg-[#1D352B] group-hover:text-white">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#F7F6F2] text-[#072872] ring-1 ring-[#E7E6E2] transition-colors group-hover:bg-[#072872] group-hover:text-white">
                   <PhoneIcon className="h-4.5 w-4.5" />
                 </span>
                 <div className="min-w-0">
                   <h2 className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#71717A] uppercase">
                     Phone &amp; WhatsApp
                   </h2>
-                  <p className="mt-1 text-sm font-semibold text-[#18181B] tabular-nums transition-colors group-hover:text-[#1D352B]">
+                  <p className="mt-1 text-sm font-semibold text-[#18181B] tabular-nums transition-colors group-hover:text-[#072872]">
                     {phone}
                   </p>
                   {settings?.whatsapp ? (
@@ -70,23 +70,23 @@ async function ContactContent() {
 
               <a
                 href={`mailto:${email}`}
-                className="group flex items-start gap-3.5 rounded-[10px] border border-[#E7E6E2] bg-white p-4.5 transition-colors hover:border-[#1D352B]/35 sm:p-5"
+                className="group flex items-start gap-3.5 rounded-[10px] border border-[#E7E6E2] bg-white p-4.5 transition-colors hover:border-[#072872]/35 sm:p-5"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2] transition-colors group-hover:bg-[#1D352B] group-hover:text-white">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#F7F6F2] text-[#072872] ring-1 ring-[#E7E6E2] transition-colors group-hover:bg-[#072872] group-hover:text-white">
                   <MailIcon className="h-4.5 w-4.5" />
                 </span>
                 <div className="min-w-0">
                   <h2 className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#71717A] uppercase">
                     Email
                   </h2>
-                  <p className="mt-1 truncate text-sm font-semibold text-[#18181B] transition-colors group-hover:text-[#1D352B]">
+                  <p className="mt-1 truncate text-sm font-semibold text-[#18181B] transition-colors group-hover:text-[#072872]">
                     {email}
                   </p>
                 </div>
               </a>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[10px] border border-[#E7E6E2] bg-white/70 px-4.5 py-3 text-xs font-medium text-[#1D352B]">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[10px] border border-[#E7E6E2] bg-white/70 px-4.5 py-3 text-xs font-medium text-[#072872]">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircleIcon className="h-4 w-4 shrink-0" />
                 Verified Local Advisors

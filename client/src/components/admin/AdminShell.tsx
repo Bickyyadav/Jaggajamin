@@ -70,34 +70,34 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
 
 const ICON_COLOR_MAP: Record<NavItem["icon"], string> = {
   dashboard: "bg-blue-500/15 text-blue-400 group-hover:bg-blue-500/25",
-  properties: "bg-emerald-500/15 text-emerald-400 group-hover:bg-emerald-500/25",
+  properties: "bg-[#1D4ED8]/15 text-[#60A5FA] group-hover:bg-[#1D4ED8]/25",
   categories: "bg-amber-500/15 text-amber-400 group-hover:bg-amber-500/25",
   locations: "bg-rose-500/15 text-rose-400 group-hover:bg-rose-500/25",
   agents: "bg-indigo-500/15 text-indigo-400 group-hover:bg-indigo-500/25",
   inquiries: "bg-sky-500/15 text-sky-400 group-hover:bg-sky-500/25",
   banners: "bg-rose-500/15 text-rose-400 group-hover:bg-rose-500/25",
   homepage: "bg-amber-500/15 text-amber-400 group-hover:bg-amber-500/25",
-  menus: "bg-teal-500/15 text-teal-400 group-hover:bg-teal-500/25",
+  menus: "bg-[#1D4ED8]/15 text-[#60A5FA] group-hover:bg-[#1D4ED8]/25",
   pages: "bg-blue-500/15 text-blue-400 group-hover:bg-blue-500/25",
   media: "bg-violet-500/15 text-violet-400 group-hover:bg-violet-500/25",
   settings: "bg-white/10 text-slate-300 group-hover:bg-white/15",
-  users: "bg-emerald-500/15 text-emerald-400 group-hover:bg-emerald-500/25",
+  users: "bg-[#1D4ED8]/15 text-[#60A5FA] group-hover:bg-[#1D4ED8]/25",
 };
 
 const ACTIVE_ICON_COLOR_MAP: Record<NavItem["icon"], string> = {
   dashboard: "bg-blue-700 text-white shadow-xs shadow-blue-900/20",
-  properties: "bg-emerald-600 text-white shadow-xs shadow-emerald-900/20",
+  properties: "bg-[#0A3594] text-white shadow-xs shadow-[#051D54]/20",
   categories: "bg-amber-700 text-white shadow-xs shadow-amber-900/20",
   locations: "bg-rose-600 text-white shadow-xs shadow-rose-900/20",
   agents: "bg-indigo-600 text-white shadow-xs shadow-indigo-900/20",
   inquiries: "bg-sky-600 text-white shadow-xs shadow-sky-900/20",
   banners: "bg-rose-600 text-white shadow-xs shadow-rose-900/20",
   homepage: "bg-amber-700 text-white shadow-xs shadow-amber-900/20",
-  menus: "bg-teal-600 text-white shadow-xs shadow-teal-900/20",
+  menus: "bg-[#0A3594] text-white shadow-xs shadow-[#051D54]/20",
   pages: "bg-blue-700 text-white shadow-xs shadow-blue-900/20",
   media: "bg-violet-600 text-white shadow-xs shadow-violet-900/20",
   settings: "bg-slate-800 text-white shadow-xs shadow-slate-900/20",
-  users: "bg-emerald-600 text-white shadow-xs shadow-emerald-900/20",
+  users: "bg-[#0A3594] text-white shadow-xs shadow-[#051D54]/20",
 };
 
 function NavIcon({ icon, className }: { icon: NavItem["icon"]; className?: string }) {
@@ -182,7 +182,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             </p>
             <Link
               href="/"
-              className="mt-4 inline-block text-xs font-bold text-emerald-700 hover:underline"
+              className="mt-4 inline-block text-xs font-bold text-[#072872] hover:underline"
             >
               Return to Home
             </Link>
@@ -288,7 +288,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                         </span>
                         <span className="truncate">{item.label}</span>
                         {isTransitioning ? (
-                          <span className="ml-auto h-1.5 w-1.5 animate-ping rounded-full bg-emerald-400" />
+                          <span className="ml-auto h-1.5 w-1.5 animate-ping rounded-full bg-[#60A5FA]" />
                         ) : null}
                       </Link>
                     );
@@ -308,7 +308,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
-              <ShieldCheckIcon className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+              <ShieldCheckIcon className="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
               <span className="truncate text-[11px] font-semibold text-slate-100">
                 {user?.permissions.length || 20} permissions
               </span>
@@ -380,7 +380,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 <MenuIcon className="h-5 w-5" />
               </button>
               <div className="flex items-center gap-2.5">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" />
+                <span className="h-2 w-2 rounded-full bg-[#1D4ED8] shadow-[0_0_8px_#10b981]" />
                 <span className="text-sm font-extrabold tracking-tight text-slate-900">
                   Admin Control Panel
                 </span>
@@ -390,14 +390,14 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <div className="flex items-center gap-2.5">
               <Link
                 href="/admin/properties?new=1"
-                className="rounded-full bg-gradient-to-r from-emerald-700 to-teal-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:from-emerald-800 hover:to-teal-800"
+                className="rounded-full bg-gradient-to-r from-[#072872] to-[#072872] px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:from-[#06215E] hover:to-[#06215E]"
               >
                 + Add Property
               </Link>
               <Link
                 href="/"
                 target="_blank"
-                className="hidden rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-emerald-300 hover:bg-emerald-50/60 hover:text-emerald-800 sm:inline-block"
+                className="hidden rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-[#93C5FD] hover:bg-[#EEF2FB]/60 hover:text-[#06215E] sm:inline-block"
               >
                 View Website
               </Link>

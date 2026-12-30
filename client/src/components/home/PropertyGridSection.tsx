@@ -52,7 +52,7 @@ export function PropertyGridSection({
             </p>
             <Link
               href="/properties"
-              className="mt-4 inline-flex items-center rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+              className="mt-4 inline-flex items-center rounded-xl bg-[#072872] px-4 py-2 text-sm font-semibold text-white hover:bg-[#06215E]"
             >
               Browse All Properties
             </Link>

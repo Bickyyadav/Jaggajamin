@@ -52,7 +52,7 @@ export default function AccountPage() {
       <div className="bg-[#F7F6F2] py-16 sm:py-24">
         <div className="mx-auto max-w-lg px-4">
           <div className="relative overflow-hidden rounded-[12px] border border-[#E7E6E2] bg-white p-8 text-center shadow-[0_14px_36px_-16px_rgba(24,24,27,0.1)]">
-            <div className="absolute inset-x-0 top-0 h-1 bg-[#1D352B]" aria-hidden="true" />
+            <div className="absolute inset-x-0 top-0 h-1 bg-[#072872]" aria-hidden="true" />
             <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#71717A] uppercase">
               Account Access
             </p>
@@ -65,13 +65,13 @@ export default function AccountPage() {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href="/login?next=/account"
-                className="rounded-full bg-[#1D352B] px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#152820]"
+                className="rounded-full bg-[#072872] px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#051D54]"
               >
                 Login
               </Link>
               <Link
                 href="/register"
-                className="rounded-full border border-[#E4E4E7] bg-white px-6 py-2.5 text-xs font-semibold text-[#18181B] transition-colors hover:border-[#1D352B] hover:text-[#1D352B]"
+                className="rounded-full border border-[#E4E4E7] bg-white px-6 py-2.5 text-xs font-semibold text-[#18181B] transition-colors hover:border-[#072872] hover:text-[#072872]"
               >
                 Register
               </Link>
@@ -127,11 +127,11 @@ export default function AccountPage() {
       <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
         {/* Profile Header */}
         <div className="relative overflow-hidden rounded-[12px] border border-[#E7E6E2] bg-white p-6 shadow-[0_14px_38px_-18px_rgba(24,24,27,0.08)] sm:p-8">
-          <div className="absolute inset-x-0 top-0 h-1 bg-[#1D352B]" aria-hidden="true" />
+          <div className="absolute inset-x-0 top-0 h-1 bg-[#072872]" aria-hidden="true" />
 
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
             <div className="flex items-center gap-4">
-              <div className="font-display flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#1D352B] text-lg font-semibold text-white">
+              <div className="font-display flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#072872] text-lg font-semibold text-white">
                 {initials}
               </div>
               <div className="min-w-0">
@@ -147,14 +147,14 @@ export default function AccountPage() {
 
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2 rounded-[8px] border border-[#E7E6E2] bg-[#F7F6F2] px-3.5 py-2">
-                <HeartIcon className="h-4 w-4 text-[#1D352B]" />
+                <HeartIcon className="h-4 w-4 text-[#072872]" />
                 <span className="font-mono text-xs font-semibold text-[#18181B] tabular-nums">
                   {favorites.length}
                 </span>
                 <span className="text-xs text-[#71717A]">Saved</span>
               </div>
               <div className="flex items-center gap-2 rounded-[8px] border border-[#E7E6E2] bg-[#F7F6F2] px-3.5 py-2">
-                <MailIcon className="h-4 w-4 text-[#1D352B]" />
+                <MailIcon className="h-4 w-4 text-[#072872]" />
                 <span className="font-mono text-xs font-semibold text-[#18181B] tabular-nums">
                   {inquiries.length}
                 </span>
@@ -184,7 +184,7 @@ export default function AccountPage() {
                 required
                 value={fullName}
                 onChange={(e) => setDraftFullName(e.target.value)}
-                className="h-11 w-full rounded-[6px] border border-[#E7E6E2] bg-[#F7F6F2] px-3.5 text-sm text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                className="h-11 w-full rounded-[6px] border border-[#E7E6E2] bg-[#F7F6F2] px-3.5 text-sm text-[#18181B] focus:border-[#072872] focus:bg-white focus:outline-none"
               />
             </div>
             <div>
@@ -196,21 +196,21 @@ export default function AccountPage() {
                 value={phone}
                 onChange={(e) => setDraftPhone(e.target.value)}
                 placeholder="+977-98XXXXXXXX"
-                className="h-11 w-full rounded-[6px] border border-[#E7E6E2] bg-[#F7F6F2] px-3.5 text-sm text-[#18181B] placeholder:text-[#A1A1AA] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                className="h-11 w-full rounded-[6px] border border-[#E7E6E2] bg-[#F7F6F2] px-3.5 text-sm text-[#18181B] placeholder:text-[#A1A1AA] focus:border-[#072872] focus:bg-white focus:outline-none"
               />
             </div>
             <div className="flex items-end">
               <button
                 type="submit"
                 disabled={savingProfile}
-                className="h-11 w-full rounded-[6px] bg-[#1D352B] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#152820] disabled:opacity-60 sm:w-auto"
+                className="h-11 w-full rounded-[6px] bg-[#072872] px-6 text-xs font-semibold text-white transition-colors hover:bg-[#051D54] disabled:opacity-60 sm:w-auto"
               >
                 {savingProfile ? "Saving..." : "Update Profile"}
               </button>
             </div>
           </form>
           {profileMessage ? (
-            <p className="mt-3 text-xs font-semibold text-[#1D352B]">{profileMessage}</p>
+            <p className="mt-3 text-xs font-semibold text-[#072872]">{profileMessage}</p>
           ) : null}
         </div>
 
@@ -227,7 +227,7 @@ export default function AccountPage() {
             </div>
             <Link
               href="/properties"
-              className="group inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-4 py-1.5 text-xs font-medium text-[#18181B] transition-colors hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-4 py-1.5 text-xs font-medium text-[#18181B] transition-colors hover:border-[#072872] hover:bg-[#072872] hover:text-white"
             >
               <span>Explore More</span>
               <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -246,7 +246,7 @@ export default function AccountPage() {
               </p>
               <Link
                 href="/properties"
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#1D352B] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#152820]"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#072872] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#051D54]"
               >
                 <span>Browse Properties</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -270,11 +270,11 @@ export default function AccountPage() {
               {inquiries.map((inq) => (
                 <div
                   key={inq.id}
-                  className="rounded-[10px] border border-[#E7E6E2] bg-white p-5 transition-colors hover:border-[#1D352B]/35"
+                  className="rounded-[10px] border border-[#E7E6E2] bg-white p-5 transition-colors hover:border-[#072872]/35"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-[#1D352B] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-white uppercase">
+                      <span className="rounded-full bg-[#072872] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-white uppercase">
                         {inq.inquiry_type}
                       </span>
                       <span className="rounded-full border border-[#E7E6E2] bg-[#F7F6F2] px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-[#52525B] uppercase">
@@ -288,7 +288,7 @@ export default function AccountPage() {
                   {inq.property ? (
                     <Link
                       href={`/properties/${inq.property.slug}`}
-                      className="font-display mt-2.5 block text-base font-semibold text-[#18181B] transition-colors hover:text-[#1D352B]"
+                      className="font-display mt-2.5 block text-base font-semibold text-[#18181B] transition-colors hover:text-[#072872]"
                     >
                       {inq.property.title}
                     </Link>

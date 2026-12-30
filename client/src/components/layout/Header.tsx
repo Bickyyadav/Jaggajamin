@@ -39,7 +39,7 @@ export function HeaderFallback() {
             <span className="font-display text-base font-bold tracking-[-0.03em] text-[#18181B] sm:text-lg">
               JaggaJamin Nepal
             </span>
-            <span className="mt-0.5 font-mono text-[9.5px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
+            <span className="mt-0.5 font-mono text-[9.5px] font-bold tracking-[0.16em] text-[#072872] uppercase">
               Verified Properties
             </span>
           </div>

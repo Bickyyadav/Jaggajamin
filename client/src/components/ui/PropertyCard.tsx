@@ -57,7 +57,7 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
   return (
     <article
       className={cn(
-        "group relative overflow-hidden rounded-[10px] border border-[#E7E6E2] bg-white p-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1D352B]/35 hover:shadow-[0_20px_44px_-16px_rgba(24,24,27,0.14)]",
+        "group relative overflow-hidden rounded-[10px] border border-[#E7E6E2] bg-white p-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#072872]/35 hover:shadow-[0_20px_44px_-16px_rgba(24,24,27,0.14)]",
         isList ? "flex flex-col sm:flex-row sm:gap-4" : "flex flex-col"
       )}
     >
@@ -81,7 +81,7 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
 
         {/* Subtle bottom gradient for readability */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#111916]/65 via-[#111916]/20 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#081229]/65 via-[#081229]/20 to-transparent"
           aria-hidden="true"
         />
 
@@ -91,24 +91,24 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
             className={cn(
               "inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[9.5px] font-medium tracking-[0.06em] uppercase shadow-xs backdrop-blur-md sm:text-[10px]",
               property.listing_type === "For Rent"
-                ? "bg-[#18181B]/85 text-white"
-                : "bg-[#1D352B]/92 text-white"
+                ? "bg-[#9C5834]/92 text-white"
+                : "bg-[#072872]/92 text-white"
             )}
           >
             {property.listing_type}
           </span>
           {property.is_featured ? (
             <span className="hidden items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-[0.06em] text-[#18181B] uppercase shadow-xs backdrop-blur-md sm:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#DB1C30]" />
               Featured
             </span>
           ) : null}
           {property.is_verified ? (
             <span
               title="Verified Listing"
-              className="hidden items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.04em] text-[#1D352B] uppercase shadow-xs backdrop-blur-md sm:inline-flex"
+              className="hidden items-center gap-1 rounded-full bg-white/95 px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.04em] text-[#072872] uppercase shadow-xs backdrop-blur-md sm:inline-flex"
             >
-              <ShieldCheckIcon className="h-3 w-3 text-[#1D352B]" />
+              <ShieldCheckIcon className="h-3 w-3 text-[#072872]" />
               Verified
             </span>
           ) : null}
@@ -123,8 +123,8 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
           className={cn(
             "absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 hover:scale-105",
             isSaved
-              ? "border-rose-200 bg-rose-500 text-white shadow-sm"
-              : "border-white/50 bg-white/92 text-[#18181B] shadow-xs hover:bg-white hover:text-rose-600"
+              ? "border-[#F5B8BF] bg-[#DB1C30] text-white shadow-sm"
+              : "border-white/50 bg-white/92 text-[#18181B] shadow-xs hover:bg-white hover:text-[#DB1C30]"
           )}
         >
           <HeartIcon filled={isSaved} className="h-4 w-4" />
@@ -143,8 +143,8 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
           className={cn(
             "absolute top-12 right-2.5 flex h-7 w-8 items-center justify-center rounded-full border font-mono text-[9.5px] font-bold backdrop-blur-md transition-all duration-200 hover:scale-105",
             compared
-              ? "border-[#1D352B] bg-[#1D352B] text-white shadow-sm"
-              : "border-white/50 bg-white/92 text-[#18181B] shadow-xs hover:bg-white hover:text-[#1D352B]"
+              ? "border-[#072872] bg-[#072872] text-white shadow-sm"
+              : "border-white/50 bg-white/92 text-[#18181B] shadow-xs hover:bg-white hover:text-[#072872]"
           )}
         >
           A|B
@@ -160,7 +160,7 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
       <div className="flex flex-1 flex-col justify-between px-1 pt-2.5 pb-0.5">
         <div>
           <div className="flex items-center justify-between gap-2">
-            <p className="font-display truncate text-[15px] font-semibold tracking-[-0.02em] text-[#1D352B] tabular-nums sm:text-[16.5px]">
+            <p className="font-display truncate text-[15px] font-semibold tracking-[-0.02em] text-[#072872] tabular-nums sm:text-[16.5px]">
               {priceLabel}
             </p>
             {property.category?.name ? (
@@ -172,13 +172,13 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
 
           <Link
             href={`/properties/${property.slug}`}
-            className="font-display mt-1 block text-[13.5px] leading-snug font-semibold tracking-[-0.015em] text-[#18181B] transition-colors group-hover:text-[#1D352B] line-clamp-2 sm:text-[14.5px]"
+            className="font-display mt-1 block text-[13.5px] leading-snug font-semibold tracking-[-0.015em] text-[#18181B] transition-colors group-hover:text-[#072872] line-clamp-2 sm:text-[14.5px]"
           >
             {property.title}
           </Link>
 
           <div className="mt-1 flex items-center gap-1 text-[11.5px] text-[#71717A]">
-            <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#1D352B]/70" />
+            <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#9C5834]/85" />
             <span className="truncate">{locationLabel}</span>
           </div>
 
@@ -194,7 +194,7 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#52525B]">
             {property.bedrooms !== null && property.bedrooms !== undefined ? (
               <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#E4E4E7] px-1.5 py-0.5">
-                <BedIcon className="h-3 w-3 text-[#1D352B]/75" />
+                <BedIcon className="h-3 w-3 text-[#072872]/75" />
                 <span>
                   {property.bedrooms} {property.bedrooms === 1 ? "Bed" : "Beds"}
                 </span>
@@ -202,7 +202,7 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
             ) : null}
             {property.bathrooms !== null && property.bathrooms !== undefined ? (
               <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#E4E4E7] px-1.5 py-0.5">
-                <BathIcon className="h-3 w-3 text-[#1D352B]/75" />
+                <BathIcon className="h-3 w-3 text-[#072872]/75" />
                 <span>
                   {property.bathrooms} {property.bathrooms === 1 ? "Bath" : "Baths"}
                 </span>
@@ -210,7 +210,7 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
             ) : null}
             {areaLabel ? (
               <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#E4E4E7] px-1.5 py-0.5">
-                <AreaIcon className="h-3 w-3 text-[#1D352B]/75" />
+                <AreaIcon className="h-3 w-3 text-[#072872]/75" />
                 <span>{areaLabel}</span>
               </span>
             ) : null}
@@ -221,7 +221,7 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
             {property.agent ? (
               <Link
                 href={`/agents/${property.agent.slug}`}
-                className="hidden truncate text-[11.5px] font-medium text-[#71717A] transition-colors hover:text-[#1D352B] sm:inline"
+                className="hidden truncate text-[11.5px] font-medium text-[#71717A] transition-colors hover:text-[#072872] sm:inline"
               >
                 By {property.agent.name}
               </Link>
@@ -232,7 +232,7 @@ export function PropertyCard({ property, variant = "grid" }: PropertyCardProps) 
             )}
             <Link
               href={`/properties/${property.slug}`}
-              className="inline-flex w-full shrink-0 items-center justify-center gap-1 rounded-full border border-[#E4E4E7] bg-white px-3 py-1 text-[11.5px] font-medium text-[#18181B] transition-all duration-200 group-hover:border-[#1D352B] group-hover:bg-[#1D352B] group-hover:text-white sm:w-auto"
+              className="inline-flex w-full shrink-0 items-center justify-center gap-1 rounded-full border border-[#E4E4E7] bg-white px-3 py-1 text-[11.5px] font-medium text-[#18181B] transition-all duration-200 group-hover:border-[#072872] group-hover:bg-[#072872] group-hover:text-white sm:w-auto"
             >
               <span>View Details</span>
               <ArrowRightIcon className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" />

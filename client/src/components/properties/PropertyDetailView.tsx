@@ -154,7 +154,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#71717A]">
             <Link
               href="/properties"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-1.5 text-[#18181B] shadow-2xs transition-all hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-1.5 text-[#18181B] shadow-2xs transition-all hover:border-[#072872] hover:bg-[#072872] hover:text-white"
             >
               <ChevronLeftIcon className="h-3.5 w-3.5" />
               <span>All Properties</span>
@@ -162,7 +162,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
             <span>/</span>
             <Link
               href={`/properties?property_type=${encodeURIComponent(property.property_type)}`}
-              className="transition-colors hover:text-[#1D352B]"
+              className="transition-colors hover:text-[#072872]"
             >
               {property.property_type}
             </Link>
@@ -176,7 +176,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
             <button
               type="button"
               onClick={() => void handleCopyLink()}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-4 py-2 text-xs font-semibold text-[#18181B] shadow-2xs transition-all hover:border-[#1D352B] hover:text-[#1D352B] sm:flex-none"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-4 py-2 text-xs font-semibold text-[#18181B] shadow-2xs transition-all hover:border-[#072872] hover:text-[#072872] sm:flex-none"
             >
               <span>{copiedLink ? "Link Copied!" : "Share"}</span>
             </button>
@@ -186,8 +186,8 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
               className={cn(
                 "inline-flex flex-1 items-center justify-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold shadow-2xs transition-all sm:flex-none",
                 compared
-                  ? "border-[#1D352B] bg-[#1D352B] text-white"
-                  : "border-[#E4E4E7] bg-white text-[#18181B] hover:border-[#1D352B] hover:bg-[#F7F6F2]"
+                  ? "border-[#072872] bg-[#072872] text-white"
+                  : "border-[#E4E4E7] bg-white text-[#18181B] hover:border-[#072872] hover:bg-[#F7F6F2]"
               )}
             >
               <span className="font-mono text-[10.5px] font-bold">A|B</span>
@@ -214,8 +214,8 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E6E2] bg-[#F7F6F2] px-3 py-1 font-mono text-[10.5px] font-medium tracking-[0.1em] text-[#1D352B] uppercase">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#1D352B]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E6E2] bg-[#F7F6F2] px-3 py-1 font-mono text-[10.5px] font-medium tracking-[0.1em] text-[#072872] uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#072872]" />
                   {property.property_type}
                   {property.category ? ` • ${property.category.name}` : ""}
                 </span>
@@ -224,7 +224,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
                     "rounded-full px-3 py-1 font-mono text-[10.5px] font-medium tracking-[0.08em] text-white uppercase",
                     property.listing_type === "For Rent"
                       ? "bg-[#18181B]"
-                      : "bg-[#1D352B]"
+                      : "bg-[#072872]"
                   )}
                 >
                   {property.listing_type}
@@ -236,8 +236,8 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
                   </span>
                 ) : null}
                 {property.is_verified ? (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#E7E6E2] bg-white px-3 py-1 font-mono text-[10.5px] font-medium tracking-[0.06em] text-[#1D352B] uppercase">
-                    <ShieldCheckIcon className="h-3.5 w-3.5 text-[#1D352B]" />
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#E7E6E2] bg-white px-3 py-1 font-mono text-[10.5px] font-medium tracking-[0.06em] text-[#072872] uppercase">
+                    <ShieldCheckIcon className="h-3.5 w-3.5 text-[#072872]" />
                     Verified Listing
                   </span>
                 ) : null}
@@ -248,7 +248,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
               </h1>
 
               <p className="mt-2.5 flex items-start gap-2 text-[13.5px] font-medium text-[#52525B] sm:items-center sm:text-[15px]">
-                <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#1D352B] sm:mt-0" />
+                <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#072872] sm:mt-0" />
                 <span>
                   {property.address}, {locationLabel}
                 </span>
@@ -259,7 +259,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
               <p className="font-mono text-[10.5px] font-medium tracking-[0.14em] text-[#71717A] uppercase">
                 Asking Price
               </p>
-              <p className="font-display mt-1 text-2xl font-semibold tracking-[-0.02em] text-[#1D352B] tabular-nums sm:text-3xl">
+              <p className="font-display mt-1 text-2xl font-semibold tracking-[-0.02em] text-[#072872] tabular-nums sm:text-3xl">
                 {formatNprPrice(property.price, property.currency, property.listing_type)}
               </p>
               <p className="mt-0.5 text-xs font-medium text-[#71717A] tabular-nums">
@@ -283,7 +283,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
                   className="h-full w-full object-cover"
                 />
 
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#111916]/60 via-[#111916]/15 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#081229]/60 via-[#081229]/15 to-transparent" />
 
                 {sortedImages.length > 0 ? (
                   <span className="absolute right-3 bottom-3 rounded-full bg-[#18181B]/75 px-3 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md sm:right-4 sm:bottom-4">
@@ -301,7 +301,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
                         )
                       }
                       aria-label="Previous photo"
-                      className="absolute top-1/2 left-3 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#18181B]/60 text-white backdrop-blur-md transition-all hover:bg-[#1D352B] sm:left-4 sm:h-10 sm:w-10"
+                      className="absolute top-1/2 left-3 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#18181B]/60 text-white backdrop-blur-md transition-all hover:bg-[#072872] sm:left-4 sm:h-10 sm:w-10"
                     >
                       <ChevronLeftIcon className="h-4 w-4 sm:h-5 sm:w-5" />
                     </button>
@@ -311,7 +311,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
                         setActiveImageIdx((prev) => (prev + 1) % sortedImages.length)
                       }
                       aria-label="Next photo"
-                      className="absolute top-1/2 right-3 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#18181B]/60 text-white backdrop-blur-md transition-all hover:bg-[#1D352B] sm:right-4 sm:h-10 sm:w-10"
+                      className="absolute top-1/2 right-3 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#18181B]/60 text-white backdrop-blur-md transition-all hover:bg-[#072872] sm:right-4 sm:h-10 sm:w-10"
                     >
                       <ChevronRightIcon className="h-4 w-4 sm:h-5 sm:w-5" />
                     </button>
@@ -329,7 +329,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
                       className={cn(
                         "h-14 w-20 shrink-0 overflow-hidden rounded-[6px] border-2 transition-all sm:h-18 sm:w-28",
                         idx === activeImageIdx
-                          ? "border-[#1D352B] ring-2 ring-[#1D352B]/20"
+                          ? "border-[#072872] ring-2 ring-[#072872]/20"
                           : "border-transparent opacity-65 hover:opacity-100"
                       )}
                     >
@@ -349,9 +349,9 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
               {highlightCards.map((card) => (
                 <div
                   key={card.key}
-                  className="rounded-[10px] border border-[#E7E6E2] bg-white p-3.5 shadow-2xs transition-colors hover:border-[#1D352B]/35 sm:p-4"
+                  className="rounded-[10px] border border-[#E7E6E2] bg-white p-3.5 shadow-2xs transition-colors hover:border-[#072872]/35 sm:p-4"
                 >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-[6px] bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2] sm:h-10 sm:w-10">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-[6px] bg-[#F7F6F2] text-[#072872] ring-1 ring-[#E7E6E2] sm:h-10 sm:w-10">
                     {card.icon === "bed" ? (
                       <BedIcon className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
                     ) : card.icon === "bath" ? (
@@ -376,7 +376,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
             <div className="rounded-[10px] border border-[#E7E6E2] bg-white p-5 shadow-[0_6px_24px_-12px_rgba(24,24,27,0.06)] sm:p-7 lg:p-8">
               <div>
                 <div className="flex items-center gap-2.5">
-                  <span className="h-5 w-1 rounded-full bg-[#1D352B]" />
+                  <span className="h-5 w-1 rounded-full bg-[#072872]" />
                   <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#18181B] sm:text-xl">
                     Property Overview
                   </h2>
@@ -388,7 +388,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
 
               <div className="mt-7 border-t border-[#E7E6E2] pt-6 sm:mt-8 sm:pt-7">
                 <div className="flex items-center gap-2.5">
-                  <span className="h-5 w-1 rounded-full bg-[#1D352B]" />
+                  <span className="h-5 w-1 rounded-full bg-[#072872]" />
                   <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#18181B] sm:text-xl">
                     Property Specifications
                   </h2>
@@ -409,17 +409,17 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
               </div>
 
               {/* Assurance Strip */}
-              <div className="mt-7 flex flex-wrap items-center gap-3 rounded-[8px] border border-[#E7E6E2] bg-[#F7F6F2] p-4 text-xs font-medium text-[#1D352B] sm:mt-8 sm:gap-5">
+              <div className="mt-7 flex flex-wrap items-center gap-3 rounded-[8px] border border-[#E7E6E2] bg-[#F7F6F2] p-4 text-xs font-medium text-[#072872] sm:mt-8 sm:gap-5">
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircleIcon className="h-4 w-4 shrink-0 text-[#1D352B]" />
+                  <CheckCircleIcon className="h-4 w-4 shrink-0 text-[#072872]" />
                   Verified Listing Specs
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircleIcon className="h-4 w-4 shrink-0 text-[#1D352B]" />
+                  <CheckCircleIcon className="h-4 w-4 shrink-0 text-[#072872]" />
                   Transparent NPR Pricing
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircleIcon className="h-4 w-4 shrink-0 text-[#1D352B]" />
+                  <CheckCircleIcon className="h-4 w-4 shrink-0 text-[#072872]" />
                   Direct Site Visit Scheduling
                 </span>
               </div>
@@ -430,7 +430,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
           <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
             {property.agent ? (
               <div className="overflow-hidden rounded-[10px] border border-[#E7E6E2] bg-white shadow-[0_8px_28px_-12px_rgba(24,24,27,0.08)]">
-                <div className="bg-[#1D352B] px-5 py-3.5 text-white sm:px-6">
+                <div className="bg-[#072872] px-5 py-3.5 text-white sm:px-6">
                   <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-white/90 uppercase">
                     Listed By Advisor
                   </p>
@@ -448,7 +448,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
                     <div className="min-w-0">
                       <Link
                         href={`/agents/${property.agent.slug}`}
-                        className="font-display block truncate text-base font-semibold text-[#18181B] transition-colors hover:text-[#1D352B]"
+                        className="font-display block truncate text-base font-semibold text-[#18181B] transition-colors hover:text-[#072872]"
                       >
                         {property.agent.name}
                       </Link>
@@ -461,14 +461,14 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
                   <div className="mt-5 space-y-2 border-t border-[#E7E6E2] pt-4 text-sm text-[#52525B]">
                     <a
                       href={`tel:${property.agent.phone.replace(/\s+/g, "")}`}
-                      className="flex items-center gap-2.5 rounded-[6px] bg-[#F7F6F2] px-3.5 py-2.5 font-medium text-[#18181B] transition-colors hover:bg-[#1D352B] hover:text-white"
+                      className="flex items-center gap-2.5 rounded-[6px] bg-[#F7F6F2] px-3.5 py-2.5 font-medium text-[#18181B] transition-colors hover:bg-[#072872] hover:text-white"
                     >
                       <PhoneIcon className="h-4 w-4 shrink-0" />
                       <span>{property.agent.phone}</span>
                     </a>
                     <a
                       href={`mailto:${property.agent.email}`}
-                      className="flex items-center gap-2.5 truncate rounded-[6px] bg-[#F7F6F2] px-3.5 py-2.5 font-medium text-[#18181B] transition-colors hover:bg-[#1D352B] hover:text-white"
+                      className="flex items-center gap-2.5 truncate rounded-[6px] bg-[#F7F6F2] px-3.5 py-2.5 font-medium text-[#18181B] transition-colors hover:bg-[#072872] hover:text-white"
                     >
                       <MailIcon className="h-4 w-4 shrink-0" />
                       <span className="truncate">{property.agent.email}</span>
@@ -477,7 +477,7 @@ export function PropertyDetailView({ property }: PropertyDetailViewProps) {
 
                   <Link
                     href={`/agents/${property.agent.slug}`}
-                    className="group mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-[#E4E4E7] bg-white py-2.5 text-xs font-semibold text-[#18181B] transition-all hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
+                    className="group mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-[#E4E4E7] bg-white py-2.5 text-xs font-semibold text-[#18181B] transition-all hover:border-[#072872] hover:bg-[#072872] hover:text-white"
                   >
                     <span>View Advisor Profile</span>
                     <ArrowRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

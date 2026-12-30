@@ -43,7 +43,7 @@ export function PopularLocationsSection({
           <div className="flex flex-wrap items-center gap-3 sm:flex-col sm:items-end sm:gap-2.5">
             <Link
               href="/properties"
-              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4.5 py-2 text-[12px] font-semibold text-[#18181B] shadow-2xs transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4.5 py-2 text-[12px] font-semibold text-[#18181B] shadow-2xs transition-all duration-200 hover:border-[#072872] hover:bg-[#072872] hover:text-white"
             >
               <span>View all locations</span>
               <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -70,7 +70,7 @@ export function PopularLocationsSection({
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
             <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111916]/90 via-[#111916]/30 to-[#111916]/25"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081229]/90 via-[#081229]/30 to-[#081229]/25"
               aria-hidden="true"
             />
 
@@ -89,7 +89,7 @@ export function PopularLocationsSection({
                 </h3>
               </div>
 
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#18181B] shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:bg-[#1D352B] group-hover:text-white">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#18181B] shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:bg-[#072872] group-hover:text-white">
                 <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </span>
             </div>
@@ -137,12 +137,12 @@ export function PopularLocationsSection({
                       )}
                     >
                       <div className="min-w-0">
-                        <h3 className="font-display truncate text-[17px] font-bold tracking-[-0.02em] text-[#18181B] transition-colors duration-200 group-hover:text-[#1D352B]">
+                        <h3 className="font-display truncate text-[17px] font-bold tracking-[-0.02em] text-[#18181B] transition-colors duration-200 group-hover:text-[#072872]">
                           {loc.name}
                         </h3>
                       </div>
 
-                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E7E6E2] text-[#52525B] transition-all duration-200 group-hover:border-[#1D352B] group-hover:bg-[#1D352B] group-hover:text-white">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E7E6E2] text-[#52525B] transition-all duration-200 group-hover:border-[#072872] group-hover:bg-[#072872] group-hover:text-white">
                         <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                       </span>
                     </div>

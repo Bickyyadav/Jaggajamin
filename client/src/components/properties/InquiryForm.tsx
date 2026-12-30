@@ -156,8 +156,8 @@ export function InquiryForm({
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-6 text-center">
-        <CheckCircleIcon className="mx-auto h-10 w-10 text-emerald-700" />
+      <div className="rounded-2xl border border-[#C7D5F2] bg-[#EEF2FB]/80 p-6 text-center">
+        <CheckCircleIcon className="mx-auto h-10 w-10 text-[#072872]" />
         <h3 className="mt-3 text-lg font-bold text-slate-900">Inquiry Received</h3>
         <p className="mt-1 text-sm text-slate-600">
           Thank you for reaching out. Our team will contact you shortly.
@@ -165,7 +165,7 @@ export function InquiryForm({
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="mt-4 rounded-xl bg-[#1D352B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#152820]"
+          className="mt-4 rounded-xl bg-[#072872] px-4 py-2 text-xs font-semibold text-white hover:bg-[#051D54]"
         >
           Send Another Message
         </button>
@@ -199,7 +199,7 @@ export function InquiryForm({
             value={customerName}
             onChange={(e) => setCustomerNameDraft(e.target.value)}
             placeholder="Your full name"
-            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-[#0A3594] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -214,7 +214,7 @@ export function InquiryForm({
               value={email}
               onChange={(e) => setEmailDraft(e.target.value)}
               placeholder="you@example.com"
-              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-[#0A3594] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
@@ -228,7 +228,7 @@ export function InquiryForm({
               value={phone}
               onChange={(e) => setPhoneDraft(e.target.value)}
               placeholder="+977-98XXXXXXXX"
-              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-[#0A3594] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -242,7 +242,7 @@ export function InquiryForm({
             onChange={(e) =>
               setInquiryType(e.target.value as InquiryCreatePublic["inquiry_type"])
             }
-            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:border-[#0A3594] focus:bg-white focus:outline-none"
           >
             <option value="Property Inquiry">Property Inquiry</option>
             <option value="Schedule Visit">Schedule Visit</option>
@@ -263,14 +263,14 @@ export function InquiryForm({
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Share your preferred visit time or questions..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm text-slate-900 focus:border-[#0A3594] focus:bg-white focus:outline-none"
           />
         </div>
 
         <button
           type="submit"
           disabled={submitting || isLoading}
-          className="flex h-11 w-full items-center justify-center rounded-xl bg-[#1D352B] px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#152820] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-11 w-full items-center justify-center rounded-xl bg-[#072872] px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#051D54] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? "Sending Inquiry..." : "Submit Inquiry"}
         </button>

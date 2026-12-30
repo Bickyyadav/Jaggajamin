@@ -231,7 +231,7 @@ export function RealEstateOptionsShowcase({
 
         <Link
           href="/properties"
-          className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-2 text-[12px] font-medium text-[#18181B] shadow-2xs transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 sm:px-4.5 sm:py-2.5 sm:text-[13px]"
+          className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-2 text-[12px] font-medium text-[#18181B] shadow-2xs transition-all duration-200 hover:border-[#072872] hover:bg-[#072872] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#072872]/40 sm:px-4.5 sm:py-2.5 sm:text-[13px]"
         >
           <span>Browse all properties</span>
           <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -258,13 +258,13 @@ export function RealEstateOptionsShowcase({
                   onClick={() => setActiveId(option.id)}
                   aria-expanded={isOpen}
                   aria-controls={`option-panel-${option.id}`}
-                  className="flex w-full items-center justify-between gap-3 rounded-[14px] px-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 sm:px-4 sm:py-3.5"
+                  className="flex w-full items-center justify-between gap-3 rounded-[14px] px-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#072872]/40 sm:px-4 sm:py-3.5"
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     <span
                       className={cn(
                         "font-mono text-[11px] font-semibold tabular-nums transition-colors",
-                        isOpen ? "text-[#047857]" : "text-[#A1A1AA]"
+                        isOpen ? "text-[#072872]" : "text-[#A1A1AA]"
                       )}
                     >
                       0{index + 1}
@@ -282,7 +282,7 @@ export function RealEstateOptionsShowcase({
                     className={cn(
                       "flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-300",
                       isOpen
-                        ? "bg-[#1D352B] text-white"
+                        ? "bg-[#072872] text-white"
                         : "bg-[#EFEDE7] text-[#52525B]"
                     )}
                   >
@@ -313,7 +313,7 @@ export function RealEstateOptionsShowcase({
                     </p>
                     <Link
                       href={option.viewAllHref}
-                      className="group/cta mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#1D352B] px-4 py-1.5 text-[12px] font-semibold text-white transition-colors duration-200 hover:bg-[#152820] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 sm:mt-3.5 sm:px-4.5 sm:py-2 sm:text-[12.5px]"
+                      className="group/cta mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#072872] px-4 py-1.5 text-[12px] font-semibold text-white transition-colors duration-200 hover:bg-[#051D54] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#072872]/40 sm:mt-3.5 sm:px-4.5 sm:py-2 sm:text-[12.5px]"
                     >
                       <span>View All</span>
                       <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
@@ -325,7 +325,7 @@ export function RealEstateOptionsShowcase({
           })}
 
           <div className="mt-auto flex items-center gap-2 px-2 pt-1.5 text-[11px] font-medium text-[#71717A] sm:pt-2 sm:text-xs">
-            <ShieldCheckIcon className="h-4 w-4 shrink-0 text-[#047857]" />
+            <ShieldCheckIcon className="h-4 w-4 shrink-0 text-[#072872]" />
             <span>Verified listings across Nepal</span>
           </div>
         </div>
@@ -342,7 +342,7 @@ export function RealEstateOptionsShowcase({
                 key={`${activeOption.id}-${card.label}`}
                 data-option-card
                 href={card.href}
-                className="group relative h-[250px] w-[78%] min-w-[225px] max-w-[280px] shrink-0 snap-start overflow-hidden rounded-2xl bg-[#1D352B] ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-[0_26px_50px_-26px_rgba(24,24,27,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/50 sm:h-[380px] sm:w-[300px] sm:min-w-0 sm:max-w-none sm:rounded-[18px] lg:h-[400px] xl:w-[318px]"
+                className="group relative h-[250px] w-[78%] min-w-[225px] max-w-[280px] shrink-0 snap-start overflow-hidden rounded-2xl bg-[#072872] ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-[0_26px_50px_-26px_rgba(24,24,27,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#072872]/50 sm:h-[380px] sm:w-[300px] sm:min-w-0 sm:max-w-none sm:rounded-[18px] lg:h-[400px] xl:w-[318px]"
               >
                 {card.img ? (
                   <SafeImage
@@ -351,18 +351,18 @@ export function RealEstateOptionsShowcase({
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1D352B] to-[#0F241C] text-white/30">
+                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#072872] to-[#0F241C] text-white/30">
                     <BuildingIcon className="h-14 w-14" />
                   </div>
                 )}
 
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1712]/90 via-[#0B1712]/35 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030F2E]/90 via-[#030F2E]/35 to-transparent" />
 
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
                   <div className="min-w-0">
                     <p className="flex items-center gap-1.5 font-mono text-[10px] font-medium tracking-[0.12em] text-white/80 uppercase sm:text-[10.5px]">
                       <span
-                        className="h-1.5 w-1.5 rounded-full bg-emerald-300"
+                        className="h-1.5 w-1.5 rounded-full bg-[#93C5FD]"
                         aria-hidden="true"
                       />
                       {card.stat}
@@ -374,7 +374,7 @@ export function RealEstateOptionsShowcase({
                       {card.sublabel}
                     </p>
                   </div>
-                  <span className="mb-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-md transition-all duration-300 group-hover:bg-white group-hover:text-[#1D352B] sm:h-9 sm:w-9">
+                  <span className="mb-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-md transition-all duration-300 group-hover:bg-white group-hover:text-[#072872] sm:h-9 sm:w-9">
                     <ArrowRightIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   </span>
                 </div>
@@ -389,7 +389,7 @@ export function RealEstateOptionsShowcase({
             disabled={!canScroll.left}
             aria-label="Scroll categories left"
             className={cn(
-              "absolute top-1/2 left-2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#E7E6E2] bg-white/95 text-[#18181B] shadow-[0_12px_26px_-14px_rgba(24,24,27,0.45)] backdrop-blur-sm transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 sm:flex",
+              "absolute top-1/2 left-2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#E7E6E2] bg-white/95 text-[#18181B] shadow-[0_12px_26px_-14px_rgba(24,24,27,0.45)] backdrop-blur-sm transition-all duration-200 hover:border-[#072872] hover:bg-[#072872] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#072872]/40 sm:flex",
               !canScroll.left && "pointer-events-none opacity-0"
             )}
           >
@@ -401,7 +401,7 @@ export function RealEstateOptionsShowcase({
             disabled={!canScroll.right}
             aria-label="Scroll categories right"
             className={cn(
-              "absolute top-1/2 right-2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#E7E6E2] bg-white/95 text-[#18181B] shadow-[0_12px_26px_-14px_rgba(24,24,27,0.45)] backdrop-blur-sm transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 sm:flex",
+              "absolute top-1/2 right-2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#E7E6E2] bg-white/95 text-[#18181B] shadow-[0_12px_26px_-14px_rgba(24,24,27,0.45)] backdrop-blur-sm transition-all duration-200 hover:border-[#072872] hover:bg-[#072872] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#072872]/40 sm:flex",
               !canScroll.right && "pointer-events-none opacity-0"
             )}
           >

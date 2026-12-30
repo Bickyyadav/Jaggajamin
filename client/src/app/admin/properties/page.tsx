@@ -170,7 +170,7 @@ export default function AdminPropertiesPage() {
         <button
           type="button"
           onClick={() => setEditorTarget({ open: true, property: null })}
-          className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-800"
+          className="rounded-xl bg-[#072872] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#06215E]"
         >
           + Add Property
         </button>
@@ -186,7 +186,7 @@ export default function AdminPropertiesPage() {
             setPage(1);
           }}
           placeholder="Search title, area, address..."
-          className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none lg:col-span-2"
+          className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none lg:col-span-2"
         />
         <select
           value={propertyType}
@@ -194,7 +194,7 @@ export default function AdminPropertiesPage() {
             setPropertyType(e.target.value);
             setPage(1);
           }}
-          className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
         >
           <option value="">All Property Types</option>
           {PROPERTY_TYPES.map((type) => (
@@ -209,7 +209,7 @@ export default function AdminPropertiesPage() {
             setListingType(e.target.value);
             setPage(1);
           }}
-          className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
         >
           <option value="">All Listing Types</option>
           {LISTING_TYPES.map((lt) => (
@@ -224,7 +224,7 @@ export default function AdminPropertiesPage() {
             setStatusFilter(e.target.value);
             setPage(1);
           }}
-          className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+          className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
         >
           <option value="">All Statuses</option>
           {STATUS_OPTIONS.map((st) => (
@@ -294,7 +294,7 @@ export default function AdminPropertiesPage() {
                         </div>
                       </td>
                       <td className="px-4 py-3.5 text-xs">
-                        <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 font-bold text-emerald-800">
+                        <span className="inline-block rounded-full bg-[#EEF2FB] px-2.5 py-0.5 font-bold text-[#06215E]">
                           {prop.property_type}
                         </span>
                         <p className="mt-1 text-slate-500">{prop.listing_type}</p>
@@ -346,7 +346,7 @@ export default function AdminPropertiesPage() {
                             onClick={() =>
                               setEditorTarget({ open: true, property: prop })
                             }
-                            className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+                            className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-[#072872]"
                           >
                             Edit
                           </button>

@@ -19,9 +19,9 @@ export function PromotionalSection({ title, config }: PromotionalSectionProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           style={bgStyle}
-          className="relative overflow-hidden rounded-2xl border border-emerald-900/30 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-6 text-white shadow-[0_24px_60px_-20px_rgba(2,6,23,0.45)] sm:rounded-3xl sm:p-12 lg:p-14"
+          className="relative overflow-hidden rounded-2xl border border-[#051D54]/30 bg-gradient-to-br from-slate-950 via-slate-900 to-[#04143B] p-6 text-white shadow-[0_24px_60px_-20px_rgba(2,6,23,0.45)] sm:rounded-3xl sm:p-12 lg:p-14"
         >
-          <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-emerald-500/15 blur-3xl" />
+          <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#1D4ED8]/15 blur-3xl" />
           <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className={config.image_url ? "lg:col-span-7" : "lg:col-span-9"}>
               <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
@@ -36,7 +36,7 @@ export function PromotionalSection({ title, config }: PromotionalSectionProps) {
               <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
                 <Link
                   href={config.cta_link || "/properties"}
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-950/30 transition-all hover:from-emerald-500 hover:to-teal-500 sm:w-auto"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#04143B]/30 transition-all hover:from-[#1D4ED8] hover:to-[#1D4ED8] sm:w-auto"
                 >
                   <span>{config.cta_text || "Explore Properties"}</span>
                   <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

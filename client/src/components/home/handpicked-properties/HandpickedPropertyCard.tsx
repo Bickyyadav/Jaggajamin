@@ -79,7 +79,7 @@ export function HandpickedPropertyCard({
   return (
     <article
       className={cn(
-        "group flex w-[84vw] max-w-[330px] shrink-0 snap-start flex-col rounded-[8px] border border-[#E7E6E2] bg-white p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1D352B]/30 hover:shadow-[0_22px_48px_-16px_rgba(24,24,27,0.14)] sm:w-auto sm:max-w-none sm:shrink",
+        "group flex w-[84vw] max-w-[330px] shrink-0 snap-start flex-col rounded-[8px] border border-[#E7E6E2] bg-white p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#072872]/30 hover:shadow-[0_22px_48px_-16px_rgba(24,24,27,0.14)] sm:w-auto sm:max-w-none sm:shrink",
         colSpanClass
       )}
     >
@@ -125,7 +125,7 @@ export function HandpickedPropertyCard({
       <div className="px-1.5 pt-3.5 pb-1">
         {/* Verified / Purpose + Property Type */}
         <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#1D352B]">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#072872]">
             {property.is_verified ? (
               <>
                 <CheckCircleIcon className="h-3.5 w-3.5" />
@@ -145,14 +145,14 @@ export function HandpickedPropertyCard({
 
         {/* Title */}
         <Link href={`/properties/${property.slug}`} className="mt-1.5 block">
-          <h3 className="font-display truncate text-[18px] font-semibold tracking-[-0.02em] text-[#18181B] transition-colors group-hover:text-[#1D352B]">
+          <h3 className="font-display truncate text-[18px] font-semibold tracking-[-0.02em] text-[#18181B] transition-colors group-hover:text-[#072872]">
             {property.title}
           </h3>
         </Link>
 
         {/* Location */}
         <p className="mt-1 flex items-center gap-1.5 truncate text-[12.5px] text-[#71717A]">
-          <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#1D352B]/70" />
+          <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-[#072872]/70" />
           <span className="truncate">{locationLabel}</span>
         </p>
 
@@ -181,7 +181,7 @@ export function HandpickedPropertyCard({
 
           <Link
             href={`/properties/${property.slug}`}
-            className="inline-flex shrink-0 items-center gap-1 text-[11.5px] font-semibold text-[#1D352B] transition-colors group-hover:text-[#152820]"
+            className="inline-flex shrink-0 items-center gap-1 text-[11.5px] font-semibold text-[#072872] transition-colors group-hover:text-[#051D54]"
           >
             <span>View</span>
             <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />

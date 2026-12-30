@@ -151,15 +151,15 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
                   className={cn(
                     "rounded-2xl border px-4 py-3 text-left transition-all",
                     active
-                      ? "border-[#1D352B] bg-[#1D352B] text-white shadow-sm"
-                      : "border-[#E4E4E7] bg-white text-[#18181B] hover:border-[#1D352B]/40 hover:bg-[#FDFCF9]"
+                      ? "border-[#072872] bg-[#072872] text-white shadow-sm"
+                      : "border-[#E4E4E7] bg-white text-[#18181B] hover:border-[#072872]/40 hover:bg-[#FDFCF9]"
                   )}
                 >
                   <p className="text-sm font-bold">{tab.label}</p>
                   <p
                     className={cn(
                       "mt-0.5 text-[11.5px]",
-                      active ? "text-emerald-100" : "text-[#71717A]"
+                      active ? "text-[#DCE5F7]" : "text-[#71717A]"
                     )}
                   >
                     {tab.subtitle}
@@ -177,7 +177,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
               <div>
                 <div className="flex justify-between text-xs font-semibold text-[#18181B]">
                   <label htmlFor="calc-income">Monthly Household Income (NPR)</label>
-                  <span className="font-mono text-[#047857]">
+                  <span className="font-mono text-[#072872]">
                     {formatNprPrice(monthlyIncome)}
                   </span>
                 </div>
@@ -189,7 +189,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
                   step={10000}
                   value={monthlyIncome}
                   onChange={(e) => setMonthlyIncome(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#1D352B]"
+                  className="mt-2 w-full accent-[#072872]"
                 />
               </div>
 
@@ -208,14 +208,14 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
                   step={5000}
                   value={existingEmi}
                   onChange={(e) => setExistingEmi(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#1D352B]"
+                  className="mt-2 w-full accent-[#072872]"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between text-xs font-semibold text-[#18181B]">
                   <label htmlFor="calc-down">Down Payment Saved (NPR)</label>
-                  <span className="font-mono text-[#047857]">
+                  <span className="font-mono text-[#072872]">
                     {formatNprPrice(downPayment)}
                   </span>
                 </div>
@@ -227,7 +227,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
                   step={500000}
                   value={downPayment}
                   onChange={(e) => setDownPayment(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#1D352B]"
+                  className="mt-2 w-full accent-[#072872]"
                 />
               </div>
 
@@ -247,7 +247,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
                     step={0.25}
                     value={interestRate}
                     onChange={(e) => setInterestRate(Number(e.target.value) || 0)}
-                    className="h-10 w-full rounded-xl border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-sm font-semibold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-sm font-semibold text-[#18181B] focus:border-[#072872] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
@@ -264,15 +264,15 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
                     max={30}
                     value={loanTenureYears}
                     onChange={(e) => setLoanTenureYears(Number(e.target.value) || 1)}
-                    className="h-10 w-full rounded-xl border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-sm font-semibold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-sm font-semibold text-[#18181B] focus:border-[#072872] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-col justify-between rounded-2xl border border-[#244235] bg-gradient-to-br from-[#1D352B] via-[#172B23] to-[#0F1E18] p-6 text-white shadow-lg lg:col-span-5">
+            <div className="flex flex-col justify-between rounded-2xl border border-[#0A3594] bg-gradient-to-br from-[#072872] via-[#06205C] to-[#04143B] p-6 text-white shadow-lg lg:col-span-5">
               <div>
-                <p className="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-emerald-300 uppercase">
+                <p className="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-[#93C5FD] uppercase">
                   Estimated Max Budget
                 </p>
                 <p className="font-display mt-2 text-3xl font-bold tracking-tight">
@@ -293,7 +293,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
                   </div>
                   <div className="flex justify-between">
                     <span className="text-white/75">Est. Monthly EMI</span>
-                    <span className="font-bold text-emerald-300">
+                    <span className="font-bold text-[#93C5FD]">
                       {formatNprPrice(Math.round(maxAllowedEmi))} /mo
                     </span>
                   </div>
@@ -302,7 +302,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
 
               <Link
                 href={`/properties?listing_type=For+Sale&max_price=${maxPropertyBudget}`}
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-bold text-[#1D352B] shadow-sm transition-colors hover:bg-[#F7F6F2]"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-bold text-[#072872] shadow-sm transition-colors hover:bg-[#F7F6F2]"
               >
                 <span>Browse Properties Within Budget</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -318,7 +318,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
               <div>
                 <div className="flex justify-between text-xs font-semibold text-[#18181B]">
                   <label htmlFor="bvr-price">Property Purchase Price (NPR)</label>
-                  <span className="font-mono text-[#047857]">
+                  <span className="font-mono text-[#072872]">
                     {formatNprPrice(propertyPrice)}
                   </span>
                 </div>
@@ -330,7 +330,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
                   step={500000}
                   value={propertyPrice}
                   onChange={(e) => setPropertyPrice(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#1D352B]"
+                  className="mt-2 w-full accent-[#072872]"
                 />
               </div>
 
@@ -349,7 +349,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
                   step={2500}
                   value={monthlyRent}
                   onChange={(e) => setMonthlyRent(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#1D352B]"
+                  className="mt-2 w-full accent-[#072872]"
                 />
               </div>
 
@@ -416,7 +416,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
                   className={cn(
                     "inline-flex rounded-full px-3 py-1 text-[11px] font-bold uppercase",
                     buyingWins
-                      ? "bg-emerald-50 text-emerald-800"
+                      ? "bg-[#EEF2FB] text-[#06215E]"
                       : "bg-amber-50 text-amber-800"
                   )}
                 >
@@ -445,7 +445,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
               <div className="mt-5 grid grid-cols-2 gap-2.5">
                 <Link
                   href="/properties?listing_type=For+Sale"
-                  className="inline-flex items-center justify-center rounded-xl bg-[#1D352B] px-3 py-2.5 text-xs font-bold text-white hover:bg-[#152820]"
+                  className="inline-flex items-center justify-center rounded-xl bg-[#072872] px-3 py-2.5 text-xs font-bold text-white hover:bg-[#051D54]"
                 >
                   Explore For Sale
                 </Link>
@@ -484,8 +484,8 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
                       className={cn(
                         "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
                         selectedCity === city
-                          ? "border-[#1D352B] bg-[#1D352B] text-white"
-                          : "border-[#E4E4E7] bg-[#F7F6F2] text-[#3F3F46] hover:border-[#1D352B]/40"
+                          ? "border-[#072872] bg-[#072872] text-white"
+                          : "border-[#E4E4E7] bg-[#F7F6F2] text-[#3F3F46] hover:border-[#072872]/40"
                       )}
                     >
                       {city}
@@ -512,7 +512,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
                       step={500}
                       value={field.val}
                       onChange={(e) => field.set(Math.max(0, Number(e.target.value) || 0))}
-                      className="h-10 w-full rounded-xl border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-sm font-semibold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-[#E4E4E7] bg-[#F7F6F2] px-3 text-sm font-semibold text-[#18181B] focus:border-[#072872] focus:bg-white focus:outline-none"
                     />
                   </div>
                 ))}
@@ -524,7 +524,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
                 <p className="font-mono text-[10.5px] font-bold tracking-[0.12em] text-[#71717A] uppercase">
                   Estimated Monthly Total · {selectedCity}
                 </p>
-                <p className="font-display mt-2 text-3xl font-bold text-[#1D352B]">
+                <p className="font-display mt-2 text-3xl font-bold text-[#072872]">
                   {formatNprPrice(totalMonthlyLiving)}
                 </p>
                 <p className="mt-1 text-xs text-[#71717A]">
@@ -551,7 +551,7 @@ export function CalculatorsView({ initialTab = "affordability" }: CalculatorsVie
 
               <Link
                 href={`/properties?location_slug=${encodeURIComponent(selectedCity.toLowerCase())}`}
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D352B] px-5 py-3 text-xs font-bold text-white hover:bg-[#152820]"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-[#072872] px-5 py-3 text-xs font-bold text-white hover:bg-[#051D54]"
               >
                 <span>Browse {selectedCity} Properties</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />

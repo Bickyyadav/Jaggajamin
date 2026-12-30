@@ -86,7 +86,7 @@ export function HeroBannerSection({
         <div className="max-w-2xl">
           {/* Kicker Pill */}
           <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#DB1C30]" />
             <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-white/95 uppercase">
               Discover Better Places
             </span>
@@ -112,7 +112,7 @@ export function HeroBannerSection({
             >
               <span>{currentBanner?.button_text || "Explore Properties"}</span>
               <svg
-                className="h-4 w-4 text-[#1D352B] transition-transform duration-200 group-hover:translate-x-0.5"
+                className="h-4 w-4 text-[#072872] transition-transform duration-200 group-hover:translate-x-0.5"
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 aria-hidden="true"
@@ -147,7 +147,7 @@ export function HeroBannerSection({
                 id="hero-location"
                 value={locationSlug}
                 onChange={(e) => setLocationSlug(e.target.value)}
-                className="h-10 w-full truncate rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[12.5px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-3 sm:text-xs"
+                className="h-10 w-full truncate rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[12.5px] font-bold text-[#18181B] focus:border-[#072872] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-3 sm:text-xs"
               >
                 <option value="">Kathmandu (All)</option>
                 {locations.map((loc) => (
@@ -170,7 +170,7 @@ export function HeroBannerSection({
                 id="hero-property-type"
                 value={propertyType}
                 onChange={(e) => setPropertyType(e.target.value)}
-                className="h-10 w-full truncate rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[12.5px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-3 sm:text-xs"
+                className="h-10 w-full truncate rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[12.5px] font-bold text-[#18181B] focus:border-[#072872] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-3 sm:text-xs"
               >
                 <option value="">All Properties</option>
                 {PROPERTY_TYPES.map((type) => (
@@ -193,7 +193,7 @@ export function HeroBannerSection({
                 id="hero-purpose"
                 value={listingType}
                 onChange={(e) => setListingType(e.target.value)}
-                className="h-10 w-full truncate rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[12.5px] font-bold text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-3 sm:text-xs"
+                className="h-10 w-full truncate rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2.5 text-[12.5px] font-bold text-[#18181B] focus:border-[#072872] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-3 sm:text-xs"
               >
                 {LISTING_TYPES.map((item) => (
                   <option key={item.value} value={item.value}>
@@ -218,7 +218,7 @@ export function HeroBannerSection({
                   onChange={(e) => setMinPrice(e.target.value)}
                   placeholder="Min"
                   aria-label="Minimum budget in NPR"
-                  className="h-10 w-full min-w-0 rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2 text-[12.5px] font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-2.5 sm:text-xs"
+                  className="h-10 w-full min-w-0 rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2 text-[12.5px] font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#072872] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-2.5 sm:text-xs"
                 />
                 <input
                   id="hero-max-price"
@@ -229,7 +229,7 @@ export function HeroBannerSection({
                   onChange={(e) => setMaxPrice(e.target.value)}
                   placeholder="Max"
                   aria-label="Maximum budget in NPR"
-                  className="h-10 w-full min-w-0 rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2 text-[12.5px] font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#1D352B] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-2.5 sm:text-xs"
+                  className="h-10 w-full min-w-0 rounded-lg border border-[#E4E4E7] bg-[#F7F6F2] px-2 text-[12.5px] font-bold text-[#18181B] placeholder:font-bold placeholder:text-[#18181B] focus:border-[#072872] focus:bg-white focus:outline-none sm:rounded-[4px] sm:px-2.5 sm:text-xs"
                 />
               </div>
             </div>
@@ -238,7 +238,7 @@ export function HeroBannerSection({
         <div className="col-span-2 lg:col-span-2">
           <button
             type="submit"
-            className="flex h-11 w-full items-center justify-center rounded-xl bg-[#1D352B] px-5 text-[13px] font-semibold tracking-wide text-white shadow-sm transition-colors hover:bg-[#152820] sm:h-10 sm:rounded-[4px] sm:text-xs sm:font-medium sm:tracking-normal sm:shadow-none"
+            className="flex h-11 w-full items-center justify-center rounded-xl bg-[#DB1C30] px-5 text-[13px] font-semibold tracking-wide text-white shadow-sm transition-colors hover:bg-[#B81426] sm:h-10 sm:rounded-[4px] sm:text-xs sm:font-medium sm:tracking-normal sm:shadow-none"
           >
             Search
           </button>

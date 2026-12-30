@@ -40,7 +40,7 @@ const cardBase =
   "flex w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border border-[#E9E7E1] shadow-[0_14px_34px_-26px_rgba(24,24,27,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D9D5CB] hover:shadow-[0_26px_46px_-28px_rgba(24,24,27,0.4)] sm:w-[400px] xl:w-[432px]";
 
 const propertyRowClass =
-  "group relative flex items-center gap-3 rounded-2xl border border-[#ECEAE4] bg-white p-2.5 transition-all duration-200 hover:border-[#1D352B]/25 hover:shadow-[0_14px_28px_-22px_rgba(24,24,27,0.4)]";
+  "group relative flex items-center gap-3 rounded-2xl border border-[#ECEAE4] bg-white p-2.5 transition-all duration-200 hover:border-[#072872]/25 hover:shadow-[0_14px_28px_-22px_rgba(24,24,27,0.4)]";
 
 const CALCULATORS: {
   title: string;
@@ -53,7 +53,7 @@ const CALCULATORS: {
     title: "Check Affordability",
     desc: "Know your buying budget",
     href: "/calculators?tab=affordability",
-    tone: "bg-gradient-to-br from-emerald-100 to-emerald-50 text-emerald-700 ring-emerald-200/70",
+    tone: "bg-gradient-to-br from-[#DCE5F7] to-[#EEF2FB] text-[#072872] ring-[#C7D5F2]/70",
     icon: (
       <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="4" y="3" width="16" height="18" rx="2" />
@@ -191,7 +191,7 @@ export function FeaturedHighlightsCarousel({
           <div className="min-w-0 max-w-2xl">
             <h3 className="mt-3 font-display text-[28px] leading-[1.08] font-bold tracking-[-0.035em] text-[#18181B] sm:text-[34px] lg:text-[42px]">
               Find the right space{" "}
-              <span className="bg-gradient-to-r from-[#1D352B] via-[#047857] to-[#0D9488] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#072872] via-[#9C5834] to-[#DB1C30] bg-clip-text text-transparent">
                 for your next chapter.
               </span>
             </h3>
@@ -203,7 +203,7 @@ export function FeaturedHighlightsCarousel({
               onClick={() => scrollByCard("left")}
               disabled={!canScroll.left}
               aria-label="Scroll highlights left"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#18181B] shadow-sm transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#E4E4E7] disabled:hover:bg-white disabled:hover:text-[#18181B]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#18181B] shadow-sm transition-all duration-200 hover:border-[#072872] hover:bg-[#072872] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#072872]/40 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#E4E4E7] disabled:hover:bg-white disabled:hover:text-[#18181B]"
             >
               <ChevronLeftIcon className="h-4 w-4" />
             </button>
@@ -212,7 +212,7 @@ export function FeaturedHighlightsCarousel({
               onClick={() => scrollByCard("right")}
               disabled={!canScroll.right}
               aria-label="Scroll highlights right"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#18181B] shadow-sm transition-all duration-200 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#E4E4E7] disabled:hover:bg-white disabled:hover:text-[#18181B]"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#18181B] shadow-sm transition-all duration-200 hover:border-[#072872] hover:bg-[#072872] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#072872]/40 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#E4E4E7] disabled:hover:bg-white disabled:hover:text-[#18181B]"
             >
               <ChevronRightIcon className="h-4 w-4" />
             </button>
@@ -234,7 +234,7 @@ export function FeaturedHighlightsCarousel({
                 <CardHeader
                   title="Property Recommendations"
                   subtitle="Across Nepal"
-                  iconClass="bg-gradient-to-br from-amber-100 to-amber-50 text-[#B45309] ring-amber-200/70"
+                  iconClass="bg-gradient-to-br from-amber-100 to-amber-50 text-[#9C5834] ring-amber-200/70"
                   icon={
                     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z" />
@@ -257,10 +257,10 @@ export function FeaturedHighlightsCarousel({
                           aria-pressed={isActive}
                           onClick={() => setActivityFilter(filter.key)}
                           className={cn(
-                            "rounded-full border px-3 py-1 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40",
+                            "rounded-full border px-3 py-1 text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#072872]/40",
                             isActive
-                              ? "border-[#1D352B] bg-[#1D352B] text-white shadow-sm"
-                              : "border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#1D352B]/50 hover:text-[#18181B]"
+                              ? "border-[#072872] bg-[#072872] text-white shadow-sm"
+                              : "border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#072872]/50 hover:text-[#18181B]"
                           )}
                         >
                           {filter.label}
@@ -278,20 +278,20 @@ export function FeaturedHighlightsCarousel({
                         <div key={property.id} className={propertyRowClass}>
                           <Link
                             href={`/properties/${property.slug}`}
-                            className="flex min-w-0 flex-1 items-center gap-3 after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[#047857]/40"
+                            className="flex min-w-0 flex-1 items-center gap-3 after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[#072872]/40"
                           >
                             <PropertyThumb
                               property={property}
                               className="h-[60px] w-[88px]"
                             />
                             <div className="min-w-0 flex-1">
-                              <p className="truncate text-[14px] font-bold text-[#18181B] transition-colors group-hover:text-[#1D352B]">
+                              <p className="truncate text-[14px] font-bold text-[#18181B] transition-colors group-hover:text-[#072872]">
                                 {property.title}
                               </p>
                               <p className="mt-0.5 truncate text-xs text-[#71717A]">
                                 {formatPropertyLocation(property)}
                               </p>
-                              <p className="mt-1 text-[13.5px] font-bold text-[#1D352B]">
+                              <p className="mt-1 text-[13.5px] font-bold text-[#072872]">
                                 {formatNprPrice(property.price, property.currency)}
                               </p>
                             </div>
@@ -326,7 +326,7 @@ export function FeaturedHighlightsCarousel({
                       <button
                         type="button"
                         onClick={() => setActivityFilter("all")}
-                        className="mt-2 text-[13px] font-semibold text-[#047857] underline-offset-2 hover:underline"
+                        className="mt-2 text-[13px] font-semibold text-[#072872] underline-offset-2 hover:underline"
                       >
                         Show all properties
                       </button>
@@ -349,7 +349,7 @@ export function FeaturedHighlightsCarousel({
                 <CardHeader
                   title="Compare Properties"
                   subtitle="Side-by-side evaluation"
-                  iconClass="bg-gradient-to-br from-rose-100 to-rose-50 font-mono text-xs font-bold text-rose-700 ring-rose-200/70"
+                  iconClass="bg-gradient-to-br from-[#FDE8EA] to-[#FEF2F2] font-mono text-xs font-bold text-[#DB1C30] ring-[#F5B8BF]/70"
                   icon={<span aria-hidden="true">A|B</span>}
                 />
 
@@ -360,21 +360,21 @@ export function FeaturedHighlightsCarousel({
                     className="relative flex items-center justify-center py-2"
                   >
                     <div className="relative -mr-3 h-[92px] w-[156px] -rotate-6 overflow-hidden rounded-2xl border border-[#ECEAE4] bg-white shadow-[0_18px_30px_-20px_rgba(24,24,27,0.4)]">
-                      <div className="h-8 bg-gradient-to-br from-emerald-100 to-emerald-50 p-2">
-                        <div className="h-2 w-14 rounded-full bg-emerald-300/80" />
-                        <div className="mt-1.5 h-1.5 w-9 rounded-full bg-emerald-200/80" />
+                      <div className="h-8 bg-gradient-to-br from-[#DCE5F7] to-[#EEF2FB] p-2">
+                        <div className="h-2 w-14 rounded-full bg-[#93C5FD]/80" />
+                        <div className="mt-1.5 h-1.5 w-9 rounded-full bg-[#C7D5F2]/80" />
                       </div>
                       <div className="space-y-1.5 p-2.5">
                         <div className="h-2 w-16 rounded-full bg-zinc-200" />
                         <div className="h-1.5 w-20 rounded-full bg-zinc-100" />
                         <div className="mt-2 flex items-center gap-1">
-                          <span className="h-2 w-8 rounded-full bg-emerald-400" />
-                          <span className="h-2 w-5 rounded-full bg-emerald-100" />
+                          <span className="h-2 w-8 rounded-full bg-[#60A5FA]" />
+                          <span className="h-2 w-5 rounded-full bg-[#DCE5F7]" />
                         </div>
                       </div>
                     </div>
 
-                    <div className="relative z-10 -mx-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FDE047] to-[#F59E0B] text-[11px] font-extrabold tracking-wide text-[#18181B] shadow-[0_10px_20px_-8px_rgba(245,158,11,0.8)] ring-4 ring-white">
+                    <div className="relative z-10 -mx-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#9C5834] to-[#7D4528] text-[11px] font-extrabold tracking-wide text-white shadow-[0_10px_20px_-8px_rgba(156,88,52,0.6)] ring-4 ring-white">
                       VS
                     </div>
 
@@ -405,7 +405,7 @@ export function FeaturedHighlightsCarousel({
                       {["Price", "Amenities", "Location"].map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-[#FDE68A] bg-[#FEFCE8] px-3 py-0.5 text-xs font-semibold text-[#854D0E]"
+                          className="rounded-full border border-[#E8CFC0] bg-[#F9F2ED] px-3 py-0.5 text-xs font-semibold text-[#9C5834]"
                         >
                           {tag}
                         </span>
@@ -423,13 +423,13 @@ export function FeaturedHighlightsCarousel({
             {/* Card 3: Trending Right Now */}
             <article
               data-highlight-card
-              className={cn(cardBase, "bg-gradient-to-b from-[#F0FDF4] via-white to-white")}
+              className={cn(cardBase, "bg-gradient-to-b from-[#EEF2FB] via-white to-white")}
             >
               <div className="flex flex-1 flex-col p-4">
                 <CardHeader
                   title="Trending Right Now"
                   subtitle="Popular picks across Nepal"
-                  iconClass="bg-gradient-to-br from-emerald-100 to-emerald-50 text-emerald-700 ring-emerald-200/70"
+                  iconClass="bg-gradient-to-br from-[#DCE5F7] to-[#EEF2FB] text-[#072872] ring-[#C7D5F2]/70"
                   icon={
                     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path
@@ -449,7 +449,7 @@ export function FeaturedHighlightsCarousel({
                         href={`/properties/${property.slug}`}
                         className={cn(
                           propertyRowClass,
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#072872]/40"
                         )}
                       >
                         <PropertyThumb
@@ -458,13 +458,13 @@ export function FeaturedHighlightsCarousel({
                           badge={`#${index + 1}`}
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[14px] font-bold text-[#18181B] transition-colors group-hover:text-[#1D352B]">
+                          <p className="truncate text-[14px] font-bold text-[#18181B] transition-colors group-hover:text-[#072872]">
                             {property.title}
                           </p>
                           <p className="mt-0.5 truncate text-xs text-[#71717A]">
                             {formatPropertyLocation(property)}
                           </p>
-                          <p className="mt-1 text-[13.5px] font-bold text-[#1D352B]">
+                          <p className="mt-1 text-[13.5px] font-bold text-[#072872]">
                             {formatNprPrice(property.price, property.currency)}
                           </p>
                         </div>
@@ -486,13 +486,13 @@ export function FeaturedHighlightsCarousel({
             {/* Card 4: Nepal Price Snapshot */}
             <article
               data-highlight-card
-              className={cn(cardBase, "bg-gradient-to-b from-[#FFF1F2] via-white to-white")}
+              className={cn(cardBase, "bg-gradient-to-b from-[#F9F2ED] via-white to-white")}
             >
               <div className="flex flex-1 flex-col p-4">
                 <CardHeader
                   title="Nepal Price Snapshot"
                   subtitle="Popular locations at a glance"
-                  iconClass="bg-gradient-to-br from-rose-100 to-pink-50 text-rose-600 ring-rose-200/70"
+                  iconClass="bg-gradient-to-br from-[#F3E4DA] to-[#F9F2ED] text-[#9C5834] ring-[#E8CFC0]/70"
                   icon={
                     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path
@@ -518,10 +518,10 @@ export function FeaturedHighlightsCarousel({
                             ? `/properties?location_slug=${encodeURIComponent(row.slug)}`
                             : "/properties"
                         }
-                        className="group flex items-center justify-between gap-3 rounded-2xl border border-[#ECEAE4] bg-white px-3.5 py-2 transition-all duration-200 hover:border-rose-200 hover:bg-[#FFFBFB] hover:shadow-[0_12px_24px_-20px_rgba(24,24,27,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
+                        className="group flex items-center justify-between gap-3 rounded-2xl border border-[#ECEAE4] bg-white px-3.5 py-2 transition-all duration-200 hover:border-[#9C5834]/35 hover:bg-[#FCF9F6] hover:shadow-[0_12px_24px_-20px_rgba(24,24,27,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9C5834]/40"
                       >
                         <span className="flex min-w-0 items-center gap-2.5">
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-rose-500 transition-colors group-hover:bg-rose-100">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F9F2ED] text-[#9C5834] transition-colors group-hover:bg-[#F3E4DA]">
                             <MapPinIcon className="h-3.5 w-3.5" />
                           </span>
                           <span className="truncate text-[13.5px] font-semibold text-[#18181B]">
@@ -556,7 +556,7 @@ export function FeaturedHighlightsCarousel({
                 <CardHeader
                   title="Explore Calculators"
                   subtitle="Plan your next move"
-                  iconClass="bg-gradient-to-br from-yellow-100 to-amber-50 text-[#B45309] ring-amber-200/70"
+                  iconClass="bg-gradient-to-br from-yellow-100 to-amber-50 text-[#9C5834] ring-amber-200/70"
                   icon={
                     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <rect x="5" y="3" width="14" height="18" rx="2" />
@@ -573,7 +573,7 @@ export function FeaturedHighlightsCarousel({
                       href={item.href}
                       className={cn(
                         propertyRowClass,
-                        "gap-3 p-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+                        "gap-3 p-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#072872]/40"
                       )}
                     >
                       <span
@@ -585,12 +585,12 @@ export function FeaturedHighlightsCarousel({
                         {item.icon}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="text-[14px] font-bold text-[#18181B] transition-colors group-hover:text-[#1D352B]">
+                        <p className="text-[14px] font-bold text-[#18181B] transition-colors group-hover:text-[#072872]">
                           {item.title}
                         </p>
                         <p className="mt-0.5 text-[12px] text-[#71717A]">{item.desc}</p>
                       </div>
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FAFAF8] text-[#71717A] transition-all duration-200 group-hover:bg-[#1D352B] group-hover:text-white">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FAFAF8] text-[#71717A] transition-all duration-200 group-hover:bg-[#072872] group-hover:text-white">
                         <ArrowRightIcon className="h-3 w-3" />
                       </span>
                     </Link>
@@ -646,10 +646,10 @@ function CardFooterLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
-      className="group flex items-center justify-between gap-3 rounded-xl border border-[#ECEAE4] bg-white/85 px-3.5 py-2 text-[13px] font-semibold text-[#18181B] transition-all duration-200 hover:border-[#1D352B]/25 hover:bg-[#F3F8F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#047857]/40"
+      className="group flex items-center justify-between gap-3 rounded-xl border border-[#ECEAE4] bg-white/85 px-3.5 py-2 text-[13px] font-semibold text-[#18181B] transition-all duration-200 hover:border-[#072872]/25 hover:bg-[#EEF2FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#072872]/40"
     >
       <span>{label}</span>
-      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1D352B] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#072872] text-white transition-transform duration-200 group-hover:translate-x-0.5">
         <ArrowRightIcon className="h-3 w-3" />
       </span>
     </Link>

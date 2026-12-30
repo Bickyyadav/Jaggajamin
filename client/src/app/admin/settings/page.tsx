@@ -112,7 +112,7 @@ export default function AdminSettingsPage() {
         </div>
       ) : null}
       {message ? (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
+        <div className="rounded-xl border border-[#C7D5F2] bg-[#EEF2FB] px-4 py-3 text-xs font-semibold text-[#06215E]">
           {message}
         </div>
       ) : null}
@@ -287,7 +287,7 @@ export default function AdminSettingsPage() {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-xl bg-emerald-700 px-6 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
+          className="rounded-xl bg-[#072872] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#06215E] disabled:opacity-60"
         >
           {saving ? "Saving..." : "Save Website Settings"}
         </button>

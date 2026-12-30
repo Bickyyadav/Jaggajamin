@@ -156,7 +156,7 @@ export default function AdminLocationsPage() {
               minLength={2}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-emerald-600 focus:bg-white focus:outline-none"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm focus:border-[#0A3594] focus:bg-white focus:outline-none"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -242,7 +242,7 @@ export default function AdminLocationsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 rounded-xl bg-emerald-700 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
+              className="flex-1 rounded-xl bg-[#072872] py-2.5 text-sm font-bold text-white hover:bg-[#06215E] disabled:opacity-60"
             >
               {saving ? "Saving..." : editing ? "Update" : "Create"}
             </button>
@@ -301,7 +301,7 @@ export default function AdminLocationsPage() {
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                           loc.is_active
-                            ? "bg-emerald-50 text-emerald-700"
+                            ? "bg-[#EEF2FB] text-[#072872]"
                             : "bg-slate-100 text-slate-500"
                         }`}
                       >

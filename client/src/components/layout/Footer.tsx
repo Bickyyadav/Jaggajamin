@@ -129,9 +129,9 @@ export async function Footer() {
 
   return (
     <footer className="relative mt-auto overflow-hidden border-t border-[#E2E0D8] bg-gradient-to-b from-[#F7F6F2] via-[#F4F2EC] to-[#EEECE4] text-[#52525B]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#1D352B]/40 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#072872]/55 via-[#9C5834]/45 to-[#DB1C30]/55" />
       <div
-        className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-emerald-500/[0.04] blur-3xl"
+        className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#1D4ED8]/[0.04] blur-3xl"
         aria-hidden="true"
       />
 
@@ -159,7 +159,7 @@ export async function Footer() {
                 <span className="font-display text-lg font-bold tracking-[-0.03em] text-[#18181B] sm:text-xl">
                   {brandName}
                 </span>
-                <span className="mt-1 font-mono text-[10px] font-bold tracking-[0.16em] text-[#047857] uppercase">
+                <span className="mt-1 font-mono text-[10px] font-bold tracking-[0.16em] text-[#072872] uppercase">
                   Verified Properties
                 </span>
               </div>
@@ -172,7 +172,7 @@ export async function Footer() {
                 <Link
                   key={city}
                   href={`/properties?location_slug=${encodeURIComponent(city.toLowerCase())}`}
-                  className="rounded-full border border-[#E2E0D8] bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#3F3F46] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
+                  className="rounded-full border border-[#E2E0D8] bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#3F3F46] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#072872] hover:bg-[#072872] hover:text-white"
                 >
                   {city}
                 </Link>
@@ -189,7 +189,7 @@ export async function Footer() {
                     rel="noopener noreferrer"
                     aria-label={SOCIAL_LABELS[key.toLowerCase()] || key}
                     title={SOCIAL_LABELS[key.toLowerCase()] || key}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E0D8] bg-white text-[#52525B] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E0D8] bg-white text-[#52525B] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#072872] hover:bg-[#072872] hover:text-white"
                   >
                     <SocialIcon network={key} />
                   </a>
@@ -207,14 +207,14 @@ export async function Footer() {
               {aboutText}
             </p>
 
-            <div className="relative mt-3.5 max-w-sm overflow-hidden rounded-2xl border border-[#244235] bg-gradient-to-br from-[#1D352B] via-[#172B23] to-[#0F1E18] p-4 text-white shadow-[0_18px_40px_-18px_rgba(29,53,43,0.55)]">
+            <div className="relative mt-3.5 max-w-sm overflow-hidden rounded-2xl border border-[#0A3594] bg-gradient-to-br from-[#072872] via-[#06205C] to-[#04143B] p-4 text-white shadow-[0_18px_40px_-18px_rgba(29,53,43,0.55)]">
               <div
-                className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-emerald-400/15 blur-2xl"
+                className="pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-[#60A5FA]/15 blur-2xl"
                 aria-hidden="true"
               />
               <div className="relative">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-emerald-200 uppercase">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-[#C7D5F2] uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#60A5FA]" aria-hidden="true" />
                   Advisor Support
                 </span>
                 <p className="font-display mt-2 text-[15px] font-bold tracking-[-0.02em] text-white">
@@ -226,7 +226,7 @@ export async function Footer() {
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <Link
                     href="/properties"
-                    className="group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#1D352B] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F7F6F2]"
+                    className="group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#072872] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F7F6F2]"
                   >
                     <span>Explore Listings</span>
                     <ArrowRightIcon className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -244,8 +244,8 @@ export async function Footer() {
 
           {/* Explore Links */}
           <div className="col-span-1 lg:col-span-2">
-            <h3 className="inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" aria-hidden="true" />
+            <h3 className="inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.16em] text-[#072872] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#072872]" aria-hidden="true" />
               Explore
             </h3>
             <ul className="mt-3 space-y-2 text-[13px] font-semibold">
@@ -255,9 +255,9 @@ export async function Footer() {
                     href={link.url}
                     target={link.openInNewTab ? "_blank" : undefined}
                     rel={link.openInNewTab ? "noopener noreferrer" : undefined}
-                    className="group inline-flex items-center gap-2 text-[#18181B]/80 transition-all duration-200 hover:translate-x-1 hover:text-[#047857]"
+                    className="group inline-flex items-center gap-2 text-[#18181B]/80 transition-all duration-200 hover:translate-x-1 hover:text-[#072872]"
                   >
-                    <span className="h-1 w-1 rounded-full bg-[#D4D4D8] transition-all duration-200 group-hover:w-2.5 group-hover:bg-[#047857]" />
+                    <span className="h-1 w-1 rounded-full bg-[#D4D4D8] transition-all duration-200 group-hover:w-2.5 group-hover:bg-[#072872]" />
                     <span>{link.label}</span>
                   </Link>
                 </li>
@@ -267,8 +267,8 @@ export async function Footer() {
 
           {/* Categories */}
           <div className="col-span-1 lg:col-span-3">
-            <h3 className="inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" aria-hidden="true" />
+            <h3 className="inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.16em] text-[#072872] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#072872]" aria-hidden="true" />
               Categories
             </h3>
             <ul className="mt-3 space-y-2 text-[13px] font-semibold">
@@ -276,9 +276,9 @@ export async function Footer() {
                 <li key={cat.href}>
                   <Link
                     href={cat.href}
-                    className="group inline-flex items-center gap-2 text-[#18181B]/80 transition-all duration-200 hover:translate-x-1 hover:text-[#047857]"
+                    className="group inline-flex items-center gap-2 text-[#18181B]/80 transition-all duration-200 hover:translate-x-1 hover:text-[#072872]"
                   >
-                    <span className="h-1 w-1 rounded-full bg-[#D4D4D8] transition-all duration-200 group-hover:w-2.5 group-hover:bg-[#047857]" />
+                    <span className="h-1 w-1 rounded-full bg-[#D4D4D8] transition-all duration-200 group-hover:w-2.5 group-hover:bg-[#072872]" />
                     <span>{cat.name}</span>
                   </Link>
                 </li>
@@ -290,17 +290,17 @@ export async function Footer() {
           <div className="col-span-2 lg:col-span-3">
             <div className="rounded-2xl border border-[#E2E0D8] bg-white/95 p-4 shadow-[0_14px_34px_-20px_rgba(24,24,27,0.14)]">
               <div className="flex items-center justify-between border-b border-[#F0EFEA] pb-2.5">
-                <h3 className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#1D352B] uppercase">
+                <h3 className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#072872] uppercase">
                   Contact Desk
                 </h3>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-[#047857]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FB] px-2.5 py-0.5 text-[10px] font-semibold text-[#072872]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#072872]" aria-hidden="true" />
                   Active
                 </span>
               </div>
               <ul className="mt-3 space-y-2 text-sm text-[#52525B]">
                 <li className="flex items-start gap-2.5">
-                  <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2]">
+                  <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-[#F7F6F2] text-[#072872] ring-1 ring-[#E7E6E2]">
                     <MapPinIcon className="h-3.5 w-3.5" />
                   </span>
                   <span className="pt-0.5 text-xs leading-relaxed font-semibold text-[#18181B]">
@@ -309,12 +309,12 @@ export async function Footer() {
                 </li>
                 {siteSettings?.phone ? (
                   <li className="group flex items-center gap-2.5">
-                    <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2] transition-colors group-hover:bg-[#1D352B] group-hover:text-white">
+                    <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-[#F7F6F2] text-[#072872] ring-1 ring-[#E7E6E2] transition-colors group-hover:bg-[#072872] group-hover:text-white">
                       <PhoneIcon className="h-3.5 w-3.5" />
                     </span>
                     <a
                       href={`tel:${siteSettings.phone.replace(/\s+/g, "")}`}
-                      className="text-xs font-semibold text-[#18181B] transition-colors hover:text-[#047857]"
+                      className="text-xs font-semibold text-[#18181B] transition-colors hover:text-[#072872]"
                     >
                       {siteSettings.phone}
                     </a>
@@ -322,7 +322,7 @@ export async function Footer() {
                 ) : null}
                 {siteSettings?.whatsapp ? (
                   <li className="flex items-center gap-2.5">
-                    <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[#047857] ring-1 ring-emerald-200/70">
+                    <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-[#EEF2FB] text-[#072872] ring-1 ring-[#C7D5F2]/70">
                       <PhoneIcon className="h-3.5 w-3.5" />
                     </span>
                     <span className="text-xs font-semibold text-[#3F3F46]">
@@ -332,12 +332,12 @@ export async function Footer() {
                 ) : null}
                 {siteSettings?.contact_email ? (
                   <li className="group flex items-center gap-2.5">
-                    <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-[#F7F6F2] text-[#1D352B] ring-1 ring-[#E7E6E2] transition-colors group-hover:bg-[#1D352B] group-hover:text-white">
+                    <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-[#F7F6F2] text-[#072872] ring-1 ring-[#E7E6E2] transition-colors group-hover:bg-[#072872] group-hover:text-white">
                       <MailIcon className="h-3.5 w-3.5" />
                     </span>
                     <a
                       href={`mailto:${siteSettings.contact_email}`}
-                      className="truncate text-xs font-semibold text-[#3F3F46] transition-colors hover:text-[#047857]"
+                      className="truncate text-xs font-semibold text-[#3F3F46] transition-colors hover:text-[#072872]"
                     >
                       {siteSettings.contact_email}
                     </a>
@@ -356,7 +356,7 @@ export async function Footer() {
                     rel="noopener noreferrer"
                     aria-label={SOCIAL_LABELS[key.toLowerCase()] || key}
                     title={SOCIAL_LABELS[key.toLowerCase()] || key}
-                    className="flex h-9.5 w-9.5 items-center justify-center rounded-full border border-[#E2E0D8] bg-white text-[#52525B] shadow-2xs transition-all hover:border-[#1D352B] hover:bg-[#1D352B] hover:text-white"
+                    className="flex h-9.5 w-9.5 items-center justify-center rounded-full border border-[#E2E0D8] bg-white text-[#52525B] shadow-2xs transition-all hover:border-[#072872] hover:bg-[#072872] hover:text-white"
                   >
                     <SocialIcon network={key} />
                   </a>
@@ -372,16 +372,16 @@ export async function Footer() {
             <p className="font-semibold text-[#18181B]">{copyrightText}</p>
           </div>
           <div className="flex items-center gap-5 font-semibold text-[#18181B]/80">
-            <Link href="/properties" className="transition-colors hover:text-[#047857]">
+            <Link href="/properties" className="transition-colors hover:text-[#072872]">
               Properties
             </Link>
-            <Link href="/agents" className="transition-colors hover:text-[#047857]">
+            <Link href="/agents" className="transition-colors hover:text-[#072872]">
               Advisors
             </Link>
-            <Link href="/about" className="transition-colors hover:text-[#047857]">
+            <Link href="/about" className="transition-colors hover:text-[#072872]">
               About
             </Link>
-            <Link href="/contact" className="transition-colors hover:text-[#047857]">
+            <Link href="/contact" className="transition-colors hover:text-[#072872]">
               Contact
             </Link>
           </div>

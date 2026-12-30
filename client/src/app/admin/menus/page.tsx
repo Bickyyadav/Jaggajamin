@@ -323,7 +323,7 @@ export default function AdminMenusPage() {
                       },
                     ])
                   }
-                  className="text-xs font-bold text-emerald-700 hover:underline"
+                  className="text-xs font-bold text-[#072872] hover:underline"
                 >
                   + Add Link
                 </button>
@@ -387,7 +387,7 @@ export default function AdminMenusPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="flex-1 rounded-xl bg-emerald-700 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
+                className="flex-1 rounded-xl bg-[#072872] py-2.5 text-sm font-bold text-white hover:bg-[#06215E] disabled:opacity-60"
               >
                 {saving ? "Saving..." : editingMenu ? "Update Menu" : "Create Menu"}
               </button>
@@ -416,7 +416,7 @@ export default function AdminMenusPage() {
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="font-bold text-slate-900">{menu.name}</h3>
-                        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+                        <span className="rounded-full bg-[#EEF2FB] px-2.5 py-0.5 text-xs font-bold text-[#06215E]">
                           {menu.location}
                         </span>
                       </div>
@@ -540,7 +540,7 @@ export default function AdminMenusPage() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full rounded-xl bg-emerald-700 py-2.5 text-sm font-bold text-white"
+              className="w-full rounded-xl bg-[#072872] py-2.5 text-sm font-bold text-white"
             >
               {saving ? "Saving..." : editingSidebar ? "Update Widget" : "Create Widget"}
             </button>
